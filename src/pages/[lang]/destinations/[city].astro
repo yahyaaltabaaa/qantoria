@@ -23,6 +23,15 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: LocaleCode };
 const { dest } = Astro.props as { dest: DestinationItem };
 const copy = uiCopy[lang];
+const cityName = dest.name[lang];
+const cityTitle =
+  lang === 'ar'
+    ? `دليل ${cityName} 2026`
+    : lang === 'fr'
+      ? `Guide ${cityName} 2026`
+      : lang === 'de'
+        ? `${cityName} Reiseführer 2026`
+        : `${cityName} 2026 Guide`;
 
 const CITY_COORDS: Record<string, [number, number]> = {
   damascus: [36.2913, 33.5138],
@@ -45,7 +54,7 @@ const destSchema = {
 };
 ---
 
-<BaseLayout lang={lang} title={`${dest.name[lang]} 2026 Guide | ${copy.brandName}`} description={dest.summary[lang]} ogImage={dest.image} schema={destSchema}>
+<BaseLayout lang={lang} title={`${cityTitle} | ${copy.brandName}`} description={dest.summary[lang]} ogImage={dest.image} schema={destSchema}>
   <section class="relative overflow-hidden bg-[var(--color-night)] py-20 text-white">
     <img src={dest.image} alt={dest.name[lang]} class="absolute inset-0 h-full w-full object-cover opacity-45" />
     <div class="absolute inset-0 bg-gradient-to-t from-[#06181e] via-[#06181e]/60 to-[#06181e]/40" aria-hidden="true" />
