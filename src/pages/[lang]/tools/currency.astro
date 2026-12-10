@@ -1,0 +1,434 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import FaqAccordion from '../../../components/ui/FaqAccordion.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import {
+  EVERYDAY_PRICES_2026,
+  EXCHANGE_RATES_TO_NEW_SYP,
+  NEW_BANKNOTES_2026,
+  SITE_URL,
+} from '../../../data/syria-2026';
+import { EDITORIAL_GUIDES_2026 } from '../../../data/guides-2026';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+const currencyFaqs = EDITORIAL_GUIDES_2026[0].faqs[lang];
+
+const t = {
+  en: {
+    h1: '2026 New Syrian Pound (SYP) Converter & 6-Note Guide',
+    lead: 'Syria redenominated its currency on January 1, 2026, removing two zeros (100 old SYP = 1 new SYP). Convert cash in either direction, check everyday Damascus prices, and recognize all six new banknotes.',
+    modeToSyp: 'Foreign → New SYP',
+    modeFromSyp: 'New SYP → Foreign (Souq Mode)',
+    amountLabel: 'Amount',
+    currencyLabel: 'Foreign Currency',
+    customRateLabel: 'Custom Rate (New SYP per 1 unit)',
+    newSypLabel: 'New Syrian Pounds (2026)',
+    oldSypLabel: 'Old SYP Equivalent (Pre-2026)',
+    foreignResultLabel: 'Converted Foreign Value',
+    notesTitle: 'All 6 New 2026 Banknotes ("No Faces, No Places")',
+    notesSub: 'Old notes were phased out after July 30, 2026. Every new bill features Syrian flora and fauna.',
+    oldEq: 'Old equivalent',
+    pricesTitle: '2026 Everyday Street Prices Reference (Damascus & Aleppo)',
+    colItem: 'Everyday Item',
+    colSyp: 'New SYP (2026)',
+    colUsd: 'Approx. USD',
+    cashTitle: 'Essential 2026 Cash Rules for Visitors',
+    cashRules: [
+      'Syria remains a cash-only economy for international visitors — Visa, Mastercard, and foreign ATMs do not work.',
+      'Bring crisp, unmarked, new-series US Dollar bills (blue security strip, 2013 or newer). Torn or stamped notes are often rejected.',
+      'Exchange in small batches ($100–$200 at a time) at licensed Damascus or Aleppo exchange houses.',
+      'Always confirm whether a quoted price in local markets is in New SYP (standard) or Old SYP (occasional habit).',
+    ],
+    faqTitle: '2026 Syrian Pound FAQ',
+  },
+  ar: {
+    h1: 'محوّل الليرة السورية الجديدة 2026 ودليل الفئات الـ 6',
+    lead: 'أُطلقت الليرة السورية الجديدة في 1 يناير 2026 بعد حذف صفرين (كل 100 ليرة قديمة = 1 ليرة جديدة). حوّل بالاتجاهين، تعرّف على الأسعار اليومية في السوق، وتفحّص الأوراق الـ 6 الجديدة.',
+    modeToSyp: 'من عملة أجنبية ← ليرة جديدة',
+    modeFromSyp: 'من ليرة جديدة ← عملة أجنبية (وضع السوق)',
+    amountLabel: 'المبلغ',
+    currencyLabel: 'العملة الأجنبية',
+    customRateLabel: 'سعر الصرف (ليرة جديدة لكل 1 وحدة — قابل للتعديل)',
+    newSypLabel: 'بالليرة السورية الجديدة (2026)',
+    oldSypLabel: 'ما يعادلها بالليرة القديمة (قبل 2026)',
+    foreignResultLabel: 'القيمة بالعملة الأجنبية',
+    notesTitle: 'الأوراق النقدية الـ 6 الجديدة في 2026 (رموز طبيعية وتراثية)',
+    notesSub: 'انتهت فترة التداول المزدوج في 30 يوليو 2026 وأصبحت الأوراق الجديدة هي العملة المتداولة.',
+    oldEq: 'تعادل قديماً',
+    pricesTitle: 'مرجع الأسعار اليومية في دمشق وحلب (2026)',
+    colItem: 'البند اليومي',
+    colSyp: 'بالليرة الجديدة 2026',
+    colUsd: 'بالدولار تقريباً',
+    cashTitle: 'قواعد النقد الأساسية للمسافرين في 2026',
+    cashRules: [
+      'سوريا تعتمد بالكامل على الدفع النقدي (كاش) للزوار الدوليين — بطاقات Visa وMastercard والصرافات الدولية لا تعمل.',
+      'أحضر أوراق دولار أمريكي جديدة ونظيفة (الطبعة الزرقاء 2013 فما فوق) وخالية من الأختام أو التمزق.',
+      'اصرف على دفعات صغيرة (100 إلى 200 دولار كل مرة) لدى شركات الصرافة المرخّصة.',
+      'تأكد دائماً عند السؤال في الأسواق الشعبية أن السعر بالليرة الجديدة (المعتمدة رسمياً) وليس بالقديمة.',
+    ],
+    faqTitle: 'أسئلة شائعة عن الليرة السورية الجديدة 2026',
+  },
+  fr: {
+    h1: 'Convertisseur Nouvelle Livre Syrienne (SYP) 2026 & Guide des 6 Billets',
+    lead: 'La Syrie a redénominé sa monnaie le 1er janvier 2026 (100 anciennes SYP = 1 nouvelle SYP). Convertissez dans les deux sens et consultez les prix réels.',
+    modeToSyp: 'Devise → Nouvelle SYP',
+    modeFromSyp: 'Nouvelle SYP → Devise (Mode Souk)',
+    amountLabel: 'Montant',
+    currencyLabel: 'Devise étrangère',
+    customRateLabel: 'Taux personnalisé (Nouvelle SYP / 1 unité)',
+    newSypLabel: 'Nouvelles Livres Syriennes (2026)',
+    oldSypLabel: 'Équivalent Ancienne SYP (pré-2026)',
+    foreignResultLabel: 'Valeur en devise étrangère',
+    notesTitle: 'Les 6 Nouveaux Billets 2026 (Flore & Faune)',
+    notesSub: 'Les anciens billets ont été retirés après le 30 juillet 2026.',
+    oldEq: 'Ancien équivalent',
+    pricesTitle: 'Repères de prix quotidiens 2026 (Damas & Alep)',
+    colItem: 'Dépense',
+    colSyp: 'Nouvelle SYP (2026)',
+    colUsd: 'Env. USD',
+    cashTitle: 'Règles d’espèces indispensables en 2026',
+    cashRules: [
+      'Économie 100 % en espèces pour les voyageurs internationaux : aucune carte Visa/Mastercard ni DAB étranger ne fonctionne.',
+      'Apportez des billets USD neufs et impeccables (bande bleue, série 2013+).',
+      'Changez par petites tranches (100 à 200 $) dans des bureaux de change agréés.',
+      'Vérifiez toujours si un prix annoncé sur un marché est en Nouvelle SYP.',
+    ],
+    faqTitle: 'Questions Fréquentes — Nouvelle SYP 2026',
+  },
+  de: {
+    h1: 'Neue Syrische Lira (SYP) 2026 Währungsrechner & 6-Scheine-Guide',
+    lead: 'Am 1. Januar 2026 strich Syrien zwei Nullen (100 alte SYP = 1 neue SYP). Rechnen Sie in beide Richtungen um und prüfen Sie echte Straßenpreise.',
+    modeToSyp: 'Fremdwährung → Neue SYP',
+    modeFromSyp: 'Neue SYP → Fremdwährung (Souk-Modus)',
+    amountLabel: 'Betrag',
+    currencyLabel: 'Fremdwährung',
+    customRateLabel: 'Eigener Wechselkurs (Neue SYP pro 1 Einheit)',
+    newSypLabel: 'Neue Syrische Lira (2026)',
+    oldSypLabel: 'Alter SYP-Gegenwert (vor 2026)',
+    foreignResultLabel: 'Umgerechneter Wert',
+    notesTitle: 'Alle 6 Neuen Banknoten 2026 (Flora & Fauna)',
+    notesSub: 'Alte Scheine wurden nach dem 30. Juli 2026 aus dem Umlauf genommen.',
+    oldEq: 'Alter Wert',
+    pricesTitle: 'Alltagspreise in Damaskus & Aleppo (2026)',
+    colItem: 'Artikel / Leistung',
+    colSyp: 'Neue SYP (2026)',
+    colUsd: 'Ca. USD',
+    cashTitle: 'Wichtige Bargeld-Regeln für 2026',
+    cashRules: [
+      'Reine Bargeldwirtschaft für internationale Reisende: Visa, Mastercard und ausländische Geldautomaten funktionieren nicht.',
+      'Bringen Sie druckfrische, unbeschädigte US-Dollar-Scheine (blaue Sicherheitslinie, ab 2013) mit.',
+      'Tauschen Sie in kleineren Tranchen (100–200 USD) bei lizenzierten Wechselstuben.',
+      'Prüfen Sie auf lokalen Märkten kurz, ob der Preis in Neuer SYP genannt wird.',
+    ],
+    faqTitle: 'Häufige Fragen zur Neuen SYP 2026',
+  },
+}[lang];
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: t.h1,
+  url: `${SITE_URL}/${lang}/tools/currency/`,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Web',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
+const ratesJson = JSON.stringify(
+  Object.fromEntries(Object.entries(EXCHANGE_RATES_TO_NEW_SYP).map(([k, v]) => [k, v.rate]))
+);
+---
+
+<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={t.lead} schema={appSchema}>
+  <section class="bg-[var(--color-petrol)] py-14 text-white">
+    <div class="q-container max-w-5xl space-y-4">
+      <Breadcrumbs
+        items={[
+          { label: copy.nav.home, href: `/${lang}/` },
+          { label: copy.nav.tools, href: `/${lang}/tools/` },
+          { label: copy.toolsSection.cards.currency.badge },
+        ]}
+      />
+      <h1 class="text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">{t.h1}</h1>
+      <p class="max-w-3xl text-sm leading-relaxed text-white/80 sm:text-base">{t.lead}</p>
+    </div>
+  </section>
+
+  <!-- LIVE BIDIRECTIONAL CONVERTER CARD -->
+  <section class="q-section">
+    <div class="q-container max-w-5xl space-y-12">
+      <div
+        class="q-card p-6 sm:p-9 space-y-6"
+        data-rates={ratesJson}
+        data-label-new={t.newSypLabel}
+        data-label-foreign={t.foreignResultLabel}
+        id="q-currency-app"
+      >
+        <!-- Direction Mode Toggle -->
+        <div class="inline-flex flex-wrap gap-2 rounded-2xl bg-[var(--color-seamist)] p-1.5">
+          <button
+            type="button"
+            id="q-mode-to-syp"
+            class="rounded-xl bg-[var(--color-petrol)] px-4 py-2 text-xs font-bold text-white transition-all"
+          >
+            {t.modeToSyp}
+          </button>
+          <button
+            type="button"
+            id="q-mode-from-syp"
+            class="rounded-xl px-4 py-2 text-xs font-bold text-[var(--color-petrol-muted)] transition-all hover:text-[var(--color-petrol)]"
+          >
+            {t.modeFromSyp}
+          </button>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <div>
+            <label for="q-cur-amount" class="mb-2 block text-xs font-bold uppercase tracking-wide text-[var(--color-petrol-muted)]">
+              {t.amountLabel}
+            </label>
+            <input id="q-cur-amount" type="number" min="0" step="any" value="100" class="q-input q-mono text-xl font-bold" />
+          </div>
+
+          <div>
+            <label for="q-cur-code" class="mb-2 block text-xs font-bold uppercase tracking-wide text-[var(--color-petrol-muted)]">
+              {t.currencyLabel}
+            </label>
+            <select id="q-cur-code" class="q-input text-base font-bold">
+              {Object.entries(EXCHANGE_RATES_TO_NEW_SYP).map(([code, info]) => (
+                <option value={code}>{code} — {info.name[lang]}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label for="q-cur-rate" class="mb-2 block text-xs font-bold uppercase tracking-wide text-[var(--color-petrol-muted)]">
+              {t.customRateLabel}
+            </label>
+            <input id="q-cur-rate" type="number" min="0.1" step="0.1" value="122" class="q-input q-mono text-lg font-bold" />
+          </div>
+        </div>
+
+        <!-- Preset Quick Chips -->
+        <div class="flex flex-wrap gap-2">
+          {[10, 50, 100, 250, 500, 1000, 5000].map((val) => (
+            <button
+              type="button"
+              data-preset={val}
+              class="q-preset-btn rounded-full border border-[var(--color-border-soft)] bg-[var(--color-seamist)] px-3.5 py-1 text-xs font-bold text-[var(--color-petrol)] transition-colors hover:border-[var(--color-teal)] hover:bg-[var(--color-turquoise-soft)]"
+            >
+              {val.toLocaleString('en-US')}
+            </button>
+          ))}
+        </div>
+
+        <!-- Live Result Boxes -->
+        <div class="grid gap-5 md:grid-cols-2">
+          <div class="rounded-2xl bg-[var(--color-petrol)] p-6 text-white">
+            <span id="q-out-primary-label" class="text-xs font-bold uppercase tracking-wider text-[var(--color-amber-luminous)]">
+              {t.newSypLabel}
+            </span>
+            <div id="q-out-new" class="q-mono mt-2 text-3xl font-extrabold sm:text-4xl">
+              12,200 SYP
+            </div>
+            <p id="q-out-bills" class="mt-2 text-xs text-white/75">≈ 24 × 500 SYP</p>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-seamist)] p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--color-petrol-muted)]">
+              {t.oldSypLabel}
+            </span>
+            <div id="q-out-old" class="q-mono mt-2 text-3xl font-extrabold text-[var(--color-petrol)] sm:text-4xl">
+              1,220,000
+            </div>
+            <p class="mt-2 text-xs text-[var(--color-petrol-muted)]">1 New SYP = 100 Old SYP</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISUAL 6-NOTE BANKNOTE GUIDE -->
+      <div class="space-y-6" data-reveal>
+        <div class="space-y-2">
+          <h2 class="text-2xl font-extrabold sm:text-3xl">{t.notesTitle}</h2>
+          <p class="text-sm text-[var(--color-petrol-muted)]">{t.notesSub}</p>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {NEW_BANKNOTES_2026.map((note) => {
+            const usdApprox = (note.value / 122).toFixed(2);
+            return (
+              <div class="q-card overflow-hidden">
+                <div
+                  class="flex items-end justify-between p-5 text-white"
+                  style={`background: linear-gradient(135deg, ${note.accentFrom}, ${note.accentTo});`}
+                >
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest opacity-85">2026 NEW SYP</span>
+                    <div class="q-mono text-3xl font-extrabold">{note.value} SYP</div>
+                  </div>
+                  <div class="text-end">
+                    <span class="q-mono rounded-full bg-black/20 px-2.5 py-1 text-xs font-bold">
+                      ~${usdApprox}
+                    </span>
+                  </div>
+                </div>
+                <div class="space-y-2 p-5">
+                  <div class="text-sm font-bold text-[var(--color-petrol)]">{note.motif[lang]}</div>
+                  <p class="text-xs leading-relaxed text-[var(--color-petrol-muted)]">{note.tip[lang]}</p>
+                  <div class="pt-1 text-[11px] font-semibold text-[var(--color-teal)]">
+                    {t.oldEq}: <span class="q-mono">{note.oldEquivalent.toLocaleString('en-US')}</span> Old SYP
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- EVERYDAY STREET PRICES REFERENCE TABLE -->
+      <div class="q-card overflow-hidden" data-reveal>
+        <div class="border-b border-[var(--color-border-soft)] bg-[var(--color-seamist)] px-6 py-4">
+          <h2 class="text-lg font-extrabold">{t.pricesTitle}</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-start text-sm">
+            <thead>
+              <tr class="border-b border-[var(--color-border-soft)] text-xs font-bold uppercase text-[var(--color-petrol-muted)]">
+                <th class="px-6 py-3.5 text-start">{t.colItem}</th>
+                <th class="px-4 py-3.5 text-start">{t.colSyp}</th>
+                <th class="px-6 py-3.5 text-start">{t.colUsd}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--color-border-soft)]">
+              {EVERYDAY_PRICES_2026.map((row) => (
+                <tr class="hover:bg-[var(--color-ivory)]">
+                  <td class="px-6 py-3.5 font-semibold text-[var(--color-petrol)]">{row.item[lang]}</td>
+                  <td class="q-mono px-4 py-3.5 font-bold text-[var(--color-teal)]">{row.newSypRange}</td>
+                  <td class="q-mono px-6 py-3.5 font-semibold text-[var(--color-petrol-muted)]">{row.usdRange}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CASH RULES BOX -->
+      <div class="rounded-2xl border border-[var(--color-amber)]/35 bg-[#fff8ef] p-6 sm:p-8" data-reveal>
+        <h3 class="text-xl font-extrabold text-[var(--color-petrol)]">{t.cashTitle}</h3>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          {t.cashRules.map((rule) => (
+            <li class="flex items-start gap-2.5 text-sm text-[var(--color-petrol)]">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-amber)]"></span>
+              <span>{rule}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- FAQ ACCORDION -->
+      <div data-reveal>
+        <FaqAccordion title={t.faqTitle} items={currencyFaqs} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initCurrencyTool() {
+    const app = document.getElementById('q-currency-app');
+    if (!app) return;
+    const rates = JSON.parse(app.dataset.rates || '{}');
+    const labelNew = app.dataset.labelNew || 'New SYP';
+    const labelForeign = app.dataset.labelForeign || 'Foreign Value';
+
+    const amountEl = document.getElementById('q-cur-amount') as HTMLInputElement | null;
+    const codeEl = document.getElementById('q-cur-code') as HTMLSelectElement | null;
+    const rateEl = document.getElementById('q-cur-rate') as HTMLInputElement | null;
+    const outNew = document.getElementById('q-out-new');
+    const outOld = document.getElementById('q-out-old');
+    const outBills = document.getElementById('q-out-bills');
+    const primaryLabel = document.getElementById('q-out-primary-label');
+    const btnToSyp = document.getElementById('q-mode-to-syp');
+    const btnFromSyp = document.getElementById('q-mode-from-syp');
+    if (!amountEl || !codeEl || !rateEl || !outNew || !outOld || !outBills || !primaryLabel || !btnToSyp || !btnFromSyp) return;
+
+    let direction: 'to_syp' | 'from_syp' = 'to_syp';
+
+    const setMode = (mode: 'to_syp' | 'from_syp') => {
+      direction = mode;
+      const activeCls = ['bg-[var(--color-petrol)]', 'text-white'];
+      const idleCls = ['text-[var(--color-petrol-muted)]'];
+      if (mode === 'to_syp') {
+        btnToSyp.classList.add(...activeCls);
+        btnToSyp.classList.remove(...idleCls);
+        btnFromSyp.classList.remove(...activeCls);
+        btnFromSyp.classList.add(...idleCls);
+        primaryLabel.textContent = labelNew;
+        if (parseFloat(amountEl.value) > 2000) amountEl.value = '100';
+      } else {
+        btnFromSyp.classList.add(...activeCls);
+        btnFromSyp.classList.remove(...idleCls);
+        btnToSyp.classList.remove(...activeCls);
+        btnToSyp.classList.add(...idleCls);
+        primaryLabel.textContent = labelForeign;
+        if (parseFloat(amountEl.value) <= 500) amountEl.value = '1500';
+      }
+      recalc();
+    };
+
+    const recalc = () => {
+      const amount = Math.max(0, parseFloat(amountEl.value) || 0);
+      const rate = Math.max(0.01, parseFloat(rateEl.value) || 122);
+      const code = codeEl.value;
+
+      if (direction === 'to_syp') {
+        const newSyp = amount * rate;
+        const oldSyp = newSyp * 100;
+        outNew.textContent = `${Math.round(newSyp).toLocaleString('en-US')} SYP`;
+        outOld.textContent = `${Math.round(oldSyp).toLocaleString('en-US')}`;
+        const notes500 = Math.floor(newSyp / 500);
+        outBills.textContent = `≈ ${notes500.toLocaleString('en-US')} × 500 SYP`;
+      } else {
+        const foreignVal = amount / rate;
+        const oldSyp = amount * 100;
+        outNew.textContent = `${foreignVal.toFixed(2)} ${code}`;
+        outOld.textContent = `${Math.round(oldSyp).toLocaleString('en-US')}`;
+        outBills.textContent = `${Math.round(amount).toLocaleString('en-US')} New SYP ÷ ${rate}`;
+      }
+    };
+
+    btnToSyp.onclick = () => setMode('to_syp');
+    btnFromSyp.onclick = () => setMode('from_syp');
+
+    codeEl.onchange = () => {
+      const selected = codeEl.value;
+      if (rates[selected]) rateEl.value = String(rates[selected]);
+      recalc();
+    };
+
+    amountEl.oninput = recalc;
+    rateEl.oninput = recalc;
+
+    app.querySelectorAll('.q-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const v = (btn as HTMLElement).dataset.preset;
+        if (v) {
+          amountEl.value = v;
+          recalc();
+        }
+      });
+    });
+
+    recalc();
+  }
+
+  initCurrencyTool();
+  document.addEventListener('astro:page-load', initCurrencyTool);
+</script>

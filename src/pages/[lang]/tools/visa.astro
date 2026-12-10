@@ -1,0 +1,286 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import {
+  BORDER_CROSSINGS_2026,
+  SITE_URL,
+  VISA_RULES_2026,
+} from '../../../data/syria-2026';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+
+const t = {
+  en: {
+    h1: '2026 Syria Visa & Border Crossing Checker',
+    lead: 'Updated after the November 13, 2026 policy shift and December 4, 2026 Lebanon border hours update. Check your nationality fee in USD cash and entry port timing.',
+    natLabel: 'Select Your Passport Nationality',
+    portLabel: 'Select Your Planned Entry Port',
+    statusLabels: {
+      visa_free: 'Visa-Free Entry',
+      voa: 'Visa on Arrival (USD Cash)',
+      prior_approval: 'Prior Approval Required',
+    },
+    feeLabel: 'Estimated Border Fee (USD Cash)',
+    hoursLabel: 'Operating Hours',
+    routeLabel: 'Typical Transfer',
+    checklistTitle: 'Mandatory 2026 Border Checklist',
+    checklist: [
+      'Passport valid for at least 6 months beyond entry date.',
+      'Zero Israeli entry/exit stamps or land-border stamps from Egypt/Jordan crossings into Israel.',
+      'Exact visa fee in crisp, unmarked US Dollar cash (no cards accepted at border counters).',
+      'Confirmed return/onward ticket & first hotel address (for non-Syrian citizens).',
+    ],
+    partnerCta: 'Need prior approval or airport/border VIP pickup?',
+    disclaimer: 'Border policies can change at short notice. Always verify with your airline or licensed local partner 72 hours before travel.',
+  },
+  ar: {
+    h1: 'فاحص تأشيرة سوريا وساعات المعابر الحدودية 2026',
+    lead: 'محدّث بعد قرار 13 نوفمبر 2026 بإلغاء الموافقة المسبقة لعدة جنسيات وتحديث ساعات معبر المصنع في 4 ديسمبر 2026. افحص رسومك وساعات عبورك فوراً.',
+    natLabel: 'اختر جنسية جواز السفر',
+    portLabel: 'اختر منفذ الدخول المخطط له',
+    statusLabels: {
+      visa_free: 'دخول بدون رسوم تأشيرة',
+      voa: 'تأشيرة عند الوصول (نقداً بالدولار)',
+      prior_approval: 'تتطلب موافقة مسبقة قبل السفر',
+    },
+    feeLabel: 'رسوم المعبر التقديرية (دولار كاش)',
+    hoursLabel: 'ساعات العمل الرسمية',
+    routeLabel: 'مدة التوصيل المعتادة',
+    checklistTitle: 'قائمة التحقق الإلزامية قبل الوصول للمعبر',
+    checklist: [
+      'جواز سفر صالح لمدة لا تقل عن 6 أشهر من تاريخ الدخول.',
+      'خلو الجواز تماماً من أي أختام إسرائيلية أو أختام معابر برية حدودية معها.',
+      'مبلغ التأشيرة نقداً بأوراق دولار أمريكي جديدة ونظيفة (لا يُقبل الدفع بالبطاقة).',
+      'تذكرة عودة وعنوان أول فندق (للمسافرين من غير حملة الجنسية السورية).',
+    ],
+    partnerCta: 'تحتاج موافقة مسبقة أو استقبال وتوصيل خاص من المطار أو المعبر؟',
+    disclaimer: 'قد تتغير تعليمات المعابر دون إشعار مسبق. يُرجى التأكد قبل السفر بـ 72 ساعة عبر شريكك المحلي المرخّص.',
+  },
+  fr: {
+    h1: 'Vérificateur Visa Syrie & Postes Frontières 2026',
+    lead: 'Mis à jour suite aux règles du 13 nov. 2026 et aux horaires du 4 déc. 2026 à Masnaa (Liban). Vérifiez vos frais en USD espèces et les horaires.',
+    natLabel: 'Votre nationalité de passeport',
+    portLabel: 'Votre point d’entrée prévu',
+    statusLabels: {
+      visa_free: 'Entrée sans visa',
+      voa: 'Visa à l’arrivée (USD espèces)',
+      prior_approval: 'Approbation préalable requise',
+    },
+    feeLabel: 'Frais estimés à la frontière (USD cash)',
+    hoursLabel: 'Horaires d’ouverture',
+    routeLabel: 'Transfert habituel',
+    checklistTitle: 'Checklist Frontière 2026 Obligatoire',
+    checklist: [
+      'Passeport valide au moins 6 mois après la date d’entrée.',
+      'Aucun tampon israélien ni tampon frontalier terrestre associé.',
+      'Montant exact en billets USD neufs (aucune carte acceptée à la frontière).',
+      'Billet retour et adresse du premier hôtel (pour les non-Syriens).',
+    ],
+    partnerCta: 'Besoin d’une approbation préalable ou d’un transfert privé ?',
+    disclaimer: 'Les règles frontalières peuvent évoluer rapidement. Vérifiez toujours 72h avant le départ.',
+  },
+  de: {
+    h1: 'Syrien Visa- & Grenzübergangs-Checker 2026',
+    lead: 'Aktualisiert nach der Regeländerung vom 13. Nov. 2026 und den neuen Masnaa-Grenzzeiten (4. Dez. 2026). Prüfen Sie Gebühren in USD-Bargeld und Öffnungszeiten.',
+    natLabel: 'Staatsangehörigkeit (Reisepass)',
+    portLabel: 'Geplanter Einreisepunkt',
+    statusLabels: {
+      visa_free: 'Visumfreie Einreise',
+      voa: 'Visum bei Ankunft (USD bar)',
+      prior_approval: 'Vorabgenehmigung erforderlich',
+    },
+    feeLabel: 'Geschätzte Grenzgebühr (USD bar)',
+    hoursLabel: 'Öffnungszeiten',
+    routeLabel: 'Übliche Transferzeit',
+    checklistTitle: 'Pflicht-Checkliste für die Grenze 2026',
+    checklist: [
+      'Reisepass mindestens 6 Monate über das Einreisedatum hinaus gültig.',
+      'Keine israelischen Stempel oder entsprechende Landgrenzstempel im Pass.',
+      'Passende Visagebühr in druckfrischen USD-Scheinen (keine Kartenzahlung).',
+      'Rückflugticket und erste Hoteladresse (für Nicht-Syrer).',
+    ],
+    partnerCta: 'Vorabgenehmigung oder privaten Flughafen-/Grenztransfer benötigt?',
+    disclaimer: 'Grenzbestimmungen können sich kurzfristig ändern. Bitte 72 Stunden vor Abreise gegenprüfen.',
+  },
+}[lang];
+
+const visaPayload = JSON.stringify(
+  VISA_RULES_2026.map((r) => ({
+    code: r.code,
+    country: r.country[lang],
+    status: r.status,
+    statusLabel: t.statusLabels[r.status],
+    feeUsd: r.feeUsd,
+    note: r.note[lang],
+  }))
+);
+
+const portsPayload = JSON.stringify(
+  BORDER_CROSSINGS_2026.map((p) => ({
+    id: p.id,
+    name: p.name[lang],
+    hours: p.hours[lang],
+    fromCity: p.fromCity[lang],
+    transferTime: p.transferTime[lang],
+    tip: p.tip[lang],
+  }))
+);
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: t.h1,
+  url: `${SITE_URL}/${lang}/tools/visa/`,
+  applicationCategory: 'TravelApplication',
+  operatingSystem: 'Web',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={t.lead} schema={appSchema}>
+  <section class="bg-[var(--color-petrol)] py-14 text-white">
+    <div class="q-container max-w-5xl space-y-4">
+      <Breadcrumbs items={[{ label: copy.nav.home, href: `/${lang}/` }, { label: copy.nav.tools, href: `/${lang}/tools/` }, { label: copy.toolsSection.cards.visa.badge }]} />
+      <a href={`/${lang}/tools/`} class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-amber-luminous)] hover:underline">
+        <span>{lang === 'ar' ? '→' : '←'}</span>
+        <span>{copy.common.backToTools}</span>
+      </a>
+      <h1 class="text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">{t.h1}</h1>
+      <p class="max-w-3xl text-sm leading-relaxed text-white/80 sm:text-base">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container max-w-5xl space-y-10" id="q-visa-app" data-visas={visaPayload} data-ports={portsPayload}>
+      <!-- INTERACTIVE SELECTORS -->
+      <div class="q-card p-6 sm:p-9 space-y-8">
+        <div class="grid gap-6 md:grid-cols-2">
+          <div>
+            <label for="q-visa-nat" class="mb-2 block text-xs font-bold uppercase tracking-wide text-[var(--color-petrol-muted)]">
+              {t.natLabel}
+            </label>
+            <select id="q-visa-nat" class="q-input text-base font-bold">
+              {VISA_RULES_2026.map((v) => (
+                <option value={v.code}>{v.country[lang]}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label for="q-visa-port" class="mb-2 block text-xs font-bold uppercase tracking-wide text-[var(--color-petrol-muted)]">
+              {t.portLabel}
+            </label>
+            <select id="q-visa-port" class="q-input text-base font-bold">
+              {BORDER_CROSSINGS_2026.map((p) => (
+                <option value={p.id}>{p.name[lang]}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <!-- LIVE VERDICT CARDS -->
+        <div class="grid gap-6 md:grid-cols-2">
+          <div class="rounded-2xl bg-[var(--color-petrol)] p-6 text-white space-y-3">
+            <span id="q-v-badge" class="inline-flex rounded-full bg-[var(--color-turquoise)]/25 px-3 py-1 text-xs font-bold text-[var(--color-amber-luminous)]">
+              Visa on Arrival
+            </span>
+            <div class="flex items-baseline justify-between gap-4">
+              <span class="text-xs text-white/75">{t.feeLabel}</span>
+              <span id="q-v-fee" class="q-mono text-3xl font-extrabold text-white">$200</span>
+            </div>
+            <p id="q-v-note" class="text-sm leading-relaxed text-white/85"></p>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-seamist)] p-6 space-y-3">
+            <div id="q-p-name" class="text-base font-extrabold text-[var(--color-petrol)]"></div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="rounded-xl bg-white p-3">
+                <span class="block text-[var(--color-petrol-muted)]">{t.hoursLabel}</span>
+                <strong id="q-p-hours" class="mt-0.5 block text-[var(--color-teal)]"></strong>
+              </div>
+              <div class="rounded-xl bg-white p-3">
+                <span class="block text-[var(--color-petrol-muted)]">{t.routeLabel}</span>
+                <strong id="q-p-time" class="mt-0.5 block text-[var(--color-petrol)]"></strong>
+              </div>
+            </div>
+            <p id="q-p-tip" class="text-xs leading-relaxed text-[var(--color-petrol-muted)]"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CHECKLIST -->
+      <div class="q-card p-6 sm:p-8 space-y-4">
+        <h2 class="text-xl font-extrabold">{t.checklistTitle}</h2>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {t.checklist.map((item, i) => (
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--color-border-soft)] bg-[var(--color-ivory)] p-4 text-sm transition-colors hover:border-[var(--color-turquoise)]">
+              <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-[var(--color-teal)]" id={`chk-${i}`} />
+              <span>{item}</span>
+            </label>
+          ))}
+        </div>
+
+        <div class="mt-6 flex flex-col items-start justify-between gap-4 rounded-xl bg-[var(--color-seamist)] p-5 sm:flex-row sm:items-center">
+          <p class="text-sm font-bold text-[var(--color-petrol)]">{t.partnerCta}</p>
+          <a href={`/${lang}/contact/`} class="q-btn-primary shrink-0 text-sm">
+            {copy.common.requestQuote}
+          </a>
+        </div>
+
+        <p class="text-xs text-[var(--color-petrol-muted)]">
+          <strong>{copy.common.disclaimerTitle}:</strong> {t.disclaimer}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initVisaTool() {
+    const root = document.getElementById('q-visa-app');
+    if (!root) return;
+    const visas = JSON.parse(root.dataset.visas || '[]');
+    const ports = JSON.parse(root.dataset.ports || '[]');
+    const natSel = document.getElementById('q-visa-nat') as HTMLSelectElement | null;
+    const portSel = document.getElementById('q-visa-port') as HTMLSelectElement | null;
+    if (!natSel || !portSel) return;
+
+    const render = () => {
+      const v = visas.find((x: any) => x.code === natSel.value) || visas[0];
+      const p = ports.find((x: any) => x.id === portSel.value) || ports[0];
+      const badge = document.getElementById('q-v-badge');
+      const fee = document.getElementById('q-v-fee');
+      const note = document.getElementById('q-v-note');
+      const pName = document.getElementById('q-p-name');
+      const pHours = document.getElementById('q-p-hours');
+      const pTime = document.getElementById('q-p-time');
+      const pTip = document.getElementById('q-p-tip');
+
+      if (v && badge && fee && note) {
+        badge.textContent = v.statusLabel;
+        fee.textContent = v.feeUsd === 0 ? '$0' : `$${v.feeUsd}`;
+        note.textContent = v.note;
+      }
+      if (p && pName && pHours && pTime && pTip) {
+        pName.textContent = p.name;
+        pHours.textContent = p.hours;
+        pTime.textContent = `${p.fromCity} (${p.transferTime})`;
+        pTip.textContent = p.tip;
+      }
+    };
+
+    natSel.onchange = render;
+    portSel.onchange = render;
+    render();
+  }
+
+  initVisaTool();
+  document.addEventListener('astro:page-load', initVisaTool);
+</script>

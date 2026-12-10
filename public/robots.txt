@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# AI Search & Citation Crawlers (GEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://qantoria.com/sitemap-index.xml

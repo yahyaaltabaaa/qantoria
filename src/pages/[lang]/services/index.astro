@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import { STANDALONE_SERVICES_2026 } from '../../../data/services-2026';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+
+const t = {
+  en: {
+    h1: 'Standalone Syria Travel Services (2026)',
+    lead: 'Traveling independently and only need a private airport/border transfer, licensed day guide, boutique Damascus riad, or prior visa assistance? Book just what you need via vetted local partners.',
+    navLabel: 'Services',
+    viewDetails: 'View service details',
+  },
+  ar: {
+    h1: 'الخدمات السياحية الفردية في سوريا (2026)',
+    lead: 'تسافر بشكل مستقل وتحتاج فقط توصيلاً خاصاً من المطار/المعبر، أو مرشداً مرخّصاً ليوم، أو حجز بيت دمشقي تراثي، أو مساعدة فيزا؟ اختر الخدمة التي تحتاجها فقط.',
+    navLabel: 'الخدمات الفردية',
+    viewDetails: 'تفاصيل الخدمة',
+  },
+  fr: {
+    h1: 'Services à la Carte en Syrie (2026)',
+    lead: 'Besoin uniquement d’un transfert aéroport/frontière, d’un guide privé, d’un riad ou d’une aide visa ?',
+    navLabel: 'Services',
+    viewDetails: 'Voir les détails',
+  },
+  de: {
+    h1: 'Einzelleistungen für Syrien (2026)',
+    lead: 'Sie reisen individuell und benötigen nur einen Grenztransfer, privaten Guide, Boutique-Riad oder Visahilfe?',
+    navLabel: 'Leistungen',
+    viewDetails: 'Details ansehen',
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={t.lead}>
+  <section class="bg-[var(--color-petrol)] py-16 text-white">
+    <div class="q-container max-w-5xl space-y-4">
+      <Breadcrumbs items={[{ label: copy.nav.home, href: `/${lang}/` }, { label: t.navLabel }]} />
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{t.h1}</h1>
+      <p class="max-w-3xl text-base text-white/80">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container grid gap-7 md:grid-cols-2" data-stagger-group>
+      {STANDALONE_SERVICES_2026.map((svc) => (
+        <article data-stagger-item class="q-card q-card-hover overflow-hidden flex flex-col">
+          <a href={`/${lang}/services/${svc.slug}/`} class="block aspect-[16/9] overflow-hidden bg-[var(--color-night)]">
+            <img src={svc.image} alt={svc.title[lang]} loading="lazy" class="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
+          </a>
+          <div class="flex flex-1 flex-col justify-between p-7 space-y-4">
+            <div class="space-y-2.5">
+              <h2 class="text-xl font-extrabold">
+                <a href={`/${lang}/services/${svc.slug}/`} class="hover:text-[var(--color-teal)]">{svc.title[lang]}</a>
+              </h2>
+              <p class="text-sm text-[var(--color-petrol-muted)]">{svc.summary[lang]}</p>
+            </div>
+            <div class="flex items-center justify-between border-t border-[var(--color-border-soft)] pt-4">
+              <div>
+                <span class="q-mono text-xl font-extrabold text-[var(--color-petrol)]">~${svc.fromUsd}</span>
+                <span class="ms-1 text-xs text-[var(--color-petrol-muted)]">{svc.unit[lang]}</span>
+              </div>
+              <a href={`/${lang}/services/${svc.slug}/`} class="q-btn-primary text-xs">{t.viewDetails}</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

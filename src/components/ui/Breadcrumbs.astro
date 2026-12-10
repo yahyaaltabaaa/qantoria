@@ -1,0 +1,53 @@
+---
+import JsonLd from '../seo/JsonLd.astro';
+import { SITE_URL } from '../../data/syria-2026';
+
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+  inverted?: boolean;
+}
+
+const { items, inverted = true } = Astro.props;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.label,
+    ...(item.href ? { item: new URL(item.href, SITE_URL).href } : {}),
+  })),
+};
+---
+
+<JsonLd data={breadcrumbSchema} />
+<nav aria-label="Breadcrumb" class="mb-4">
+  <ol class:list={['flex flex-wrap items-center gap-2 text-xs font-semibold', inverted ? 'text-white/70' : 'text-[var(--color-petrol-muted)]']}>
+    {items.map((item, idx) => (
+      <li class="inline-flex items-center gap-2">
+        {idx > 0 && <span aria-hidden="true" class="opacity-45">/</span>}
+        {item.href ? (
+          <a
+            href={item.href}
+            class:list={[
+              'transition-colors hover:underline',
+              inverted ? 'hover:text-[var(--color-amber-luminous)]' : 'hover:text-[var(--color-teal)]',
+            ]}
+          >
+            {item.label}
+          </a>
+        ) : (
+          <span class:list={[inverted ? 'text-[var(--color-amber-luminous)]' : 'text-[var(--color-petrol)]']} aria-current="page">
+            {item.label}
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

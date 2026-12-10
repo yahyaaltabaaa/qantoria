@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import { SITE_EMAIL } from '../../../data/syria-2026';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+
+const t = {
+  en: {
+    h1: 'Partner With Qantoria — For Licensed Syrian Operators & Boutique Hotels',
+    lead: 'Receive pre-qualified, structured international & diaspora trip briefs directly to your desk. Zero upfront listing fees—performance-based referral partnerships only.',
+    navLabel: 'Partners',
+    whoTitle: 'Who We Partner With',
+    who: [
+      'Ministry-licensed Syrian inbound tour operators in Damascus & Aleppo.',
+      'Restored boutique courtyard hotels (riads) with transparent USD/New SYP rates.',
+      'Licensed multilingual guides (EN / FR / DE / AR) and VIP border transfer fleets.',
+    ],
+    howTitle: 'Why Operators Love Qantoria Leads',
+    how: [
+      'Every traveler arrives educated on 2026 visas, cash-only rules, and realistic budgets—saving your team hours of repetitive basic questions.',
+      'You handle 100% of ground execution and direct client communication; Qantoria focuses on global SEO, multilingual tools, and high-intent traveler acquisition.',
+    ],
+    ctaBtn: 'Apply as a Vetted Partner (info@qantoria.com)',
+  },
+  ar: {
+    h1: 'شراكة قنتوريا — للمكاتب السياحية السورية المرخّصة والفنادق التراثية',
+    lead: 'استقبل طلبات سفر منظّمة وجاهزة من مسافرين دوليين ومغتربين مباشرة إلى مكتبك. بدون أي رسوم اشتراك مسبقة — شراكة عمولة شفافة على الحجوزات المؤكدة فقط.',
+    navLabel: 'للشركاء والمكاتب',
+    whoTitle: 'مع من نتعاون؟',
+    who: [
+      'المكاتب السياحية السورية المرخّصة رسمياً في دمشق وحلب والساحل.',
+      'الفنادق الدمشقية والتراثية المرمّمة ذات التسعير الشفاف والخدمة الراقية.',
+      'المرشدون السياحيون المرخّصون (EN / FR / DE / AR) وشركات النقل والـ VIP من المعابر.',
+    ],
+    howTitle: 'لماذا يفضّل الشركاء عملاء قنتوريا؟',
+    how: [
+      'يصلك العميل وهو على دراية كاملة بالتأشيرات والدفع النقدي والميزانية الواقعية عبر أدواتنا، مما يوفّر على فريقك ساعات من الأسئلة المكررة.',
+      'أنت تتولى التنفيذ الميداني الكامل والتواصل مع العميل، بينما تركز قنتوريا على السيو العالمي وجذب المسافرين ذوي النية العالية للشراء.',
+    ],
+    ctaBtn: 'تقدّم بطلب انضمام كشريك معتمد (info@qantoria.com)',
+  },
+  fr: {
+    h1: 'Devenir Partenaire — Agences Syriennes Agréées & Hôtels de Charme',
+    lead: 'Recevez des fiches voyageurs qualifiées et structurées sans frais d’inscription fixes.',
+    navLabel: 'Partenaires',
+    whoTitle: 'Qui peut rejoindre le réseau ?',
+    who: [
+      'Opérateurs réceptifs syriens agréés à Damas et Alep.',
+      'Hôtels-riads de charme aux tarifs transparents.',
+      'Guides certifiés (FR/EN/DE/AR) et transferts VIP frontières.',
+    ],
+    howTitle: 'Avantages du partenariat',
+    how: [
+      'Voyageurs déjà informés sur les visas, espèces et budgets 2026.',
+      'Vous gérez l’exécution terrain ; Qantoria gère l’acquisition SEO multilingue.',
+    ],
+    ctaBtn: 'Postuler comme partenaire (info@qantoria.com)',
+  },
+  de: {
+    h1: 'Partner werden — Für lizenzierte syrische Agenturen & Boutique-Hotels',
+    lead: 'Erhalten Sie vorqualifizierte, strukturierte Reiseanfragen ohne fixe Listungsgebühren.',
+    navLabel: 'Partner',
+    whoTitle: 'Wen wir suchen',
+    who: [
+      'Lizenzierte syrische Incoming-Agenturen in Damaskus & Aleppo.',
+      'Restaurierte Boutique-Hofhotels mit transparenten Preisen.',
+      'Lizenzierte Guides (DE/EN/FR/AR) & VIP-Grenztransfers.',
+    ],
+    howTitle: 'Ihre Vorteile als Qantoria-Partner',
+    how: [
+      'Reisende sind dank unserer 2026-Tools bereits bestens über Visa und Bargeld informiert.',
+      'Sie übernehmen die Durchführung vor Ort; Qantoria liefert internationale Nachfrage.',
+    ],
+    ctaBtn: 'Als geprüfter Partner bewerben (info@qantoria.com)',
+  },
+}[lang];
+
+const mailto = `mailto:${SITE_EMAIL}?subject=${encodeURIComponent('Qantoria Licensed Partner Application')}&body=${encodeURIComponent('Company / Hotel Name:\nCity:\nTourism License Number:\nLanguages Supported:\nWebsite / WhatsApp:\n')}`;
+---
+
+<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={t.lead}>
+  <section class="bg-[var(--color-petrol)] py-16 text-white">
+    <div class="q-container max-w-4xl space-y-4">
+      <Breadcrumbs items={[{ label: copy.nav.home, href: `/${lang}/` }, { label: t.navLabel }]} />
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{t.h1}</h1>
+      <p class="max-w-2xl text-base text-white/80">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container max-w-4xl space-y-8">
+      <div class="q-card p-8 space-y-4">
+        <h2 class="text-2xl font-extrabold">{t.whoTitle}</h2>
+        <ul class="space-y-3 text-sm text-[var(--color-petrol)]">
+          {t.who.map((w) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-turquoise)]"></span>
+              <span>{w}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="q-card p-8 space-y-4">
+        <h2 class="text-2xl font-extrabold">{t.howTitle}</h2>
+        <ul class="space-y-3 text-sm text-[var(--color-petrol-muted)]">
+          {t.how.map((h) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-amber)]"></span>
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="pt-4">
+          <a href={mailto} class="q-btn-amber text-sm">{t.ctaBtn}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

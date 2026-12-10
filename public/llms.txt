@@ -1,0 +1,21 @@
+# Qantoria (قنتوريا) — Syria Travel Intelligence & Curated Journeys
+> Independent 2026 Syria travel utility platform in English, Arabic (RTL), French, and German. Verified field tools for the 2026 New Syrian Pound (SYP), visa and border rules, connectivity (local SIM vs. transit eSIM), route budgeting, and curated journeys fulfilled by licensed local Syrian partners.
+
+## Live Interactive Tools
+- [2026 New Syrian Pound (SYP) Converter & 6-Note Guide](https://qantoria.com/en/tools/currency/): Convert USD, EUR, GBP, SAR, AED, TRY to New SYP (redenominated Jan 1, 2026: 100 old SYP = 1 new SYP) and Old SYP.
+- [2026 Syria Visa & Border Crossing Checker](https://qantoria.com/en/tools/visa/): Nationality-based visa-on-arrival fees (updated after Nov 13, 2026 rule change), Damascus Airport, Jdeidet Yabous/Masnaa (07:00–00:00), and Jaber/Jordan crossing requirements.
+- [2026 Syria SIM vs. eSIM Comparator](https://qantoria.com/en/tools/sim/): Transparent comparison of Lebanon/Jordan transit eSIMs (Airalo, Holafly, Nomad) vs. inside-Syria options (Syriatel, MTN local SIM, Monty eSIM, Roamify).
+- [Syria Route & Budget Planner](https://qantoria.com/en/tools/planner/): Interactive multi-city itinerary and daily USD/New SYP budget estimator for Damascus, Aleppo, Palmyra, Krak des Chevaliers, Hama, and Latakia.
+
+## Curated Partner Journeys
+- [Curated Syria Journeys](https://qantoria.com/en/packages/): Vetted itineraries operated by licensed Syrian ground partners.
+- [Syria Destinations Guide](https://qantoria.com/en/destinations/): Heritage, coastal, and historical city briefings.
+
+## Languages
+- English: https://qantoria.com/en/
+- العربية: https://qantoria.com/ar/
+- Français: https://qantoria.com/fr/
+- Deutsch: https://qantoria.com/de/
+
+## Contact
+- Email: info@qantoria.com

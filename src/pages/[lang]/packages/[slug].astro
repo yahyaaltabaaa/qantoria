@@ -1,0 +1,238 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import SyriaRouteMap from '../../../components/maps/SyriaRouteMap.astro';
+import { locales, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import {
+  CURATED_PACKAGES_2026,
+  SITE_EMAIL,
+  SITE_URL,
+  type CuratedPackage,
+} from '../../../data/syria-2026';
+
+export function getStaticPaths() {
+  return locales.flatMap((l) =>
+    CURATED_PACKAGES_2026.map((pkg) => ({
+      params: { lang: l.code, slug: pkg.slug },
+      props: { pkg },
+    }))
+  );
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const { pkg } = Astro.props as { pkg: CuratedPackage };
+const copy = uiCopy[lang];
+
+const labels = {
+  en: {
+    highlights: 'Journey Highlights',
+    itinerary: 'Day-by-Day Itinerary',
+    included: 'Included via Licensed Local Partner',
+    idealFor: 'Ideal For',
+    dayPrefix: 'Day',
+    customize: 'Customize in Budget Planner',
+  },
+  ar: {
+    highlights: 'أبرز مميزات البرنامج',
+    itinerary: 'البرنامج اليومي التفصيلي',
+    included: 'يشمل عبر الشريك السوري المرخّص',
+    idealFor: 'مثالية لـ',
+    dayPrefix: 'اليوم',
+    customize: 'تخصيص المسار والميزانية',
+  },
+  fr: {
+    highlights: 'Points forts du circuit',
+    itinerary: 'Itinéraire jour par jour',
+    included: 'Inclus via notre partenaire agréé',
+    idealFor: 'Idéal pour',
+    dayPrefix: 'Jour',
+    customize: 'Personnaliser dans le planificateur',
+  },
+  de: {
+    highlights: 'Reise-Highlights',
+    itinerary: 'Tagesablauf',
+    included: 'Inklusive über lizenzierten Partner',
+    idealFor: 'Ideal für',
+    dayPrefix: 'Tag',
+    customize: 'Im Routenplaner anpassen',
+  },
+}[lang];
+
+const subject = encodeURIComponent(`Partner Quote Request: ${pkg.title.en} (${pkg.days} Days)`);
+const body = encodeURIComponent(
+  `Hello Qantoria Partner Desk,\n\nI would like a quote for: ${pkg.title.en} (${pkg.days} days, est. from $${pkg.fromPriceUsd}/person).\nPreferred travel dates:\nNumber of travelers:\nEntry gateway (DAM / Beirut / Amman):\n`
+);
+const mailtoHref = `mailto:${SITE_EMAIL}?subject=${subject}&body=${body}`;
+
+
+const PKG_MAP_STOPS: Record<string, { id: string; name: string; lng: number; lat: number }[]> = {
+  'damascus-heritage-4d': [
+    { id: 'dam', name: 'Damascus', lng: 36.2913, lat: 33.5138 },
+    { id: 'maa', name: 'Maaloula', lng: 36.5446, lat: 33.8453 },
+    { id: 'bos', name: 'Bosra', lng: 36.4826, lat: 32.5177 },
+  ],
+  'grand-levant-circuit-8d': [
+    { id: 'dam', name: 'Damascus', lng: 36.2913, lat: 33.5138 },
+    { id: 'pal', name: 'Palmyra', lng: 38.2686, lat: 34.5503 },
+    { id: 'krk', name: 'Krak des Chevaliers', lng: 36.2947, lat: 34.7569 },
+    { id: 'ham', name: 'Hama', lng: 36.7552, lat: 35.1318 },
+    { id: 'alp', name: 'Aleppo', lng: 37.1612, lat: 36.2021 },
+  ],
+  'aleppo-citadel-gastronomy-5d': [
+    { id: 'dam', name: 'Damascus', lng: 36.2913, lat: 33.5138 },
+    { id: 'ham', name: 'Hama', lng: 36.7552, lat: 35.1318 },
+    { id: 'alp', name: 'Aleppo', lng: 37.1612, lat: 36.2021 },
+  ],
+  'diaspora-family-custom-7d': [
+    { id: 'dam', name: 'Damascus', lng: 36.2913, lat: 33.5138 },
+    { id: 'krk', name: 'Wadi al-Nasara', lng: 36.2947, lat: 34.7569 },
+    { id: 'lat', name: 'Latakia Coast', lng: 35.7919, lat: 35.5317 },
+  ],
+};
+const routeStops = PKG_MAP_STOPS[pkg.slug] ?? PKG_MAP_STOPS['damascus-heritage-4d'];
+
+const tripSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristTrip',
+  name: pkg.title[lang],
+  description: pkg.subtitle[lang],
+  url: `${SITE_URL}/${lang}/packages/${pkg.slug}/`,
+  touristType: pkg.idealFor[lang],
+  offers: {
+    '@type': 'Offer',
+    price: String(pkg.fromPriceUsd),
+    priceCurrency: 'USD',
+  },
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${pkg.title[lang]} | ${copy.brandName}`}
+  description={pkg.subtitle[lang]}
+  schema={tripSchema}
+>
+  <!-- HERO BANNER -->
+  <section class="relative overflow-hidden bg-[var(--color-night)] py-20 text-white">
+    <img
+      src={pkg.image}
+      alt={pkg.title[lang]}
+      class="absolute inset-0 h-full w-full object-cover opacity-40"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#06181e] via-[#06181e]/60 to-[#06181e]/40" aria-hidden="true" />
+    <div class="q-container relative z-10 max-w-5xl space-y-5">
+      <Breadcrumbs items={[{ label: copy.nav.home, href: `/${lang}/` }, { label: copy.nav.packages, href: `/${lang}/packages/` }, { label: pkg.title[lang] }]} />
+      <a href={`/${lang}/packages/`} class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-amber-luminous)] hover:underline">
+        <span>{lang === 'ar' ? '→' : '←'}</span>
+        <span>{copy.common.backToPackages}</span>
+      </a>
+      <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+        <span class="rounded-full bg-white/15 px-3 py-1 backdrop-blur-md">{pkg.badge[lang]}</span>
+        <span class="rounded-full bg-[var(--color-amber)] px-3 py-1 text-white">{pkg.days} {copy.packagesSection.daysLabel}</span>
+        <span class="text-white/80">{pkg.route[lang]}</span>
+      </div>
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{pkg.title[lang]}</h1>
+      <p class="max-w-3xl text-base text-white/85">{pkg.subtitle[lang]}</p>
+    </div>
+  </section>
+
+  <!-- BODY -->
+  <section class="q-section">
+    <div class="q-container max-w-6xl">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="space-y-10 lg:col-span-8">
+          <!-- HIGHLIGHTS -->
+          <div class="q-card p-7 space-y-4">
+            <h2 class="text-2xl font-extrabold">{labels.highlights}</h2>
+            <ul class="grid gap-3 sm:grid-cols-2">
+              {pkg.highlights[lang].map((hl) => (
+                <li class="flex items-start gap-2.5 text-sm text-[var(--color-petrol)]">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-turquoise)]"></span>
+                  <span>{hl}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- INTERACTIVE MAPLIBRE ROUTE MAP -->
+          <SyriaRouteMap id={`pkg-map-${pkg.slug}`} stops={routeStops} height="360px" title={pkg.route[lang]} />
+
+          <!-- DAY BY DAY -->
+          <div class="space-y-5">
+            <h2 class="text-2xl font-extrabold">{labels.itinerary}</h2>
+            <div class="space-y-4">
+              {pkg.itinerary.map((step) => (
+                <div class="q-card flex gap-5 p-6">
+                  <div class="q-mono flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-petrol)] text-sm font-extrabold text-[var(--color-amber-luminous)]">
+                    {step.day}
+                  </div>
+                  <div class="space-y-1.5">
+                    <h3 class="text-lg font-bold text-[var(--color-petrol)]">
+                      {labels.dayPrefix} {step.day}: {step.title[lang]}
+                    </h3>
+                    <p class="text-sm leading-relaxed text-[var(--color-petrol-muted)]">
+                      {step.desc[lang]}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- INCLUDED -->
+          <div class="q-card p-7 space-y-4">
+            <h2 class="text-xl font-extrabold">{labels.included}</h2>
+            <ul class="grid gap-3 sm:grid-cols-2 text-sm">
+              {pkg.includes[lang].map((inc) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="font-bold text-[var(--color-teal)]">✓</span>
+                  <span>{inc}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- STICKY QUOTE SIDEBAR -->
+        <aside class="lg:col-span-4">
+          <div class="sticky top-24 rounded-3xl bg-[var(--color-petrol)] p-7 text-white shadow-xl space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--color-amber-luminous)]">
+                {copy.packagesSection.fromLabel}
+              </span>
+              <div class="mt-1 flex items-baseline gap-2">
+                <span class="q-mono text-4xl font-extrabold">${pkg.fromPriceUsd}</span>
+                <span class="text-xs text-white/75">{copy.common.perPerson}</span>
+              </div>
+              <div class="q-mono mt-1 text-xs text-[var(--color-turquoise)]">
+                ≈ {(pkg.fromPriceUsd * 122).toLocaleString('en-US')} New SYP (2026)
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white/8 p-4 text-xs space-y-1">
+              <span class="font-bold text-[var(--color-amber-luminous)]">{labels.idealFor}:</span>
+              <p class="text-white/85">{pkg.idealFor[lang]}</p>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <a href={mailtoHref} class="q-btn-amber w-full text-center text-sm">
+                {copy.common.requestQuote}
+              </a>
+              <a
+                href={`/${lang}/tools/planner/`}
+                class="inline-flex w-full items-center justify-center rounded-full border border-white/25 bg-white/8 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-white/15"
+              >
+                {labels.customize}
+              </a>
+            </div>
+
+            <p class="text-[11px] leading-relaxed text-white/65">
+              {copy.packagesSection.partnerNote}
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

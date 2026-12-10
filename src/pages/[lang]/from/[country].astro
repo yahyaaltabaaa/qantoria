@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import { locales, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import { COUNTRY_CORRIDORS_2026, type CountryCorridor } from '../../../data/corridors-2026';
+import { CURATED_PACKAGES_2026, SITE_URL } from '../../../data/syria-2026';
+
+export function getStaticPaths() {
+  return locales.flatMap((l) =>
+    COUNTRY_CORRIDORS_2026.map((corridor) => ({
+      params: { lang: l.code, country: corridor.slug },
+      props: { corridor },
+    }))
+  );
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const { corridor } = Astro.props as { corridor: CountryCorridor };
+const copy = uiCopy[lang];
+
+const recPackages = CURATED_PACKAGES_2026.filter((p) => corridor.recommendedSlugs.includes(p.slug));
+
+const t = {
+  en: {
+    fromHub: 'Travel From',
+    h1: `Traveling to Syria from ${corridor.name.en} (2026 Guide)`,
+    hubsTitle: 'Best Flight Hubs & Border Transfers',
+    visaTitle: '2026 Visa & Passport Rules',
+    cashTitle: 'Cash & Currency Prep',
+    diasporaTitle: 'Local & Diaspora Insight',
+    recTitle: `Recommended Journeys from ${corridor.name.en}`,
+  },
+  ar: {
+    fromHub: 'السفر من بلدك',
+    h1: `السفر إلى سوريا من ${corridor.name.ar} (دليل 2026 الكامل)`,
+    hubsTitle: 'أفضل خطوط الطيران ومسارات العبور',
+    visaTitle: 'تحديثات التأشيرة والجواز 2026',
+    cashTitle: 'تجهيز النقد والعملة قبل السفر',
+    diasporaTitle: 'نصيحة خاصة للمسافرين والجالية',
+    recTitle: `برامج مقترحة للقادمين من ${corridor.name.ar}`,
+  },
+  fr: {
+    fromHub: 'Depuis votre pays',
+    h1: `Voyager en Syrie depuis ${corridor.name.fr} (Guide 2026)`,
+    hubsTitle: 'Meilleurs vols & transferts frontaliers',
+    visaTitle: 'Règles Visa & Passeport 2026',
+    cashTitle: 'Préparation espèces & change',
+    diasporaTitle: 'Conseil pratique & Diaspora',
+    recTitle: `Circuits recommandés depuis ${corridor.name.fr}`,
+  },
+  de: {
+    fromHub: 'Anreise nach Land',
+    h1: `Von ${corridor.name.de} nach Syrien reisen (2026 Guide)`,
+    hubsTitle: 'Beste Flugverbindungen & Transfers',
+    visaTitle: 'Visum- & Passregeln 2026',
+    cashTitle: 'Bargeld- & Währungstipps',
+    diasporaTitle: 'Praxis- & Diaspora-Tipp',
+    recTitle: `Empfohlene Reisen ab ${corridor.name.de}`,
+  },
+}[lang];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: t.h1,
+  url: `${SITE_URL}/${lang}/from/${corridor.slug}/`,
+  dateModified: '2026-12-10',
+  author: { '@type': 'Organization', name: 'Qantoria' },
+};
+---
+
+<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={corridor.bestHubs[lang]} schema={articleSchema}>
+  <section class="bg-[var(--color-petrol)] py-16 text-white">
+    <div class="q-container max-w-5xl space-y-4">
+      <Breadcrumbs
+        items={[
+          { label: copy.nav.home, href: `/${lang}/` },
+          { label: t.fromHub, href: `/${lang}/from/` },
+          { label: corridor.name[lang] },
+        ]}
+      />
+      <div class="flex flex-wrap items-center gap-3 text-sm font-bold">
+        <span class="text-3xl">{corridor.flag}</span>
+        <span class="q-mono rounded-full bg-white/15 px-3 py-1 text-xs">{corridor.primaryAirports}</span>
+        <span class="rounded-full bg-[var(--color-amber)] px-3 py-1 text-xs text-white">{corridor.avgTravelTime[lang]}</span>
+      </div>
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{t.h1}</h1>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container max-w-5xl space-y-10">
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="q-card p-7 space-y-3">
+          <h2 class="text-lg font-extrabold text-[var(--color-teal)]">{t.hubsTitle}</h2>
+          <p class="text-sm leading-relaxed text-[var(--color-petrol-muted)]">{corridor.bestHubs[lang]}</p>
+        </div>
+
+        <div class="q-card p-7 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-extrabold text-[var(--color-teal)]">{t.visaTitle}</h2>
+            <span class="q-mono rounded-full bg-[var(--color-petrol)] px-3 py-1 text-xs font-bold text-[var(--color-amber-luminous)]">
+              ${corridor.visaFeeUsd} USD
+            </span>
+          </div>
+          <p class="text-sm leading-relaxed text-[var(--color-petrol-muted)]">{corridor.visaNote[lang]}</p>
+        </div>
+
+        <div class="q-card p-7 space-y-3">
+          <h2 class="text-lg font-extrabold text-[var(--color-teal)]">{t.cashTitle}</h2>
+          <p class="text-sm leading-relaxed text-[var(--color-petrol-muted)]">{corridor.currencyTip[lang]}</p>
+        </div>
+
+        <div class="q-card p-7 space-y-3">
+          <h2 class="text-lg font-extrabold text-[var(--color-teal)]">{t.diasporaTitle}</h2>
+          <p class="text-sm leading-relaxed text-[var(--color-petrol-muted)]">{corridor.diasporaTip[lang]}</p>
+        </div>
+      </div>
+
+      <!-- Quick Tools Row -->
+      <div class="flex flex-wrap gap-3">
+        <a href={`/${lang}/tools/visa/`} class="q-btn-primary text-xs">{copy.toolsSection.cards.visa.title}</a>
+        <a href={`/${lang}/tools/currency/`} class="q-btn-ghost text-xs">{copy.toolsSection.cards.currency.title}</a>
+        <a href={`/${lang}/services/airport-border-transfers/`} class="q-btn-amber text-xs">{copy.common.requestQuote}</a>
+      </div>
+
+      <!-- Recommended Journeys -->
+      <div class="space-y-5">
+        <h2 class="text-2xl font-extrabold">{t.recTitle}</h2>
+        <div class="grid gap-6 md:grid-cols-2">
+          {recPackages.map((pkg) => (
+            <a href={`/${lang}/packages/${pkg.slug}/`} class="q-card q-card-hover overflow-hidden flex flex-col">
+              <img src={pkg.image} alt={pkg.title[lang]} loading="lazy" class="aspect-[16/9] w-full object-cover" />
+              <div class="p-6 space-y-2">
+                <span class="text-xs font-bold text-[var(--color-teal)]">{pkg.days} {copy.packagesSection.daysLabel} · ${pkg.fromPriceUsd}</span>
+                <h3 class="text-lg font-extrabold text-[var(--color-petrol)]">{pkg.title[lang]}</h3>
+                <p class="text-xs text-[var(--color-petrol-muted)]">{pkg.subtitle[lang]}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

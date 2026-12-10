@@ -5,56 +5,44 @@ interface Props {
   lang: LocaleCode;
   pathname: string;
   compact?: boolean;
+  inverted?: boolean;
 }
 
-const { lang, pathname, compact = false } = Astro.props;
+const { lang, pathname, compact = false, inverted = false } = Astro.props;
 ---
 
-<nav aria-label="Choose language" class:list={['language-switcher', compact && 'language-switcher--compact']}>
+<nav
+  aria-label="Choose language"
+  class:list={[
+    'q-lang-switcher inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-bold tracking-wide transition-colors',
+    compact ? 'gap-1.5' : 'gap-2',
+    inverted
+      ? 'border-white/25 bg-white/10 text-white/80'
+      : 'border-[var(--color-border-soft)] bg-white/80 text-[var(--color-petrol-muted)]',
+  ]}
+>
   {locales.map((locale, index) => (
     <>
-      {index > 0 && <span class="language-divider" aria-hidden="true">|</span>}
+      {index > 0 && <span class="opacity-35" aria-hidden="true">/</span>}
       <a
-        class="language-link"
         href={localizedPath(locale.code, pathname)}
         lang={locale.code}
         hreflang={locale.hreflang}
         aria-current={lang === locale.code ? 'page' : undefined}
         aria-label={locale.nativeLabel}
+        class:list={[
+          'rounded px-1 py-0.5 transition-colors',
+          lang === locale.code
+            ? inverted
+              ? 'text-[var(--color-amber-luminous)]'
+              : 'text-[var(--color-teal)]'
+            : inverted
+              ? 'hover:text-white'
+              : 'hover:text-[var(--color-petrol)]',
+        ]}
       >
         {locale.label}
       </a>
     </>
   ))}
 </nav>
-
-<style>
-  .language-switcher {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    color: var(--color-petrol-muted);
-    font-size: 0.8rem;
-    font-weight: 700;
-  }
-
-  .language-switcher--compact {
-    gap: 0.45rem;
-  }
-
-  .language-link {
-    border-radius: 0.25rem;
-    padding-block: 0.25rem;
-    transition: color 160ms ease;
-  }
-
-  .language-link:hover,
-  .language-link[aria-current="page"] {
-    color: var(--color-teal);
-  }
-
-  .language-divider {
-    color: var(--color-border-soft);
-    font-weight: 400;
-  }
-</style>

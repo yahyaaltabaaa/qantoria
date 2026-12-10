@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+
+const tools = [
+  {
+    href: `/${lang}/tools/currency/`,
+    badge: copy.toolsSection.cards.currency.badge,
+    title: copy.toolsSection.cards.currency.title,
+    desc: copy.toolsSection.cards.currency.desc,
+    accent: 'from-[#0b5d6b] to-[#14a3ae]',
+  },
+  {
+    href: `/${lang}/tools/visa/`,
+    badge: copy.toolsSection.cards.visa.badge,
+    title: copy.toolsSection.cards.visa.title,
+    desc: copy.toolsSection.cards.visa.desc,
+    accent: 'from-[#d9822b] to-[#f0a952]',
+  },
+  {
+    href: `/${lang}/tools/sim/`,
+    badge: copy.toolsSection.cards.sim.badge,
+    title: copy.toolsSection.cards.sim.title,
+    desc: copy.toolsSection.cards.sim.desc,
+    accent: 'from-[#072b33] to-[#0b5d6b]',
+  },
+  {
+    href: `/${lang}/tools/planner/`,
+    badge: copy.toolsSection.cards.planner.badge,
+    title: copy.toolsSection.cards.planner.title,
+    desc: copy.toolsSection.cards.planner.desc,
+    accent: 'from-[#14a3ae] to-[#0b5d6b]',
+  },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${copy.nav.tools} | ${copy.brandName}`}
+  description={copy.toolsSection.subtitle}
+>
+  <section class="bg-[var(--color-petrol)] py-16 text-white">
+    <div class="q-container max-w-4xl space-y-4">
+      <Breadcrumbs items={[{ label: copy.nav.home, href: `/${lang}/` }, { label: copy.nav.tools }]} />
+      <span class="inline-flex rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-bold text-[var(--color-amber-luminous)]">
+        {copy.common.verifiedDec2026}
+      </span>
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">
+        {copy.toolsSection.title}
+      </h1>
+      <p class="max-w-2xl text-base text-white/80">
+        {copy.toolsSection.subtitle}
+      </p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container grid gap-6 md:grid-cols-2">
+      {tools.map((t, i) => (
+        <a href={t.href} class="q-card q-card-hover group flex flex-col justify-between p-8">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class={`q-mono inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${t.accent} text-sm font-bold text-white`}>
+                0{i + 1}
+              </span>
+              <span class="rounded-full bg-[var(--color-seamist)] px-3 py-1 text-xs font-bold text-[var(--color-teal)]">
+                {t.badge}
+              </span>
+            </div>
+            <h2 class="text-2xl font-bold group-hover:text-[var(--color-teal)]">{t.title}</h2>
+            <p class="text-sm leading-relaxed text-[var(--color-petrol-muted)]">{t.desc}</p>
+          </div>
+          <div class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[var(--color-teal)]">
+            <span>{copy.toolsSection.openTool}</span>
+            <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

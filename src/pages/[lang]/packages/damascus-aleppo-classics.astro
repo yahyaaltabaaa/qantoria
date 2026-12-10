@@ -1,0 +1,8 @@
+---
+import { getLocaleStaticPaths } from '../../../i18n/locales';
+
+export const getStaticPaths = getLocaleStaticPaths;
+
+const { lang } = Astro.params;
+return Astro.redirect(`/${lang}/packages/grand-levant-circuit-8d/`, 301);
+---

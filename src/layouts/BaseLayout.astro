@@ -1,38 +1,84 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import MetaHead from '../components/seo/MetaHead.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
 import Header from '../components/common/Header.astro';
 import Footer from '../components/common/Footer.astro';
 import '../styles/global.css';
 import { getLocale, type LocaleCode } from '../i18n/locales';
+import { SITE_EMAIL, SITE_URL } from '../data/syria-2026';
 
 interface Props {
   lang: LocaleCode;
   title: string;
   description: string;
   pathname?: string;
+  transparentHeader?: boolean;
+  ogImage?: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { lang, title, description, pathname = Astro.url.pathname } = Astro.props;
+const {
+  lang,
+  title,
+  description,
+  pathname = Astro.url.pathname,
+  transparentHeader = false,
+  ogImage,
+  schema,
+} = Astro.props;
+
 const locale = getLocale(lang);
+
+const baseOrgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Qantoria',
+  alternateName: 'قنتوريا',
+  url: SITE_URL,
+  logo: `${SITE_URL}/brand/qantoria-app-icon-1024.png`,
+  email: SITE_EMAIL,
+  description: 'Independent 2026 Syria travel intelligence platform & curated journeys operated by licensed local partners.',
+};
+
+const combinedSchema = schema
+  ? Array.isArray(schema)
+    ? [baseOrgSchema, ...schema]
+    : [baseOrgSchema, schema]
+  : baseOrgSchema;
 ---
 
 <!doctype html>
 <html lang={lang} dir={locale.direction}>
   <head>
-    <MetaHead lang={lang} title={title} description={description} pathname={pathname} />
+    <MetaHead
+      lang={lang}
+      title={title}
+      description={description}
+      pathname={pathname}
+      ogImage={ogImage}
+    />
+    <JsonLd data={combinedSchema} />
     <ClientRouter />
   </head>
   <body>
-    <a class="skip-link" href="#main-content">{lang === 'ar' ? 'انتقل إلى المحتوى' : lang === 'fr' ? 'Aller au contenu' : lang === 'de' ? 'Zum Inhalt' : 'Skip to content'}</a>
-    <Header lang={lang} pathname={pathname} />
-    <main id="main-content">
+    <div id="q-scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">
+      {lang === 'ar'
+        ? 'انتقل إلى المحتوى'
+        : lang === 'fr'
+          ? 'Aller au contenu'
+          : lang === 'de'
+            ? 'Zum Inhalt'
+            : 'Skip to content'}
+    </a>
+    <Header lang={lang} pathname={pathname} transparent={transparentHeader} />
+    <main id="main-content" class:list={[!transparentHeader && 'pt-20']}>
       <slot />
     </main>
     <Footer lang={lang} pathname={pathname} />
     <script>
-      import '../scripts/lenis';
-      import '../scripts/animations';
+      import '../scripts/motion';
     </script>
   </body>
 </html>
@@ -43,11 +89,12 @@ const locale = getLocale(lang);
     z-index: 100;
     inset-block-start: 1rem;
     inset-inline-start: 1rem;
-    transform: translateY(-180%);
+    transform: translateY(-200%);
     border-radius: 0.5rem;
     background: var(--color-petrol);
     padding: 0.7rem 1rem;
     color: white;
+    font-weight: 600;
   }
 
   .skip-link:focus {

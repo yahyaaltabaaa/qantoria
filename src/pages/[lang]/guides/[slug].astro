@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import FaqAccordion from '../../../components/ui/FaqAccordion.astro';
+import { locales, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import { EDITORIAL_GUIDES_2026, type EditorialGuide } from '../../../data/guides-2026';
+import { SITE_URL } from '../../../data/syria-2026';
+
+export function getStaticPaths() {
+  return locales.flatMap((l) =>
+    EDITORIAL_GUIDES_2026.map((guide) => ({
+      params: { lang: l.code, slug: guide.slug },
+      props: { guide },
+    }))
+  );
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const { guide } = Astro.props as { guide: EditorialGuide };
+const copy = uiCopy[lang];
+
+const labels = {
+  en: { guides: 'Guides', faqTitle: 'Frequently Asked Questions (2026)', minRead: 'min read', updated: 'Last verified' },
+  ar: { guides: 'الأدلة', faqTitle: 'الأسئلة الشائعة (تحديث 2026)', minRead: 'دقائق قراءة', updated: 'آخر تحقق' },
+  fr: { guides: 'Guides', faqTitle: 'Questions Fréquentes (2026)', minRead: 'min de lecture', updated: 'Vérifié le' },
+  de: { guides: 'Ratgeber', faqTitle: 'Häufige Fragen (2026)', minRead: 'Min. Lesezeit', updated: 'Geprüft am' },
+}[lang];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.title[lang],
+  description: guide.excerpt[lang],
+  image: `${SITE_URL}${guide.image}`,
+  dateModified: guide.updated,
+  datePublished: guide.updated,
+  author: { '@type': 'Organization', name: 'Qantoria Editorial Desk' },
+  publisher: { '@type': 'Organization', name: 'Qantoria', url: SITE_URL },
+  mainEntityOfPage: `${SITE_URL}/${lang}/guides/${guide.slug}/`,
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${guide.title[lang]} | ${copy.brandName}`}
+  description={guide.excerpt[lang]}
+  ogImage={guide.image}
+  schema={articleSchema}
+>
+  <section class="relative overflow-hidden bg-[var(--color-night)] py-20 text-white">
+    <img src={guide.image} alt={guide.title[lang]} class="absolute inset-0 h-full w-full object-cover opacity-35" />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#06181e] via-[#06181e]/70 to-[#06181e]/45" aria-hidden="true" />
+    <div class="q-container relative z-10 max-w-4xl space-y-5">
+      <Breadcrumbs
+        items={[
+          { label: copy.nav.home, href: `/${lang}/` },
+          { label: labels.guides, href: `/${lang}/guides/` },
+          { label: guide.category[lang] },
+        ]}
+      />
+      <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+        <span class="rounded-full bg-[var(--color-amber)] px-3 py-1 text-white">{guide.category[lang]}</span>
+        <span class="text-white/80">{guide.readMins} {labels.minRead}</span>
+        <span class="q-mono text-white/70">{labels.updated}: {guide.updated}</span>
+      </div>
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{guide.title[lang]}</h1>
+      <p class="text-base text-white/85">{guide.excerpt[lang]}</p>
+    </div>
+  </section>
+
+  <article class="q-section">
+    <div class="q-container max-w-4xl space-y-10">
+      <!-- Related Interactive Tool Callout -->
+      <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--color-turquoise)]/40 bg-[var(--color-turquoise-soft)]/55 p-6 sm:flex-row sm:items-center">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[var(--color-teal)]">{copy.common.verifiedDec2026}</span>
+          <p class="mt-1 text-sm font-bold text-[var(--color-petrol)]">{guide.relatedToolLabel[lang]}</p>
+        </div>
+        <a href={`/${lang}${guide.relatedToolHref}`} class="q-btn-primary shrink-0 text-xs">
+          {guide.relatedToolLabel[lang]}
+        </a>
+      </div>
+
+      <!-- Article Body Sections -->
+      <div class="space-y-8">
+        {guide.sections.map((sec) => (
+          <section class="q-card p-7 sm:p-9 space-y-4">
+            <h2 class="text-2xl font-extrabold text-[var(--color-petrol)]">{sec.heading[lang]}</h2>
+            <p class="text-base leading-relaxed text-[var(--color-petrol-muted)]">{sec.body[lang]}</p>
+          </section>
+        ))}
+      </div>
+
+      <!-- FAQ Accordion with FAQPage JSON-LD -->
+      <FaqAccordion title={labels.faqTitle} items={guide.faqs[lang]} />
+    </div>
+  </article>
+</BaseLayout>

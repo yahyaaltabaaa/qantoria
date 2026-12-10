@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import { EDITORIAL_GUIDES_2026 } from '../../../data/guides-2026';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+
+const t = {
+  en: {
+    eyebrow: '2026 Field Intelligence',
+    h1: 'Syria 2026 Editorial Field Guides',
+    lead: 'Deep, zero-fluff reference guides written for real ground conditions—updated for December 2026 currency, border, connectivity, and etiquette rules.',
+    readGuide: 'Read full guide',
+    minRead: 'min read',
+    navLabel: 'Guides',
+  },
+  ar: {
+    eyebrow: 'أدلة ميدانية 2026',
+    h1: 'أدلة السفر التحريرية الشاملة إلى سوريا 2026',
+    lead: 'أدلة مرجعية معمّقة ومحايدة مكتوبة للواقع الميداني الحقيقي — محدّثة لقوانين ديسمبر 2026 في العملة والمعابر والإنترنت وآداب السفر.',
+    readGuide: 'اقرأ الدليل الكامل',
+    minRead: 'دقائق قراءة',
+    navLabel: 'الأدلة',
+  },
+  fr: {
+    eyebrow: 'Guides Terrain 2026',
+    h1: 'Guides Éditoriaux Syrie 2026',
+    lead: 'Dossiers complets et indépendants couvrant la Nouvelle SYP 2026, les visas, les frontières, Internet et les usages locaux.',
+    readGuide: 'Lire le guide',
+    minRead: 'min de lecture',
+    navLabel: 'Guides',
+  },
+  de: {
+    eyebrow: 'Feldführer 2026',
+    h1: 'Syrien 2026 Redaktionelle Reiseführer',
+    lead: 'Fundierte, unabhängige Hintergrundberichte zur Neuen SYP 2026, Visa- & Grenzregeln, SIM-Karten und Reisekultur.',
+    readGuide: 'Artikel lesen',
+    minRead: 'Min. Lesezeit',
+    navLabel: 'Ratgeber',
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={t.lead}>
+  <section class="bg-[var(--color-petrol)] py-16 text-white">
+    <div class="q-container max-w-5xl space-y-4">
+      <Breadcrumbs items={[{ label: copy.nav.home, href: `/${lang}/` }, { label: t.navLabel }]} />
+      <span class="inline-flex rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-bold text-[var(--color-amber-luminous)]">
+        {t.eyebrow}
+      </span>
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{t.h1}</h1>
+      <p class="max-w-3xl text-base text-white/80">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container grid gap-8 md:grid-cols-2">
+      {EDITORIAL_GUIDES_2026.map((guide) => (
+        <article data-reveal class="q-card q-card-hover flex flex-col overflow-hidden">
+          <a href={`/${lang}/guides/${guide.slug}/`} class="relative block aspect-[16/9] overflow-hidden bg-[var(--color-night)]">
+            <img
+              src={guide.image}
+              alt={guide.title[lang]}
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+            />
+            <div class="absolute inset-x-4 top-4 flex items-center justify-between">
+              <span class="rounded-full bg-[#06181e]/80 px-3 py-1 text-xs font-bold text-[var(--color-amber-luminous)] backdrop-blur-md">
+                {guide.category[lang]}
+              </span>
+              <span class="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[var(--color-petrol)]">
+                {guide.readMins} {t.minRead}
+              </span>
+            </div>
+          </a>
+
+          <div class="flex flex-1 flex-col justify-between p-7">
+            <div class="space-y-3">
+              <h2 class="text-2xl font-extrabold">
+                <a href={`/${lang}/guides/${guide.slug}/`} class="hover:text-[var(--color-teal)]">
+                  {guide.title[lang]}
+                </a>
+              </h2>
+              <p class="text-sm leading-relaxed text-[var(--color-petrol-muted)]">{guide.excerpt[lang]}</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-[var(--color-border-soft)] pt-4">
+              <span class="q-mono text-xs text-[var(--color-petrol-muted)]">{guide.updated}</span>
+              <a href={`/${lang}/guides/${guide.slug}/`} class="text-sm font-bold text-[var(--color-teal)] hover:underline">
+                {t.readGuide} {lang === 'ar' ? '←' : '→'}
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import { locales, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import { STANDALONE_SERVICES_2026, type StandaloneService } from '../../../data/services-2026';
+import { SITE_EMAIL } from '../../../data/syria-2026';
+
+export function getStaticPaths() {
+  return locales.flatMap((l) =>
+    STANDALONE_SERVICES_2026.map((svc) => ({
+      params: { lang: l.code, service: svc.slug },
+      props: { svc },
+    }))
+  );
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const { svc } = Astro.props as { svc: StandaloneService };
+const copy = uiCopy[lang];
+
+const servicesLabel = lang === 'ar' ? 'الخدمات الفردية' : lang === 'de' ? 'Leistungen' : 'Services';
+const mailto = `mailto:${SITE_EMAIL}?subject=${encodeURIComponent(`Service Request: ${svc.title.en}`)}&body=${encodeURIComponent(`Hello Qantoria Partner Desk,\n\nI would like to book/inquire about: ${svc.title.en}\nDate(s):\nTravelers:\nNotes:\n`)}`;
+---
+
+<BaseLayout lang={lang} title={`${svc.title[lang]} | ${copy.brandName}`} description={svc.summary[lang]} ogImage={svc.image}>
+  <section class="relative overflow-hidden bg-[var(--color-night)] py-20 text-white">
+    <img src={svc.image} alt={svc.title[lang]} class="absolute inset-0 h-full w-full object-cover opacity-40" />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#06181e] via-[#06181e]/65 to-[#06181e]/40" aria-hidden="true" />
+    <div class="q-container relative z-10 max-w-4xl space-y-4">
+      <Breadcrumbs
+        items={[
+          { label: copy.nav.home, href: `/${lang}/` },
+          { label: servicesLabel, href: `/${lang}/services/` },
+          { label: svc.title[lang] },
+        ]}
+      />
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{svc.title[lang]}</h1>
+      <p class="text-base text-white/85">{svc.summary[lang]}</p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container max-w-4xl space-y-8">
+      <div class="q-card p-8 space-y-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--color-border-soft)] pb-4">
+          <span class="text-sm font-bold text-[var(--color-teal)]">{copy.packagesSection.fromLabel}</span>
+          <div>
+            <span class="q-mono text-3xl font-extrabold text-[var(--color-petrol)]">${svc.fromUsd}</span>
+            <span class="ms-1 text-xs text-[var(--color-petrol-muted)]">{svc.unit[lang]}</span>
+          </div>
+        </div>
+        <ul class="grid gap-3 sm:grid-cols-2 text-sm text-[var(--color-petrol)]">
+          {svc.bullets[lang].map((b) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-turquoise)]"></span>
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="pt-3">
+          <a href={mailto} class="q-btn-amber text-sm">{copy.common.requestQuote}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

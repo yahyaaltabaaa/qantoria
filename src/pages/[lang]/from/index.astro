@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import { COUNTRY_CORRIDORS_2026 } from '../../../data/corridors-2026';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+
+const t = {
+  en: {
+    h1: 'How to Travel to Syria in 2026 — By Departure Country',
+    lead: 'Tailored flight corridors, Beirut/Amman/DAM border routing, nationality visa fees, and diaspora tips for 10 major departure countries.',
+    navLabel: 'Travel From',
+    viewCorridor: 'View route guide',
+    visaLabel: 'VOA Fee',
+  },
+  ar: {
+    h1: 'كيف تسافر إلى سوريا في 2026 — حسب بلد المغادرة',
+    lead: 'مسارات الطيران العملية، الترانزيت عبر بيروت وعمّان ومطار دمشق، رسوم التأشيرة، ونصائح المغتربين لـ 10 دول رئيسية.',
+    navLabel: 'السفر من بلدك',
+    viewCorridor: 'عرض دليل المسار',
+    visaLabel: 'رسوم التأشيرة',
+  },
+  fr: {
+    h1: 'Comment voyager en Syrie en 2026 — Par pays de départ',
+    lead: 'Itinéraires aériens, transit Beyrouth/Amman/Damas, frais de visa et conseils pratiques depuis 10 pays clés.',
+    navLabel: 'Depuis votre pays',
+    viewCorridor: 'Voir le guide',
+    visaLabel: 'Visa',
+  },
+  de: {
+    h1: 'Anreise nach Syrien 2026 — Nach Abflugland',
+    lead: 'Flugrouten, Transit via Beirut/Amman/Damaskus, Visagebühren und Praxistipps für 10 wichtige Länder.',
+    navLabel: 'Anreise nach Land',
+    viewCorridor: 'Route ansehen',
+    visaLabel: 'Visum',
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={t.lead}>
+  <section class="bg-[var(--color-petrol)] py-16 text-white">
+    <div class="q-container max-w-5xl space-y-4">
+      <Breadcrumbs items={[{ label: copy.nav.home, href: `/${lang}/` }, { label: t.navLabel }]} />
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{t.h1}</h1>
+      <p class="max-w-3xl text-base text-white/80">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-stagger-group>
+      {COUNTRY_CORRIDORS_2026.map((c) => (
+        <a href={`/${lang}/from/${c.slug}/`} data-stagger-item class="q-card q-card-hover q-spotlight flex flex-col justify-between p-6">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl">{c.flag}</span>
+              <span class="q-mono rounded-full bg-[var(--color-seamist)] px-3 py-1 text-xs font-bold text-[var(--color-teal)]">
+                {t.visaLabel}: ${c.visaFeeUsd}
+              </span>
+            </div>
+            <h2 class="text-xl font-extrabold text-[var(--color-petrol)]">{c.name[lang]}</h2>
+            <p class="q-mono text-xs text-[var(--color-petrol-muted)]">{c.primaryAirports}</p>
+            <p class="text-xs leading-relaxed text-[var(--color-petrol-muted)]">{c.bestHubs[lang]}</p>
+          </div>
+          <div class="mt-5 flex items-center justify-between border-t border-[var(--color-border-soft)] pt-4 text-xs font-bold text-[var(--color-teal)]">
+            <span>{c.avgTravelTime[lang]}</span>
+            <span>{t.viewCorridor} {lang === 'ar' ? '←' : '→'}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

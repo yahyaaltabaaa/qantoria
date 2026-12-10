@@ -1,0 +1,488 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import SyriaRouteMap from '../../../components/maps/SyriaRouteMap.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import {
+  DESTINATIONS_2026,
+  SITE_EMAIL,
+  SITE_URL,
+} from '../../../data/syria-2026';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+
+const t = {
+  en: {
+    h1: 'Interactive Syria Route & Budget Planner (2026)',
+    lead: 'Select your dream cities, group size, and comfort level to get an instant itemized USD + 2026 New SYP cash budget, auto-generated day timeline, and 1-click brief for vetted licensed Syrian partners.',
+    citiesTitle: '1. Choose Your Destinations',
+    prefsTitle: '2. Trip Style & Logistics',
+    travelersLabel: 'Number of Travelers',
+    tierLabel: 'Comfort Tier',
+    tiers: {
+      smart: 'Smart Independent (3★ + Shared/Basic)',
+      boutique: 'Boutique Heritage (4★ Riads + Private Car & Guide)',
+      luxury: 'Private Luxury (Best Heritage Suites + VIP Van)',
+    },
+    entryLabel: 'Arrival Gateway',
+    entries: {
+      dam: 'Damascus Airport (DAM)',
+      beirut: 'Beirut Airport → Masnaa Border',
+      amman: 'Amman Airport → Jaber Border',
+    },
+    summaryTitle: 'Live 2026 Trip Estimate',
+    totalUsd: 'Estimated Group Total (USD)',
+    newSypNote: 'Equivalent in 2026 New SYP (at ~122 SYP/$1)',
+    daysUnit: 'days',
+    breakdownTitle: 'Estimated Cost Breakdown',
+    bkHotels: 'Hotels',
+    bkTransport: 'Car & Guide',
+    bkDining: 'Food & Sites',
+    timelineTitle: 'Auto-Generated Route Pacing',
+    briefNote: 'Zero obligation: your structured route brief goes directly to our vetted licensed partner desk.',
+  },
+  ar: {
+    h1: 'مخطط المسار والميزانية التفاعلي في سوريا (2026)',
+    lead: 'اختر المدن التي ترغب بزيارتها، وعدد المسافرين، ومستوى الراحة لتحصل فوراً على ميزانية مفصّلة بالدولار والليرة السورية الجديدة 2026 وجدول أيام مقترح وملخص جاهز للإرسال إلى شركائنا المرخّصين.',
+    citiesTitle: '1. اختر الوجهات والمدن',
+    prefsTitle: '2. تفاصيل الرحلة ومستوى الراحة',
+    travelersLabel: 'عدد المسافرين',
+    tierLabel: 'مستوى الإقامة والتنقل',
+    tiers: {
+      smart: 'اقتصادي ذكي (3 نجوم + تنقلات أساسية)',
+      boutique: 'تراثي مريح (فنادق 4 نجوم + سيارة خاصة ومرشد)',
+      luxury: 'فاخر خاص (أفضل الأجنحة التراثية + فان VIP)',
+    },
+    entryLabel: 'منفذ الوصول',
+    entries: {
+      dam: 'مطار دمشق الدولي (DAM)',
+      beirut: 'مطار بيروت ← معبر المصنع',
+      amman: 'مطار عمّان ← معبر جابر',
+    },
+    summaryTitle: 'تقدير رحلتك المباشر 2026',
+    totalUsd: 'الإجمالي التقديري للمجموعة (دولار)',
+    newSypNote: 'ما يعادلها بالليرة السورية الجديدة (~122 ليرة/$)',
+    daysUnit: 'أيام',
+    breakdownTitle: 'توزيع الميزانية التقديري',
+    bkHotels: 'الفنادق',
+    bkTransport: 'السيارة والمرشد',
+    bkDining: 'الطعام والتذاكر',
+    timelineTitle: 'توزيع الأيام المقترح على المسار',
+    briefNote: 'بدون أي التزام: يُرسل ملخصك المنظم مباشرة إلى مكتب شركائنا السياحيين المرخّصين.',
+  },
+  fr: {
+    h1: 'Planificateur d’Itinéraire & Budget Syrie 2026',
+    lead: 'Sélectionnez vos villes, la taille du groupe et le niveau de confort pour obtenir une ventilation USD + Nouvelle SYP, un calendrier jour par jour et une fiche partenaire.',
+    citiesTitle: '1. Choisissez vos destinations',
+    prefsTitle: '2. Style de voyage & Logistique',
+    travelersLabel: 'Nombre de voyageurs',
+    tierLabel: 'Niveau de confort',
+    tiers: {
+      smart: 'Indépendant malin (3★ + Essentiel)',
+      boutique: 'Boutique & Patrimoine (4★ + Voiture privée & Guide)',
+      luxury: 'Luxe Privé (Meilleurs riads + Van VIP)',
+    },
+    entryLabel: 'Point d’arrivée',
+    entries: {
+      dam: 'Aéroport de Damas (DAM)',
+      beirut: 'Beyrouth → Frontière Masnaa',
+      amman: 'Amman → Frontière Jaber',
+    },
+    summaryTitle: 'Estimation Directe 2026',
+    totalUsd: 'Total estimé du groupe (USD)',
+    newSypNote: 'Équivalent en Nouvelle SYP (~122 SYP / 1 $)',
+    daysUnit: 'jours',
+    breakdownTitle: 'Répartition estimée',
+    bkHotels: 'Hôtels',
+    bkTransport: 'Voiture & Guide',
+    bkDining: 'Repas & Sites',
+    timelineTitle: 'Rythme suggéré par étape',
+    briefNote: 'Sans engagement : votre fiche structurée est transmise à nos partenaires syriens agréés.',
+  },
+  de: {
+    h1: 'Interaktiver Syrien Routen- & Budgetplaner (2026)',
+    lead: 'Wählen Sie Wunschstädte, Gruppengröße und Komfortstufe für eine aufgeschlüsselte USD- & Neue-SYP-Kalkulation samt Routen-Zeitplan.',
+    citiesTitle: '1. Reiseziele auswählen',
+    prefsTitle: '2. Reisestil & Anreise',
+    travelersLabel: 'Anzahl Reisende',
+    tierLabel: 'Komfortstufe',
+    tiers: {
+      smart: 'Smart Independent (3★ + Basis)',
+      boutique: 'Boutique Heritage (4★ + Privates Auto & Guide)',
+      luxury: 'Private Luxury (Top-Riads + VIP-Van)',
+    },
+    entryLabel: 'Einreisepunkt',
+    entries: {
+      dam: 'Flughafen Damaskus (DAM)',
+      beirut: 'Beirut → Grenze Masnaa',
+      amman: 'Amman → Grenze Jaber',
+    },
+    summaryTitle: 'Live-Budgetschätzung 2026',
+    totalUsd: 'Geschätzter Gesamtpreis (USD)',
+    newSypNote: 'Gegenwert in Neuer SYP (~122 SYP / 1 USD)',
+    daysUnit: 'Tage',
+    breakdownTitle: 'Kostenaufteilung (ca.)',
+    bkHotels: 'Hotels',
+    bkTransport: 'Auto & Guide',
+    bkDining: 'Essen & Eintritte',
+    timelineTitle: 'Vorgeschlagener Etappenplan',
+    briefNote: 'Unverbindlich: Ihr strukturiertes Reiseprofil geht direkt an lizenzierte Partner vor Ort.',
+  },
+}[lang];
+
+const PLANNER_COORDS: Record<string, [number, number]> = {
+  damascus: [36.2913, 33.5138],
+  aleppo: [37.1612, 36.2021],
+  palmyra: [38.2686, 34.5503],
+  krak: [36.2947, 34.7569],
+  hama: [36.7552, 35.1318],
+  latakia: [35.7919, 35.5317],
+};
+const initialMapStops = DESTINATIONS_2026.slice(0, 3).map((d) => ({
+  id: d.id,
+  name: d.name[lang],
+  lng: PLANNER_COORDS[d.id][0],
+  lat: PLANNER_COORDS[d.id][1],
+}));
+
+const destPayload = JSON.stringify(
+  DESTINATIONS_2026.map((d) => ({
+    id: d.id,
+    name: d.name[lang],
+    days: d.idealDays,
+    dailyBaseUsd: d.dailyBaseUsd,
+    lng: PLANNER_COORDS[d.id][0],
+    lat: PLANNER_COORDS[d.id][1],
+  }))
+);
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: t.h1,
+  url: `${SITE_URL}/${lang}/tools/planner/`,
+  applicationCategory: 'TravelApplication',
+  operatingSystem: 'Web',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={t.lead} schema={appSchema}>
+  <section class="bg-[var(--color-petrol)] py-14 text-white">
+    <div class="q-container max-w-5xl space-y-4">
+      <Breadcrumbs
+        items={[
+          { label: copy.nav.home, href: `/${lang}/` },
+          { label: copy.nav.tools, href: `/${lang}/tools/` },
+          { label: copy.toolsSection.cards.planner.badge },
+        ]}
+      />
+      <h1 class="text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">{t.h1}</h1>
+      <p class="max-w-3xl text-sm leading-relaxed text-white/80 sm:text-base">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div
+      class="q-container max-w-6xl"
+      id="q-planner-app"
+      data-destinations={destPayload}
+      data-email={SITE_EMAIL}
+      data-days-unit={t.daysUnit}
+      data-copied={copy.common.copied}
+      data-copy-label={copy.common.copySummary}
+      data-per-person={copy.common.perPerson}
+    >
+      <div class="grid gap-8 lg:grid-cols-12">
+        <!-- LEFT CONTROLS -->
+        <div class="space-y-8 lg:col-span-7">
+          <div class="q-card p-6 sm:p-8 space-y-5">
+            <h2 class="text-xl font-extrabold">{t.citiesTitle}</h2>
+            <div class="grid gap-3 sm:grid-cols-2">
+              {DESTINATIONS_2026.map((dest, idx) => (
+                <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--color-border-soft)] bg-[var(--color-ivory)] p-4 transition-all hover:border-[var(--color-turquoise)] has-[:checked]:border-[var(--color-teal)] has-[:checked]:bg-[var(--color-turquoise-soft)]/50">
+                  <input
+                    type="checkbox"
+                    class="q-city-chk mt-1 h-4 w-4 shrink-0 accent-[var(--color-teal)]"
+                    value={dest.id}
+                    checked={idx < 3}
+                  />
+                  <div class="min-w-0">
+                    <div class="font-bold text-[var(--color-petrol)]">{dest.name[lang]}</div>
+                    <div class="text-xs text-[var(--color-petrol-muted)]">
+                      {dest.idealDays} {t.daysUnit} · ~${dest.dailyBaseUsd}/d
+                    </div>
+                  </div>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div class="q-card p-6 sm:p-8 space-y-5">
+            <h2 class="text-xl font-extrabold">{t.prefsTitle}</h2>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="q-plan-travelers" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">
+                  {t.travelersLabel}
+                </label>
+                <input id="q-plan-travelers" type="number" min="1" max="12" value="2" class="q-input q-mono text-lg font-bold" />
+              </div>
+
+              <div>
+                <label for="q-plan-entry" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">
+                  {t.entryLabel}
+                </label>
+                <select id="q-plan-entry" class="q-input font-semibold">
+                  <option value="dam">{t.entries.dam}</option>
+                  <option value="beirut">{t.entries.beirut}</option>
+                  <option value="amman">{t.entries.amman}</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="q-plan-tier" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">
+                {t.tierLabel}
+              </label>
+              <select id="q-plan-tier" class="q-input font-semibold">
+                <option value="smart">{t.tiers.smart}</option>
+                <option value="boutique" selected>{t.tiers.boutique}</option>
+                <option value="luxury">{t.tiers.luxury}</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- LIVE INTERACTIVE SYRIA ROUTE MAP -->
+          <SyriaRouteMap id="q-planner-map" stops={initialMapStops} height="340px" title={t.timelineTitle} />
+
+          <!-- AUTO-GENERATED ROUTE TIMELINE -->
+          <div class="q-card p-6 sm:p-8 space-y-4">
+            <h2 class="text-lg font-extrabold">{t.timelineTitle}</h2>
+            <div id="q-plan-timeline" class="space-y-2.5 text-sm"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT STICKY ESTIMATE -->
+        <div class="lg:col-span-5">
+          <div class="sticky top-24 rounded-3xl bg-[var(--color-petrol)] p-7 text-white shadow-xl space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-widest text-[var(--color-amber-luminous)]">
+                {t.summaryTitle}
+              </span>
+              <span id="q-plan-days" class="q-mono rounded-full bg-white/12 px-3 py-1 text-xs font-bold">
+                6 {t.daysUnit}
+              </span>
+            </div>
+
+            <div class="space-y-1">
+              <span class="text-xs text-white/75">{t.totalUsd}</span>
+              <div id="q-plan-total" class="q-mono text-4xl font-extrabold text-white">$1,450</div>
+              <div id="q-plan-per" class="q-mono text-sm font-semibold text-[var(--color-turquoise)]">
+                $725 {copy.common.perPerson}
+              </div>
+            </div>
+
+            <!-- Itemized Breakdown Bar -->
+            <div class="space-y-2.5 rounded-2xl bg-white/8 p-4">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-white/70">{t.breakdownTitle}</span>
+              <div class="flex h-2.5 overflow-hidden rounded-full bg-white/15">
+                <div class="w-[45%] bg-[var(--color-turquoise)]"></div>
+                <div class="w-[38%] bg-[var(--color-amber-luminous)]"></div>
+                <div class="w-[17%] bg-white/75"></div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-[11px]">
+                <div>
+                  <span class="block text-white/65">{t.bkHotels}</span>
+                  <strong id="q-bk-hotels" class="q-mono text-white">$650</strong>
+                </div>
+                <div>
+                  <span class="block text-white/65">{t.bkTransport}</span>
+                  <strong id="q-bk-transport" class="q-mono text-white">$550</strong>
+                </div>
+                <div>
+                  <span class="block text-white/65">{t.bkDining}</span>
+                  <strong id="q-bk-dining" class="q-mono text-white">$250</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white/8 p-4">
+              <span class="block text-[11px] text-white/70">{t.newSypNote}</span>
+              <strong id="q-plan-syp" class="q-mono mt-1 block text-lg text-[var(--color-amber-luminous)]">
+                176,900 New SYP
+              </strong>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-1">
+              <a
+                id="q-plan-mailto"
+                href={`mailto:${SITE_EMAIL}`}
+                class="q-btn-amber w-full text-center text-sm"
+              >
+                {copy.common.sendEmail}
+              </a>
+              <button
+                id="q-plan-copy"
+                type="button"
+                class="inline-flex w-full items-center justify-center rounded-full border border-white/25 bg-white/8 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/15"
+              >
+                {copy.common.copySummary}
+              </button>
+            </div>
+
+            <p class="text-[11px] leading-relaxed text-white/65">{t.briefNote}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initPlannerTool() {
+    const root = document.getElementById('q-planner-app');
+    if (!root) return;
+    const destinations = JSON.parse(root.dataset.destinations || '[]');
+    const email = root.dataset.email || 'info@qantoria.com';
+    const daysUnit = root.dataset.daysUnit || 'days';
+    const copiedLabel = root.dataset.copied || 'Copied!';
+    const copyLabel = root.dataset.copyLabel || 'Copy';
+    const perPersonLabel = root.dataset.perPerson || '/ person';
+
+    const chks = Array.from(root.querySelectorAll('.q-city-chk')) as HTMLInputElement[];
+    const travelersEl = document.getElementById('q-plan-travelers') as HTMLInputElement | null;
+    const tierEl = document.getElementById('q-plan-tier') as HTMLSelectElement | null;
+    const entryEl = document.getElementById('q-plan-entry') as HTMLSelectElement | null;
+    const daysOut = document.getElementById('q-plan-days');
+    const totalOut = document.getElementById('q-plan-total');
+    const perOut = document.getElementById('q-plan-per');
+    const sypOut = document.getElementById('q-plan-syp');
+    const bkHotels = document.getElementById('q-bk-hotels');
+    const bkTransport = document.getElementById('q-bk-transport');
+    const bkDining = document.getElementById('q-bk-dining');
+    const timelineOut = document.getElementById('q-plan-timeline');
+    const mailtoEl = document.getElementById('q-plan-mailto') as HTMLAnchorElement | null;
+    const copyBtn = document.getElementById('q-plan-copy');
+
+    if (!travelersEl || !tierEl || !entryEl || !daysOut || !totalOut || !perOut || !sypOut || !bkHotels || !bkTransport || !bkDining || !timelineOut || !mailtoEl || !copyBtn) return;
+
+    const tierMultiplier: Record<string, number> = {
+      smart: 0.72,
+      boutique: 1.0,
+      luxury: 1.55,
+    };
+
+    const entryTransferFee: Record<string, number> = {
+      dam: 50,
+      beirut: 160,
+      amman: 180,
+    };
+
+    let currentSummaryText = '';
+
+    const calc = () => {
+      const selectedIds = chks.filter((c) => c.checked).map((c) => c.value);
+      const selected = destinations.filter((d: any) => selectedIds.includes(d.id));
+      const travelers = Math.max(1, Math.min(12, parseInt(travelersEl.value, 10) || 1));
+      const mult = tierMultiplier[tierEl.value] ?? 1.0;
+      const transfer = entryTransferFee[entryEl.value] ?? 50;
+
+      if (selected.length === 0) {
+        daysOut.textContent = `0 ${daysUnit}`;
+        totalOut.textContent = '$0';
+        perOut.textContent = '$0';
+        sypOut.textContent = '0 New SYP';
+        bkHotels.textContent = '$0';
+        bkTransport.textContent = '$0';
+        bkDining.textContent = '$0';
+        timelineOut.innerHTML = '';
+        if ((window as any).__qantoriaMaps?.['q-planner-map']) {
+          (window as any).__qantoriaMaps['q-planner-map'].update([]);
+        }
+        return;
+      }
+
+      const totalDays = selected.reduce((sum: number, d: any) => sum + d.days, 0);
+      const groupScale = 1 + (travelers - 1) * 0.62;
+      const baseCost = selected.reduce((sum: number, d: any) => sum + d.days * d.dailyBaseUsd, 0);
+      const totalUsd = Math.round(baseCost * mult * groupScale + transfer);
+      const perPerson = Math.round(totalUsd / travelers);
+      const newSyp = totalUsd * 122;
+
+      daysOut.textContent = `${totalDays} ${daysUnit}`;
+      totalOut.textContent = `$${totalUsd.toLocaleString('en-US')}`;
+      perOut.textContent = `$${perPerson.toLocaleString('en-US')} ${perPersonLabel}`;
+      sypOut.textContent = `${newSyp.toLocaleString('en-US')} New SYP`;
+
+      bkHotels.textContent = `$${Math.round(totalUsd * 0.45).toLocaleString('en-US')}`;
+      bkTransport.textContent = `$${Math.round(totalUsd * 0.38).toLocaleString('en-US')}`;
+      bkDining.textContent = `$${Math.round(totalUsd * 0.17).toLocaleString('en-US')}`;
+
+      // Build clean timeline rows
+      let cursor = 1;
+      timelineOut.innerHTML = selected
+        .map((d: any) => {
+          const start = cursor;
+          const end = cursor + d.days - 1;
+          cursor += d.days;
+          const range = start === end ? `${start}` : `${start}–${end}`;
+          return `<div class="flex items-center justify-between rounded-xl border border-[var(--color-border-soft)] bg-[var(--color-ivory)] px-4 py-2.5">
+            <span class="font-bold text-[var(--color-petrol)]">${d.name}</span>
+            <span class="q-mono rounded-full bg-[var(--color-seamist)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-teal)]">D${range} (${d.days}d)</span>
+          </div>`;
+        })
+        .join('');
+
+      if ((window as any).__qantoriaMaps?.['q-planner-map']) {
+        (window as any).__qantoriaMaps['q-planner-map'].update(selected.map((d: any) => ({ id: d.id, name: d.name, lng: d.lng, lat: d.lat })));
+      }
+      const cityNames = selected.map((d: any) => `${d.name} (${d.days}d)`).join(' · ');
+      const entryText = entryEl.options[entryEl.selectedIndex]?.text || entryEl.value;
+      const tierText = tierEl.options[tierEl.selectedIndex]?.text || tierEl.value;
+
+      currentSummaryText = [
+        'Qantoria 2026 Syria Trip Brief',
+        `Route: ${cityNames}`,
+        `Suggested Duration: ${totalDays} ${daysUnit}`,
+        `Travelers: ${travelers}`,
+        `Comfort Tier: ${tierText}`,
+        `Entry Gateway: ${entryText}`,
+        `Estimated Budget: $${totalUsd.toLocaleString('en-US')} USD (~${newSyp.toLocaleString('en-US')} New SYP)`,
+        '',
+        'Please connect me with a vetted licensed Syrian ground partner for a tailored quote.',
+      ].join('\n');
+
+      const subject = encodeURIComponent(`Qantoria Trip Brief: ${totalDays} Days (${travelers} Travelers)`);
+      const body = encodeURIComponent(currentSummaryText);
+      mailtoEl.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    };
+
+    chks.forEach((c) => (c.onchange = calc));
+    travelersEl.oninput = calc;
+    tierEl.onchange = calc;
+    entryEl.onchange = calc;
+
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(currentSummaryText);
+        copyBtn.textContent = copiedLabel;
+        setTimeout(() => {
+          copyBtn.textContent = copyLabel;
+        }, 1800);
+      } catch {
+        // ignore clipboard permission errors
+      }
+    };
+
+    calc();
+  }
+
+  initPlannerTool();
+  document.addEventListener('astro:page-load', initPlannerTool);
+</script>

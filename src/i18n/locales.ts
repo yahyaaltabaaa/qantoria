@@ -1,21 +1,40 @@
-export const locales = [
-  { code: 'en', direction: 'ltr', hreflang: 'en', label: 'EN', nativeLabel: 'English' },
-  { code: 'ar', direction: 'rtl', hreflang: 'ar', label: 'عربي', nativeLabel: 'العربية' },
-  { code: 'fr', direction: 'ltr', hreflang: 'fr', label: 'FR', nativeLabel: 'Français' },
-  { code: 'de', direction: 'ltr', hreflang: 'de', label: 'DE', nativeLabel: 'Deutsch' },
-] as const;
+export type LocaleCode = 'en' | 'ar' | 'fr' | 'de';
 
-export type Locale = (typeof locales)[number];
-export type LocaleCode = Locale['code'];
-
-export function getLocale(code: string): Locale {
-  const locale = locales.find((item) => item.code === code);
-  if (!locale) throw new Error(`Unsupported locale: ${code}`);
-  return locale;
+export interface LocaleConfig {
+  code: LocaleCode;
+  label: string;
+  nativeLabel: string;
+  hreflang: string;
+  direction: 'ltr' | 'rtl';
 }
 
-export function localizedPath(target: LocaleCode, pathname: string): string {
-  const segments = pathname.split('/').filter(Boolean);
-  if (locales.some((locale) => locale.code === segments[0])) segments.shift();
-  return `/${target}/${segments.length > 0 ? `${segments.join('/')}/` : ''}`;
+export const locales: LocaleConfig[] = [
+  { code: 'en', label: 'EN', nativeLabel: 'English', hreflang: 'en', direction: 'ltr' },
+  { code: 'ar', label: 'AR', nativeLabel: 'العربية', hreflang: 'ar', direction: 'rtl' },
+  { code: 'fr', label: 'FR', nativeLabel: 'Français', hreflang: 'fr', direction: 'ltr' },
+  { code: 'de', label: 'DE', nativeLabel: 'Deutsch', hreflang: 'de', direction: 'ltr' },
+];
+
+export const defaultLocale: LocaleCode = 'en';
+
+export function getLocale(code: string): LocaleConfig {
+  return locales.find((l) => l.code === code) ?? locales[0];
+}
+
+export function isValidLocale(code: string): code is LocaleCode {
+  return locales.some((l) => l.code === code);
+}
+
+export function localizedPath(targetLang: LocaleCode, pathname: string): string {
+  const clean = pathname.startsWith('/') ? pathname : `/${pathname}`;
+  const segments = clean.split('/').filter(Boolean);
+  if (segments.length > 0 && isValidLocale(segments[0])) {
+    segments[0] = targetLang;
+    return `/${segments.join('/')}/`;
+  }
+  return `/${targetLang}${clean === '/' ? '/' : clean}`;
+}
+
+export function getLocaleStaticPaths() {
+  return locales.map((l) => ({ params: { lang: l.code } }));
 }

@@ -1,19 +1,22 @@
 ---
-const destination = new URL('/en/', Astro.site ?? 'https://qantoria.com').href;
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, follow" />
-    <meta http-equiv="refresh" content={`0;url=${destination}`} />
-    <link rel="canonical" href={destination} />
-    <title>Qantoria — Syria, beyond the expected</title>
-    <script is:inline>window.location.replace('/en/');</script>
+    <meta http-equiv="refresh" content="0;url=/en/" />
+    <link rel="canonical" href="https://qantoria.com/en/" />
+    <title>Qantoria — Syria Travel Intelligence & Curated Journeys</title>
+    <script is:inline>
+      (function () {
+        var pref = (navigator.language || 'en').slice(0, 2).toLowerCase();
+        var supported = ['en', 'ar', 'fr', 'de'];
+        var target = supported.indexOf(pref) !== -1 ? pref : 'en';
+        window.location.replace('/' + target + '/');
+      })();
+    </script>
   </head>
   <body>
-    <p>Taking you to Qantoria. <a href="/en/">Continue to the English site</a>.</p>
+    <p>Redirecting to <a href="/en/">Qantoria</a>...</p>
   </body>
 </html>

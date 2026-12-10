@@ -1,273 +1,195 @@
 ---
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import { ui } from '../../i18n/ui';
-import type { LocaleCode } from '../../i18n/locales';
+import { type LocaleCode } from '../../i18n/locales';
+import { uiCopy } from '../../i18n/ui';
 
 interface Props {
   lang: LocaleCode;
   pathname: string;
+  transparent?: boolean;
 }
 
-const { lang, pathname } = Astro.props;
-const copy = ui[lang];
-const links = [
-  { label: copy.nav.packages, href: `/${lang}/packages/` },
-  { label: copy.nav.destinations, href: `/${lang}/destinations/` },
-  { label: copy.nav.services, href: `/${lang}/services/` },
-  { label: copy.nav.tools, href: `/${lang}/tools/` },
-  { label: copy.nav.about, href: `/${lang}/about/` },
-  { label: copy.nav.contact, href: `/${lang}/contact/` },
+const { lang, pathname, transparent = false } = Astro.props;
+const copy = uiCopy[lang];
+
+const navItems = [
+  { href: `/${lang}/tools/`, label: copy.nav.tools, match: `/${lang}/tools` },
+  { href: `/${lang}/packages/`, label: copy.nav.packages, match: `/${lang}/packages` },
+  { href: `/${lang}/destinations/`, label: copy.nav.destinations, match: `/${lang}/destinations` },
+  { href: `/${lang}/guides/`, label: lang === 'ar' ? 'الأدلة 2026' : lang === 'de' ? 'Ratgeber' : 'Guides', match: `/${lang}/guides` },
+  { href: `/${lang}/about/`, label: copy.nav.about, match: `/${lang}/about` },
 ];
-const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, '');
-const whatsappHref = `https://wa.me/${whatsappNumber ?? ''}?text=${encodeURIComponent(copy.whatsapp + ' — Qantoria')}`;
 ---
 
-<header class="site-header">
-  <div class="page-shell header-inner">
-    <a class="brand-link" href={`/${lang}/`} aria-label="Qantoria home">
-      <img src="/brand/qantoria-logo.svg" alt="Qantoria" width="70" height="58" />
+<header
+  id="q-site-header"
+  data-transparent={transparent ? 'true' : 'false'}
+  class:list={[
+    'fixed inset-x-0 top-0 z-50 transition-all duration-300',
+    transparent
+      ? 'q-header--hero bg-gradient-to-b from-[#06181e]/75 via-[#06181e]/35 to-transparent text-white'
+      : 'q-header--solid border-b border-[var(--color-border-soft)] bg-[#fbf9f5]/92 text-[var(--color-petrol)] backdrop-blur-md',
+  ]}
+>
+  <div class="q-container flex h-20 items-center justify-between gap-4">
+    <!-- Crisp Horizontal Brand Lockup -->
+    <a
+      href={`/${lang}/`}
+      class="group inline-flex items-center gap-3 focus-visible:outline-none"
+      aria-label={`${copy.brandName} — ${copy.nav.home}`}
+    >
+      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/95 p-1.5 shadow-sm ring-1 ring-black/5 transition-transform duration-200 group-hover:scale-105">
+        <img
+          src="/brand/qantoria-logo.svg"
+          alt="Qantoria"
+          width="32"
+          height="32"
+          class="h-full w-full object-contain"
+        />
+      </span>
+      <span class="flex flex-col leading-none">
+        <span class="font-[var(--font-display)] text-lg font-extrabold tracking-tight">
+          {copy.brandName}
+        </span>
+        <span class="mt-0.5 text-[10px] font-semibold tracking-widest uppercase opacity-75">
+          SYRIA · 2026
+        </span>
+      </span>
     </a>
 
-    <nav class="desktop-nav" aria-label="Primary navigation">
-      {links.map((link) => <a class="nav-link" href={link.href}>{link.label}</a>)}
+    <!-- Desktop Nav -->
+    <nav aria-label="Primary" class="hidden items-center gap-7 lg:flex">
+      {navItems.map((item) => {
+        const isActive = pathname.startsWith(item.match);
+        return (
+          <a
+            href={item.href}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'relative py-1 text-sm font-semibold transition-colors',
+              isActive
+                ? 'q-nav-active text-[var(--color-amber-luminous)]'
+                : 'opacity-90 hover:opacity-100',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
     </nav>
 
-    <div class="header-actions">
-      <div class="desktop-languages">
-        <LanguageSwitcher lang={lang} pathname={pathname} compact />
-      </div>
-      <a class="header-cta" href={whatsappHref} target="_blank" rel="noreferrer">{copy.whatsapp}</a>
+    <!-- Desktop Right Controls -->
+    <div class="hidden items-center gap-3 lg:flex">
+      <LanguageSwitcher lang={lang} pathname={pathname} inverted={transparent} />
+      <a
+        href={`/${lang}/tools/planner/`}
+        class="inline-flex items-center gap-2 rounded-full bg-[var(--color-amber)] px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-[var(--color-amber-hover)] hover:-translate-y-0.5"
+      >
+        <span>{copy.nav.planCta}</span>
+      </a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <div class="flex items-center gap-2 lg:hidden">
+      <LanguageSwitcher lang={lang} pathname={pathname} compact={true} inverted={transparent} />
       <button
-        class="menu-toggle"
+        id="q-mobile-menu-btn"
         type="button"
         aria-expanded="false"
-        aria-controls="mobile-navigation"
-        aria-label={copy.menu}
-        data-menu-toggle
+        aria-controls="q-mobile-drawer"
+        aria-label="Toggle Menu"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-current/20 bg-current/5 transition-colors"
       >
-        <span></span><span></span>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
       </button>
     </div>
   </div>
 
-  <div id="mobile-navigation" class="mobile-drawer" data-open="false" inert>
-    <nav class="mobile-nav page-shell" aria-label="Mobile navigation">
-      {links.map((link) => <a class="mobile-nav-link" href={link.href}>{link.label}</a>)}
-      <LanguageSwitcher lang={lang} pathname={pathname} />
-      <a class="button-primary mobile-cta" href={whatsappHref} target="_blank" rel="noreferrer">{copy.whatsapp}</a>
-    </nav>
+  <!-- Mobile Drawer -->
+  <div
+    id="q-mobile-drawer"
+    hidden
+    class="border-t border-[var(--color-border-soft)] bg-[#fbf9f5] px-5 py-6 text-[var(--color-petrol)] shadow-xl lg:hidden"
+  >
+    <div class="flex flex-col gap-3">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class="rounded-xl px-3 py-2.5 text-base font-semibold transition-colors hover:bg-[var(--color-seamist)]"
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        href={`/${lang}/contact/`}
+        class="rounded-xl px-3 py-2.5 text-base font-semibold transition-colors hover:bg-[var(--color-seamist)]"
+      >
+        {copy.nav.contact}
+      </a>
+      <a
+        href={`/${lang}/tools/planner/`}
+        class="mt-2 inline-flex items-center justify-center rounded-full bg-[var(--color-teal)] px-5 py-3 text-sm font-bold text-white"
+      >
+        {copy.nav.planCta}
+      </a>
+    </div>
   </div>
 </header>
 
-<script>
-  function closeMobileMenu() {
-    const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-    const drawer = document.querySelector<HTMLElement>('#mobile-navigation');
-    if (!toggle || !drawer) return;
-    toggle.setAttribute('aria-expanded', 'false');
-    drawer.dataset.open = 'false';
-    drawer.inert = true;
-  }
-
-  function setupMobileMenu() {
-    const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-    const drawer = document.querySelector<HTMLElement>('#mobile-navigation');
-    if (!toggle || !drawer || toggle.dataset.menuInitialized === 'true') return;
-    toggle.dataset.menuInitialized = 'true';
-    toggle.addEventListener('click', () => {
-      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!isOpen));
-      drawer.dataset.open = String(!isOpen);
-      drawer.inert = isOpen;
-    });
-
-    drawer.addEventListener('click', (event) => {
-      if (event.target instanceof HTMLAnchorElement) closeMobileMenu();
-    });
-  }
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMobileMenu();
-  });
-  document.addEventListener('astro:before-swap', closeMobileMenu);
-  document.addEventListener('astro:page-load', setupMobileMenu);
-  setupMobileMenu();
-</script>
-
 <style>
-  .site-header {
-    position: relative;
-    z-index: 20;
-    border-bottom: 1px solid rgb(220 230 232 / 75%);
-    background: rgb(251 249 245 / 92%);
+  #q-site-header.is-scrolled {
+    background: rgba(251, 249, 245, 0.94);
     backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--color-petrol);
+    border-bottom: 1px solid var(--color-border-soft);
+    box-shadow: 0 8px 24px -18px rgba(7, 43, 51, 0.25);
   }
 
-  .header-inner {
-    display: flex;
-    min-height: 5.5rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-  }
-
-  .brand-link {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 0.65rem;
-  }
-
-  .brand-link img {
-    display: block;
-    width: 3.3rem;
-    height: 3rem;
-    object-fit: contain;
-  }
-
-  .desktop-nav,
-  .header-actions {
-    display: flex;
-    align-items: center;
-  }
-
-  .desktop-nav {
-    gap: clamp(0.7rem, 1.6vw, 1.5rem);
-  }
-
-  .nav-link {
+  #q-site-header.is-scrolled .q-lang-switcher {
+    border-color: var(--color-border-soft);
+    background: rgba(255, 255, 255, 0.9);
     color: var(--color-petrol-muted);
-    font-size: 0.82rem;
-    font-weight: 600;
-    transition: color 160ms ease;
   }
 
-  .nav-link:hover {
+  #q-site-header.is-scrolled .q-nav-active,
+  #q-site-header.q-header--solid .q-nav-active {
     color: var(--color-teal);
   }
-
-  .header-actions {
-    gap: 1.1rem;
-  }
-
-  .header-cta {
-    display: inline-flex;
-    min-height: 2.8rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-    background: var(--color-amber);
-    padding-inline: 1.1rem;
-    color: var(--color-petrol);
-    font-size: 0.8rem;
-    font-weight: 700;
-    white-space: nowrap;
-    transition: background-color 160ms ease;
-  }
-
-  .header-cta:hover {
-    background: var(--color-amber-luminous);
-  }
-
-  .menu-toggle {
-    display: none;
-    width: 2.8rem;
-    height: 2.8rem;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 0.35rem;
-    border: 1px solid var(--color-border-soft);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--color-petrol);
-  }
-
-  .menu-toggle span {
-    width: 1rem;
-    height: 2px;
-    border-radius: 2px;
-    background: currentColor;
-  }
-
-  .mobile-drawer {
-    display: none;
-  }
-
-  @media (max-width: 1080px) {
-    .desktop-nav {
-      gap: 0.75rem;
-    }
-
-    .nav-link {
-      font-size: 0.74rem;
-    }
-
-    .desktop-languages {
-      display: none;
-    }
-  }
-
-  @media (max-width: 760px) {
-    .header-inner {
-      min-height: 4.75rem;
-    }
-
-    .desktop-nav,
-    .header-cta {
-      display: none;
-    }
-
-    .menu-toggle {
-      display: flex;
-    }
-
-    .mobile-drawer {
-      position: absolute;
-      inset-inline: 0;
-      top: 100%;
-      display: block;
-      overflow: hidden;
-      border-bottom: 1px solid var(--color-border-soft);
-      background: var(--color-ivory);
-      clip-path: inset(0 0 100%);
-      pointer-events: none;
-      transition: clip-path 260ms ease;
-    }
-
-    .mobile-drawer[data-open="true"] {
-      clip-path: inset(0);
-      pointer-events: auto;
-    }
-
-    .mobile-nav {
-      display: flex;
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 0.3rem;
-      padding-block: 1.1rem 1.5rem;
-    }
-
-    .mobile-nav-link {
-      width: 100%;
-      padding-block: 0.65rem;
-      color: var(--color-petrol);
-      font-weight: 600;
-    }
-
-    .mobile-nav :global(.language-switcher) {
-      margin-block: 0.75rem;
-    }
-
-    .mobile-cta {
-      width: 100%;
-      margin-block-start: 0.5rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .mobile-drawer {
-      transition: none;
-    }
-  }
 </style>
+
+<script>
+  function initQantoriaHeader() {
+    const header = document.getElementById('q-site-header');
+    const btn = document.getElementById('q-mobile-menu-btn');
+    const drawer = document.getElementById('q-mobile-drawer');
+    if (!header) return;
+
+    const isTransparent = header.dataset.transparent === 'true';
+
+    const onScroll = () => {
+      if (!isTransparent) return;
+      if (window.scrollY > 48) {
+        header.classList.add('is-scrolled');
+      } else {
+        header.classList.remove('is-scrolled');
+      }
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    if (btn && drawer) {
+      btn.onclick = () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        drawer.hidden = expanded;
+      };
+    }
+  }
+
+  initQantoriaHeader();
+  document.addEventListener('astro:page-load', initQantoriaHeader);
+</script>

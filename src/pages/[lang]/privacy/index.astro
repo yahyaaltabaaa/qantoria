@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import { SITE_EMAIL } from '../../../data/syria-2026';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+
+const t = {
+  en: {
+    h1: 'Privacy, Editorial Independence & Terms',
+    lead: 'Qantoria is built with privacy-first static architecture: zero user accounts, zero credit-card collection, and full transparency on partner referrals.',
+    navLabel: 'Privacy & Terms',
+    blocks: [
+      {
+        title: '1. Zero Payment & Account Data Storage',
+        body: 'Qantoria never collects credit card numbers, passport scans, or passwords on this website. All calculators (currency, visa, SIM, route planner, and checklist) run 100% locally in your browser.',
+      },
+      {
+        title: '2. Partner Referrals & Editorial Independence',
+        body: 'When you choose to email info@qantoria.com with a trip brief, we share only the details you write with a vetted licensed Syrian operator so they can prepare your quote. Qantoria may earn a referral commission at zero extra cost to you.',
+      },
+      {
+        title: '3. Field Information Disclaimer',
+        body: 'While every 2026 currency rate, visa fee, and border schedule is carefully verified against official and field sources, conditions can change without notice. Always confirm final rules before departure.',
+      },
+    ],
+  },
+  ar: {
+    h1: 'الخصوصية والاستقلالية التحريرية والشروط',
+    lead: 'بُنيت قنتوريا ببنية تقنية ثابتة تحترم خصوصيتك: لا حسابات مستخدمين، لا تخزين لبطاقات بنكية، وشفافية كاملة في الإحالات والشراكات.',
+    navLabel: 'الخصوصية والشروط',
+    blocks: [
+      {
+        title: '1. عدم جمع بيانات الدفع أو الجوازات',
+        body: 'لا تجمع قنتوريا أبداً بيانات بطاقات ائتمان أو صور جوازات سفر عبر الموقع. جميع الأدوات التفاعلية وقائمة التجهيز تعمل محلياً 100% داخل متصفحك.',
+      },
+      {
+        title: '2. الشفافية في إحالات الشركاء',
+        body: 'عندما ترسل ملخص رحلتك إلى info@qantoria.com، نشارك فقط المعلومات التي كتبتها مع مكتب سياحي سوري مرخّص لتقديم عرض السعر، وقد تحصل قنتوريا على عمولة إحالة دون أي تكلفة إضافية عليك.',
+      },
+      {
+        title: '3. إخلاء مسؤولية البيانات الميدانية',
+        body: 'نحرص على توثيق أسعار الصرف ورسوم التأشيرات وساعات المعابر لعام 2026 بدقة، ومع ذلك قد تتغير التعليمات الرسمية دون إشعار مسبق؛ يُرجى التأكد دائماً قبل السفر.',
+      },
+    ],
+  },
+  fr: {
+    h1: 'Confidentialité, Indépendance Éditoriale & Conditions',
+    lead: 'Architecture statique respectueuse de la vie privée : aucun compte, aucune carte bancaire collectée.',
+    navLabel: 'Confidentialité',
+    blocks: [
+      { title: '1. Aucune collecte bancaire', body: 'Tous nos outils fonctionnent localement dans votre navigateur sans stocker de données personnelles.' },
+      { title: '2. Indépendance & Partenaires', body: 'Lorsque vous envoyez une demande à info@qantoria.com, nous la transmettons uniquement à un opérateur syrien agréé.' },
+      { title: '3. Vérification terrain', body: 'Les règles frontalières et taux de change peuvent évoluer ; vérifiez toujours avant votre départ.' },
+    ],
+  },
+  de: {
+    h1: 'Datenschutz, Unabhängigkeit & Hinweise',
+    lead: 'Datenschutzfreundliche statische Architektur: keine Nutzerkonten, keine Kartendaten.',
+    navLabel: 'Datenschutz',
+    blocks: [
+      { title: '1. Keine Zahlungsdaten', body: 'Alle Rechner und Checklisten laufen zu 100 % lokal in Ihrem Browser ohne Tracking-Profile.' },
+      { title: '2. Partner-Transparenz', body: 'Wenn Sie eine Anfrage an info@qantoria.com senden, leiten wir diese gezielt an einen lizenzierten syrischen Partner weiter.' },
+      { title: '3. Aktualitätshinweis', body: 'Grenzzeiten und Wechselkurse können sich kurzfristig ändern; bitte vor Abreise stets gegenprüfen.' },
+    ],
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={t.lead}>
+  <section class="bg-[var(--color-petrol)] py-16 text-white">
+    <div class="q-container max-w-4xl space-y-4">
+      <Breadcrumbs items={[{ label: copy.nav.home, href: `/${lang}/` }, { label: t.navLabel }]} />
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{t.h1}</h1>
+      <p class="max-w-2xl text-base text-white/80">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container max-w-4xl space-y-6">
+      {t.blocks.map((b) => (
+        <div class="q-card p-7 space-y-3">
+          <h2 class="text-xl font-extrabold text-[var(--color-petrol)]">{b.title}</h2>
+          <p class="text-sm leading-relaxed text-[var(--color-petrol-muted)]">{b.body}</p>
+        </div>
+      ))}
+      <p class="text-xs text-[var(--color-petrol-muted)]">
+        Contact: <a href={`mailto:${SITE_EMAIL}`} class="font-bold text-[var(--color-teal)] underline">{SITE_EMAIL}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,7 +1,7 @@
 ---
-import LanguageSwitcher from './LanguageSwitcher.astro';
-import { ui } from '../../i18n/ui';
-import type { LocaleCode } from '../../i18n/locales';
+import { locales, localizedPath, type LocaleCode } from '../../i18n/locales';
+import { uiCopy } from '../../i18n/ui';
+import { IMAGE_CREDITS, SITE_EMAIL } from '../../data/syria-2026';
 
 interface Props {
   lang: LocaleCode;
@@ -9,81 +9,110 @@ interface Props {
 }
 
 const { lang, pathname } = Astro.props;
-const copy = ui[lang];
+const copy = uiCopy[lang];
 ---
 
-<footer class="site-footer">
-  <div class="page-shell footer-inner">
-    <div class="footer-brand">
-      <a class="footer-logo" href={`/${lang}/`} aria-label="Qantoria home">
-        <img src="/brand/qantoria-logo.svg" alt="Qantoria" width="70" height="58" />
-      </a>
-      <p>{copy.footerTagline}</p>
+<footer class="bg-[var(--color-night)] text-white/85">
+  <div class="q-container py-16">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand Column -->
+      <div class="space-y-4">
+        <a href={`/${lang}/`} class="inline-flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1.5">
+            <img src="/brand/qantoria-logo.svg" alt="Qantoria" width="32" height="32" class="h-full w-full object-contain" />
+          </span>
+          <span class="font-[var(--font-display)] text-lg font-extrabold tracking-tight text-white">
+            {copy.brandName}
+          </span>
+        </a>
+        <p class="text-sm leading-relaxed text-white/70">
+          {copy.footer.about}
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          {locales.map((l) => (
+            <a
+              href={localizedPath(l.code, pathname)}
+              class:list={[
+                'rounded-full border px-3 py-1 text-xs font-semibold transition-colors',
+                l.code === lang
+                  ? 'border-[var(--color-turquoise)] bg-[var(--color-turquoise)]/15 text-white'
+                  : 'border-white/15 text-white/65 hover:border-white/40 hover:text-white',
+              ]}
+            >
+              {l.nativeLabel}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Tools Column -->
+      <div>
+        <h3 class="mb-4 text-xs font-bold tracking-widest uppercase text-[var(--color-amber-luminous)]">
+          {copy.footer.toolsCol}
+        </h3>
+        <ul class="space-y-2.5 text-sm text-white/75">
+          <li><a href={`/${lang}/tools/currency/`} class="transition-colors hover:text-white">{copy.toolsSection.cards.currency.title}</a></li>
+          <li><a href={`/${lang}/tools/visa/`} class="transition-colors hover:text-white">{copy.toolsSection.cards.visa.title}</a></li>
+          <li><a href={`/${lang}/tools/sim/`} class="transition-colors hover:text-white">{copy.toolsSection.cards.sim.title}</a></li>
+          <li><a href={`/${lang}/tools/planner/`} class="transition-colors hover:text-white">{copy.toolsSection.cards.planner.title}</a></li>
+          <li><a href={`/${lang}/checklist/`} class="transition-colors hover:text-white">{lang === 'ar' ? 'قائمة التجهيز 2026' : lang === 'de' ? 'Checkliste 2026' : '2026 Checklist'}</a></li>
+        </ul>
+      </div>
+
+      <!-- Explore Column -->
+      <div>
+        <h3 class="mb-4 text-xs font-bold tracking-widest uppercase text-[var(--color-amber-luminous)]">
+          {copy.footer.exploreCol}
+        </h3>
+        <ul class="space-y-2.5 text-sm text-white/75">
+          <li><a href={`/${lang}/packages/`} class="transition-colors hover:text-white">{copy.nav.packages}</a></li>
+          <li><a href={`/${lang}/services/`} class="transition-colors hover:text-white">{lang === 'ar' ? 'الخدمات الفردية' : lang === 'de' ? 'Leistungen' : 'Services'}</a></li>
+          <li><a href={`/${lang}/from/`} class="transition-colors hover:text-white">{lang === 'ar' ? 'السفر حسب بلدك' : lang === 'fr' ? 'Depuis votre pays' : lang === 'de' ? 'Anreise nach Land' : 'Travel From'}</a></li>
+          <li><a href={`/${lang}/destinations/`} class="transition-colors hover:text-white">{copy.nav.destinations}</a></li>
+          <li><a href={`/${lang}/guides/`} class="transition-colors hover:text-white">{lang === 'ar' ? 'الأدلة 2026' : lang === 'de' ? 'Ratgeber' : 'Guides'}</a></li>
+          <li><a href={`/${lang}/about/`} class="transition-colors hover:text-white">{copy.nav.about}</a></li>
+          <li><a href={`/${lang}/faq/`} class="transition-colors hover:text-white">{lang === 'ar' ? 'الأسئلة الشائعة' : 'FAQ'}</a></li>
+          <li><a href={`/${lang}/partners/`} class="transition-colors hover:text-white">{lang === 'ar' ? 'للشركاء والمكاتب' : lang === 'fr' ? 'Partenaires' : lang === 'de' ? 'Partner werden' : 'For Partners'}</a></li>
+          <li><a href={`/${lang}/contact/`} class="transition-colors hover:text-white">{copy.nav.contact}</a></li>
+          <li><a href={`/${lang}/privacy/`} class="transition-colors hover:text-white">{lang === 'ar' ? 'الخصوصية والشروط' : lang === 'fr' ? 'Confidentialité' : lang === 'de' ? 'Datenschutz' : 'Privacy & Terms'}</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div class="space-y-4">
+        <h3 class="text-xs font-bold tracking-widest uppercase text-[var(--color-amber-luminous)]">
+          {copy.footer.contactCol}
+        </h3>
+        <p class="text-sm text-white/70">
+          {copy.footer.independentNote}
+        </p>
+        <a
+          href={`mailto:${SITE_EMAIL}`}
+          class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-[var(--color-turquoise)] hover:bg-white/10"
+        >
+          <span>{SITE_EMAIL}</span>
+        </a>
+      </div>
     </div>
-    <div class="footer-meta">
-      <LanguageSwitcher lang={lang} pathname={pathname} />
-      <span>© {new Date().getFullYear()} Qantoria</span>
+
+    <!-- Bottom Attribution & Copyright -->
+    <div class="mt-12 border-t border-white/10 pt-8 text-xs text-white/55">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <p>{copy.footer.rights}</p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="font-semibold text-white/70">{copy.footer.creditsLabel}:</span>
+          {IMAGE_CREDITS.map((credit) => (
+            <a
+              href={credit.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline decoration-white/25 underline-offset-2 transition-colors hover:text-white"
+            >
+              {credit.author} ({credit.license})
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   </div>
 </footer>
-
-<style>
-  .site-footer {
-    background: var(--color-night);
-    color: var(--color-night-text);
-  }
-
-  .footer-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    padding-block: 2.5rem;
-  }
-
-  .footer-brand p {
-    margin: 0.35rem 0 0;
-    color: var(--color-night-muted);
-    font-size: 0.9rem;
-  }
-
-  .footer-logo img {
-    display: block;
-    width: 4.5rem;
-    height: 3.75rem;
-    object-fit: contain;
-  }
-
-  .footer-meta {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    color: var(--color-night-muted);
-    font-size: 0.8rem;
-  }
-
-  .footer-meta :global(.language-switcher) {
-    color: var(--color-night-muted);
-  }
-
-  .footer-meta :global(.language-link:hover),
-  .footer-meta :global(.language-link[aria-current="page"]) {
-    color: var(--color-night-text);
-  }
-
-  .footer-meta :global(.language-divider) {
-    color: var(--color-night-border);
-  }
-
-  @media (max-width: 600px) {
-    .footer-inner,
-    .footer-meta {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-
-    .footer-inner {
-      gap: 1.5rem;
-    }
-  }
-</style>

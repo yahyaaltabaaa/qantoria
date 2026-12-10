@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import { SITE_EMAIL } from '../../../data/syria-2026';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+
+const t = {
+  en: {
+    h1: 'Contact & Licensed Partner Desk',
+    lead: 'Build a clean inquiry in 30 seconds. Your structured brief opens directly in your email client addressed to info@qantoria.com—zero spam, zero hidden fees.',
+    nameLabel: 'Your Name',
+    typeLabel: 'Inquiry Type',
+    types: [
+      'Request Quote for a Curated Journey',
+      'Private Airport / Border Transfer (DAM / Beirut / Amman)',
+      'Prior Visa Approval Assistance',
+      'Licensed Operator Partnership / Media Inquiry',
+    ],
+    datesLabel: 'Target Month / Dates & Travelers',
+    notesLabel: 'Route Preferences or Questions',
+    sendBtn: 'Open Structured Email to info@qantoria.com',
+    directLabel: 'Or write directly to:',
+  },
+  ar: {
+    h1: 'تواصل معنا ومكتب الشركاء المرخّصين',
+    lead: 'جهّز طلبك المنظّم في 30 ثانية. يفتح الطلب جاهزاً وموجّهاً إلى info@qantoria.com للرد السريع أو الربط المباشر مع الشريك المناسب.',
+    nameLabel: 'الاسم الكامل',
+    typeLabel: 'نوع الطلب',
+    types: [
+      'طلب عرض سعر لرحلة مختارة',
+      'توصيل خاص من المطار أو المعبر (دمشق / بيروت / عمّان)',
+      'مساعدة في الموافقة المسبقة للتأشيرة',
+      'شراكة مكتب سياحي مرخّص / استفسار إعلامي',
+    ],
+    datesLabel: 'الموعد المقترح وعدد المسافرين',
+    notesLabel: 'المدن المفضلة أو أي ملاحظات إضافية',
+    sendBtn: 'إرسال الطلب المنظم إلى info@qantoria.com',
+    directLabel: 'أو راسلنا مباشرة على:',
+  },
+  fr: {
+    h1: 'Contact & Bureau Partenaires Agréés',
+    lead: 'Préparez une demande claire en 30 secondes. Votre message structuré s’ouvre directement vers info@qantoria.com.',
+    nameLabel: 'Votre nom',
+    typeLabel: 'Type de demande',
+    types: [
+      'Devis pour un circuit sélectionné',
+      'Transfert privé Aéroport / Frontière (DAM / Beyrouth / Amman)',
+      'Aide à l’approbation préalable de visa',
+      'Partenariat agence agréée / Presse',
+    ],
+    datesLabel: 'Dates envisagées & Nombre de voyageurs',
+    notesLabel: 'Villes souhaitées ou questions',
+    sendBtn: 'Ouvrir l’e-mail structuré vers info@qantoria.com',
+    directLabel: 'Ou écrivez directement à :',
+  },
+  de: {
+    h1: 'Kontakt & Lizenziertes Partner-Desk',
+    lead: 'Erstellen Sie in 30 Sekunden eine klare Anfrage. Ihr strukturierter Entwurf öffnet sich direkt für info@qantoria.com.',
+    nameLabel: 'Ihr Name',
+    typeLabel: 'Art der Anfrage',
+    types: [
+      'Angebot für eine kuratierte Reise',
+      'Privater Flughafen- / Grenztransfer (DAM / Beirut / Amman)',
+      'Hilfe bei Visa-Vorabgenehmigung',
+      'Partneragentur-Anfrage / Presse',
+    ],
+    datesLabel: 'Reisezeitraum & Personenanzahl',
+    notesLabel: 'Wunschorte oder Fragen',
+    sendBtn: 'Strukturierte E-Mail an info@qantoria.com öffnen',
+    directLabel: 'Oder direkt schreiben an:',
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={t.lead}>
+  <section class="bg-[var(--color-petrol)] py-16 text-white">
+    <div class="q-container max-w-4xl space-y-4">
+      <Breadcrumbs items={[{ label: copy.nav.home, href: `/${lang}/` }, { label: copy.nav.contact }]} />
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{t.h1}</h1>
+      <p class="max-w-2xl text-base text-white/80">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container max-w-3xl">
+      <form id="q-contact-form" data-email={SITE_EMAIL} class="q-card p-7 sm:p-10 space-y-6">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="q-c-name" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{t.nameLabel}</label>
+            <input id="q-c-name" type="text" required class="q-input" />
+          </div>
+          <div>
+            <label for="q-c-dates" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{t.datesLabel}</label>
+            <input id="q-c-dates" type="text" class="q-input" placeholder="e.g. April 2027 · 2 travelers" />
+          </div>
+        </div>
+
+        <div>
+          <label for="q-c-type" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{t.typeLabel}</label>
+          <select id="q-c-type" class="q-input font-semibold">
+            {t.types.map((opt) => (
+              <option value={opt}>{opt}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label for="q-c-notes" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{t.notesLabel}</label>
+          <textarea id="q-c-notes" rows="4" class="q-input"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <button type="submit" class="q-btn-amber text-sm">{t.sendBtn}</button>
+          <div class="text-xs text-[var(--color-petrol-muted)]">
+            {t.directLabel}{' '}
+            <a href={`mailto:${SITE_EMAIL}`} class="font-bold text-[var(--color-teal)] underline">{SITE_EMAIL}</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initContactForm() {
+    const form = document.getElementById('q-contact-form') as HTMLFormElement | null;
+    if (!form) return;
+    const email = form.dataset.email || 'info@qantoria.com';
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const name = (document.getElementById('q-c-name') as HTMLInputElement)?.value || '';
+      const dates = (document.getElementById('q-c-dates') as HTMLInputElement)?.value || '';
+      const type = (document.getElementById('q-c-type') as HTMLSelectElement)?.value || '';
+      const notes = (document.getElementById('q-c-notes') as HTMLTextAreaElement)?.value || '';
+
+      const subject = encodeURIComponent(`[Qantoria] ${type} — ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nInquiry Type: ${type}\nTarget Dates & Travelers: ${dates}\n\nDetails:\n${notes}`
+      );
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    };
+  }
+
+  initContactForm();
+  document.addEventListener('astro:page-load', initContactForm);
+</script>

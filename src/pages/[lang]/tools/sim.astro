@@ -1,0 +1,333 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import { SIM_PROVIDERS_2026, SITE_URL } from '../../../data/syria-2026';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+
+const t = {
+  en: {
+    h1: 'Honest 2026 Syria SIM vs. eSIM Comparator',
+    lead: 'Most travel blogs mistakenly promote Airalo or Holafly for Syria. Here is the verified 2026 connectivity truth—plus a tailored setup calculator for your exact route.',
+    daysLabel: 'Trip Length (Days)',
+    transitLabel: 'Arrival Route',
+    transitOpts: {
+      direct: 'Direct Flight to Damascus (DAM)',
+      beirut: 'Overland via Beirut (Lebanon)',
+      amman: 'Overland via Amman (Jordan)',
+    },
+    priorityLabel: 'Your Priority',
+    priorityOpts: {
+      value: 'Best Value & Coverage',
+      instant: 'Instant Data on Arrival (No Shop Visit)',
+    },
+    recLabel: 'Recommended 2026 Setup',
+    tableTitle: '2026 Connectivity Matrix',
+    colProvider: 'Provider',
+    colSyria: 'Inside Syria',
+    colTransit: 'LB / JO Transit',
+    colPrice: 'Est. Cost',
+    colVerdict: 'Field Verdict',
+    yes: 'Works',
+    no: 'No Service',
+    vpnTitle: 'Two Critical Phone Tips Before Crossing',
+    vpnTips: [
+      'Pre-install a reliable VPN app BEFORE landing in Damascus or crossing the border — some app stores and financial/AI services remain geo-restricted.',
+      'Foreign unlocked smartphones operate on local Syriatel/MTN SIMs for short visitor stays (up to ~30 days) without customs IMEI tax.',
+    ],
+  },
+  ar: {
+    h1: 'مقارنة صادقة: شريحة SIM المحلية مقابل eSIM في سوريا 2026',
+    lead: 'معظم المواقع تروّج خطأً لشرائح Airalo وHolafly داخل سوريا. إليك الحقيقة الميدانية الموثقة لعام 2026 مع حاسبة تختار لك الإعداد الأنسب لرحلتك.',
+    daysLabel: 'مدة الرحلة (بالأيام)',
+    transitLabel: 'مسار الوصول',
+    transitOpts: {
+      direct: 'رحلة طيران مباشرة إلى مطار دمشق (DAM)',
+      beirut: 'براًّ عبر مطار بيروت (لبنان)',
+      amman: 'براًّ عبر مطار عمّان (الأردن)',
+    },
+    priorityLabel: 'أولويتك في الاتصال',
+    priorityOpts: {
+      value: 'أفضل سعر وتغطية قوية',
+      instant: 'إنترنت فوري لحظة الوصول دون زيارة فرع',
+    },
+    recLabel: 'الإعداد الموصى به لرحلتك في 2026',
+    tableTitle: 'جدول المقارنة الشفاف 2026',
+    colProvider: 'المزوّد',
+    colSyria: 'داخل سوريا',
+    colTransit: 'ترانزيت لبنان/الأردن',
+    colPrice: 'التكلفة التقديرية',
+    colVerdict: 'الخلاصة الميدانية',
+    yes: 'يعمل',
+    no: 'لا يعمل',
+    vpnTitle: 'نصيحتان حاسمتان لهاتفك قبل العبور',
+    vpnTips: [
+      'ثبّت تطبيق VPN موثوقاً قبل وصولك إلى سوريا — لا تزال بعض الخدمات المالية والتقنية ومتاجر التطبيقات محجوبة جغرافياً.',
+      'الهواتف الأجنبية المفتوحة تعمل على شرائح Syriatel وMTN طوال فترة الزيارة السياحية القصيرة (~30 يوماً) دون رسوم جمركة IMEI.',
+    ],
+  },
+  fr: {
+    h1: 'Comparateur Honnête SIM Locale vs eSIM Syrie 2026',
+    lead: 'Beaucoup de blogs recommandent à tort Airalo ou Holafly pour la Syrie. Voici la réalité vérifiée en 2026 et la meilleure configuration selon votre trajet.',
+    daysLabel: 'Durée du séjour (jours)',
+    transitLabel: 'Itinéraire d’arrivée',
+    transitOpts: {
+      direct: 'Vol direct vers Damas (DAM)',
+      beirut: 'Par la route via Beyrouth (Liban)',
+      amman: 'Par la route via Amman (Jordanie)',
+    },
+    priorityLabel: 'Votre priorité',
+    priorityOpts: {
+      value: 'Meilleur prix & couverture',
+      instant: 'Données immédiates à l’arrivée',
+    },
+    recLabel: 'Configuration 2026 recommandée',
+    tableTitle: 'Matrice de connectivité 2026',
+    colProvider: 'Fournisseur',
+    colSyria: 'En Syrie',
+    colTransit: 'Transit LB / JO',
+    colPrice: 'Coût est.',
+    colVerdict: 'Verdict terrain',
+    yes: 'Fonctionne',
+    no: 'Aucun service',
+    vpnTitle: 'Deux conseils cruciaux avant la frontière',
+    vpnTips: [
+      'Installez un VPN fiable AVANT d’entrer en Syrie pour accéder aux services bancaires et boutiques d’applications.',
+      'Les téléphones débloqués fonctionnent avec une SIM Syriatel/MTN sans taxe douanière IMEI pour les courts séjours touristiques (~30 jours).',
+    ],
+  },
+  de: {
+    h1: 'Ehrlicher Syrien SIM vs. eSIM Vergleich 2026',
+    lead: 'Viele Blogs bewerben fälschlicherweise Airalo oder Holafly für Syrien. Hier ist die geprüfte 2026-Realität inklusive persönlicher Setup-Empfehlung.',
+    daysLabel: 'Reisedauer (Tage)',
+    transitLabel: 'Anreiseroute',
+    transitOpts: {
+      direct: 'Direktflug nach Damaskus (DAM)',
+      beirut: 'Über Land via Beirut (Libanon)',
+      amman: 'Über Land via Amman (Jordanien)',
+    },
+    priorityLabel: 'Ihre Priorität',
+    priorityOpts: {
+      value: 'Bestes Preis-Leistungs-Verhältnis',
+      instant: 'Sofort online ohne Shop-Besuch',
+    },
+    recLabel: 'Empfohlenes 2026-Setup',
+    tableTitle: 'Konnektivitäts-Matrix 2026',
+    colProvider: 'Anbieter',
+    colSyria: 'In Syrien',
+    colTransit: 'LB / JO Transit',
+    colPrice: 'Gesch. Kosten',
+    colVerdict: 'Praxis-Urteil',
+    yes: 'Funktioniert',
+    no: 'Kein Netz',
+    vpnTitle: 'Zwei wichtige Tipps vor dem Grenzübertritt',
+    vpnTips: [
+      'Installieren Sie VOR der Einreise eine zuverlässige VPN-App für Banking- und Cloud-Dienste.',
+      'Entsperrte ausländische Smartphones laufen bei Kurzbesuchen (~30 Tage) ohne IMEI-Zollgebühr mit lokalen Syriatel/MTN-SIMs.',
+    ],
+  },
+}[lang];
+
+const recStrings = JSON.stringify({
+  lang,
+  valueDirect:
+    lang === 'ar'
+      ? 'اشترِ شريحة محلية (Syriatel أو MTN) بجواز سفرك فور الوصول (~10–15$ لـ 15–20 جيجابايت). أفضل تغطية وأقل تكلفة.'
+      : lang === 'fr'
+        ? 'Prenez une SIM locale Syriatel ou MTN avec votre passeport (~10–15 $ pour 15–20 Go). Meilleure couverture.'
+        : lang === 'de'
+          ? 'Holen Sie sich vor Ort eine lokale Syriatel- oder MTN-SIM mit Reisepass (~10–15 USD für 15–20 GB).'
+          : 'Buy a local Syriatel or MTN physical SIM with your passport (~$10–$15 for 15–20 GB). Unbeatable value and highway coverage.',
+  valueTransit:
+    lang === 'ar'
+      ? 'الإعداد الذكي: شريحة eSIM صغيرة للترانزيت في لبنان/الأردن (~6–9$) + شريحة Syriatel أو MTN محلية فور دخول دمشق (~12$). الإجمالي ~20$ فقط.'
+      : lang === 'fr'
+        ? 'Duo malin : petite eSIM transit Liban/Jordanie (~6–9 $) + SIM locale Syriatel/MTN à Damas (~12 $). Total ~20 $.'
+        : lang === 'de'
+          ? 'Clevere Kombi: günstige Transit-eSIM für Libanon/Jordanien (~6–9 USD) + lokale Syriatel/MTN-SIM in Damaskus (~12 USD).'
+          : 'Smart Two-Step Setup: A $6–$9 transit eSIM (Airalo/Nomad) for Beirut or Amman, then a $12 local Syriatel/MTN SIM in Damascus. Total ~$20.',
+  instantSyria:
+    lang === 'ar'
+      ? 'ثبّت Monty eSIM أو Roamify (باقة سوريا: ~33$ لـ 5 جيجابايت) قبل السفر للاتصال الفوري، وأضف شريحة محلية إذا زادت رحلتك عن 5 أيام.'
+      : lang === 'fr'
+        ? 'Pré-installez Monty eSIM ou Roamify (plan Syrie ~33 $ / 5 Go) avant le départ pour être connecté dès l’arrivée.'
+        : lang === 'de'
+          ? 'Installieren Sie Monty eSIM oder Roamify (Syrien-Tarif ~33 USD / 5 GB) vorab für sofortigen Empfang nach der Landung.'
+          : 'Pre-install Monty eSIM or Roamify (Syria plan ~$33 for 5 GB) before crossing for instant landing data; pair with a local SIM if staying 5+ days.',
+});
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: t.h1,
+  url: `${SITE_URL}/${lang}/tools/sim/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={t.lead} schema={appSchema}>
+  <section class="bg-[var(--color-petrol)] py-14 text-white">
+    <div class="q-container max-w-5xl space-y-4">
+      <Breadcrumbs items={[{ label: copy.nav.home, href: `/${lang}/` }, { label: copy.nav.tools, href: `/${lang}/tools/` }, { label: copy.toolsSection.cards.sim.badge }]} />
+      <a href={`/${lang}/tools/`} class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-amber-luminous)] hover:underline">
+        <span>{lang === 'ar' ? '→' : '←'}</span>
+        <span>{copy.common.backToTools}</span>
+      </a>
+      <h1 class="text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">{t.h1}</h1>
+      <p class="max-w-3xl text-sm leading-relaxed text-white/80 sm:text-base">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container max-w-5xl space-y-10" id="q-sim-app" data-recs={recStrings}>
+      <!-- INTERACTIVE RECOMMENDER -->
+      <div class="q-card p-6 sm:p-9 space-y-7">
+        <div class="grid gap-5 md:grid-cols-3">
+          <div>
+            <label for="q-sim-days" class="mb-2 block text-xs font-bold uppercase tracking-wide text-[var(--color-petrol-muted)]">
+              {t.daysLabel}
+            </label>
+            <input id="q-sim-days" type="number" min="1" max="60" value="7" class="q-input q-mono text-lg font-bold" />
+          </div>
+
+          <div>
+            <label for="q-sim-transit" class="mb-2 block text-xs font-bold uppercase tracking-wide text-[var(--color-petrol-muted)]">
+              {t.transitLabel}
+            </label>
+            <select id="q-sim-transit" class="q-input font-semibold">
+              <option value="beirut">{t.transitOpts.beirut}</option>
+              <option value="amman">{t.transitOpts.amman}</option>
+              <option value="direct">{t.transitOpts.direct}</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="q-sim-priority" class="mb-2 block text-xs font-bold uppercase tracking-wide text-[var(--color-petrol-muted)]">
+              {t.priorityLabel}
+            </label>
+            <select id="q-sim-priority" class="q-input font-semibold">
+              <option value="value">{t.priorityOpts.value}</option>
+              <option value="instant">{t.priorityOpts.instant}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[var(--color-petrol)] p-6 text-white">
+          <span class="text-xs font-bold uppercase tracking-wider text-[var(--color-amber-luminous)]">
+            {t.recLabel}
+          </span>
+          <p id="q-sim-result" class="mt-2 text-base font-semibold leading-relaxed text-white"></p>
+        </div>
+      </div>
+
+      <!-- HONEST COMPARISON TABLE -->
+      <div class="q-card overflow-hidden">
+        <div class="border-b border-[var(--color-border-soft)] bg-[var(--color-seamist)] px-6 py-4">
+          <h2 class="text-lg font-extrabold">{t.tableTitle}</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-start text-sm">
+            <thead>
+              <tr class="border-b border-[var(--color-border-soft)] text-xs font-bold uppercase text-[var(--color-petrol-muted)]">
+                <th class="px-6 py-3.5 text-start">{t.colProvider}</th>
+                <th class="px-4 py-3.5 text-start">{t.colSyria}</th>
+                <th class="px-4 py-3.5 text-start">{t.colTransit}</th>
+                <th class="px-4 py-3.5 text-start">{t.colPrice}</th>
+                <th class="px-6 py-3.5 text-start">{t.colVerdict}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--color-border-soft)]">
+              {SIM_PROVIDERS_2026.map((p) => (
+                <tr class="hover:bg-[var(--color-ivory)]">
+                  <td class="px-6 py-4 font-bold text-[var(--color-petrol)]">
+                    <div>{p.name}</div>
+                    <div class="text-xs font-normal text-[var(--color-petrol-muted)]">{p.dataEstimate}</div>
+                  </td>
+                  <td class="px-4 py-4">
+                    <span
+                      class:list={[
+                        'inline-flex rounded-full px-2.5 py-1 text-xs font-bold',
+                        p.worksInSyria
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : 'bg-rose-100 text-rose-800',
+                      ]}
+                    >
+                      {p.worksInSyria ? t.yes : t.no}
+                    </span>
+                  </td>
+                  <td class="px-4 py-4">
+                    <span
+                      class:list={[
+                        'inline-flex rounded-full px-2.5 py-1 text-xs font-bold',
+                        p.worksInTransit
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : 'bg-slate-100 text-slate-600',
+                      ]}
+                    >
+                      {p.worksInTransit ? t.yes : '—'}
+                    </span>
+                  </td>
+                  <td class="q-mono px-4 py-4 font-bold text-[var(--color-teal)]">{p.priceRangeUsd}</td>
+                  <td class="px-6 py-4 text-xs leading-relaxed text-[var(--color-petrol-muted)]">{p.verdict[lang]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VPN & IMEI NOTES -->
+      <div class="rounded-2xl border border-[var(--color-turquoise)]/35 bg-[var(--color-turquoise-soft)]/50 p-6 sm:p-8">
+        <h3 class="text-lg font-extrabold text-[var(--color-petrol)]">{t.vpnTitle}</h3>
+        <ul class="mt-3 space-y-2.5 text-sm text-[var(--color-petrol)]">
+          {t.vpnTips.map((tip) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-teal)]"></span>
+              <span>{tip}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initSimTool() {
+    const app = document.getElementById('q-sim-app');
+    if (!app) return;
+    const recs = JSON.parse(app.dataset.recs || '{}');
+    const transit = document.getElementById('q-sim-transit') as HTMLSelectElement | null;
+    const priority = document.getElementById('q-sim-priority') as HTMLSelectElement | null;
+    const days = document.getElementById('q-sim-days') as HTMLInputElement | null;
+    const out = document.getElementById('q-sim-result');
+    if (!transit || !priority || !days || !out) return;
+
+    const update = () => {
+      if (priority.value === 'instant') {
+        out.textContent = recs.instantSyria;
+      } else if (transit.value === 'direct') {
+        out.textContent = recs.valueDirect;
+      } else {
+        out.textContent = recs.valueTransit;
+      }
+    };
+
+    transit.onchange = update;
+    priority.onchange = update;
+    days.oninput = update;
+    update();
+  }
+
+  initSimTool();
+  document.addEventListener('astro:page-load', initSimTool);
+</script>

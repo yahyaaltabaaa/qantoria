@@ -1,0 +1,261 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+
+const t = {
+  en: {
+    h1: 'Interactive 2026 Syria Pre-Departure Checklist',
+    lead: 'Your progress saves automatically in your browser. Complete every critical 2026 cash, border, SIM, and VPN step before you board.',
+    progressLabel: 'Trip Readiness',
+    resetBtn: 'Reset Checklist',
+    navLabel: 'Checklist',
+    groups: [
+      {
+        title: '1. Passport & Border Compliance',
+        items: [
+          'Verify passport has 6+ months validity remaining.',
+          'Confirm zero Israeli stamps or Egypt/Jordan Israeli-border stamps.',
+          'Check Masnaa crossing hours (07:00–00:00) if arriving via Beirut.',
+          'Print first hotel address & return flight confirmation.',
+        ],
+      },
+      {
+        title: '2. Cash & 2026 New SYP Prep',
+        items: [
+          'Withdraw crisp, unmarked 2013+ USD bills (blue security strip) for entire stay.',
+          'Separate exact USD cash for visa-on-arrival fee.',
+          'Review the 6 new 2026 SYP banknotes (10 to 500 SYP) in our converter.',
+        ],
+      },
+      {
+        title: '3. Connectivity, SIM & Apps',
+        items: [
+          'Install and test a reliable VPN app BEFORE entering Syria.',
+          'Download offline maps (Maps.me / Organic Maps / Google Offline) for Damascus & Aleppo.',
+          'Prepare a Lebanon/Jordan transit eSIM only for the airport-to-border leg.',
+          'Confirm phone is carrier-unlocked for a local Syriatel/MTN SIM.',
+        ],
+      },
+    ],
+  },
+  ar: {
+    h1: 'قائمة التجهيز التفاعلية قبل السفر إلى سوريا 2026',
+    lead: 'يُحفظ تقدمك تلقائياً على جهازك. تأكد من إتمام كل خطوة أساسية للنقد والمعبر والشريحة والـ VPN قبل الصعود للطائرة.',
+    progressLabel: 'نسبة جاهزية رحلتك',
+    resetBtn: 'إعادة تعيين القائمة',
+    navLabel: 'قائمة التجهيز',
+    groups: [
+      {
+        title: '1. جواز السفر والمعبر الحدودي',
+        items: [
+          'التأكد من صلاحية جواز السفر لأكثر من 6 أشهر.',
+          'خلو الجواز من أي أختام إسرائيلية أو أختام معابر مرتبطة بها.',
+          'مراعاة ساعات معبر المصنع (07:00 – 00:00) عند القدوم من بيروت.',
+          'الاحتفاظ بنسخة من تذكرة العودة وعنوان أول فندق.',
+        ],
+      },
+      {
+        title: '2. النقد والليرة السورية الجديدة 2026',
+        items: [
+          'سحب أوراق دولار جديدة ونظيفة (الطبعة الزرقاء 2013+) لكامل ميزانية الرحلة.',
+          'تجهيز مبلغ رسوم التأشيرة نقداً بالدولار في ظرف منفصل.',
+          'مراجعة الأوراق الـ 6 الجديدة (10 إلى 500 ليرة جديدة) في محوّل العملة.',
+        ],
+      },
+      {
+        title: '3. الإنترنت والشريحة والتطبيقات',
+        items: [
+          'تثبيت وتجربة تطبيق VPN موثوق قبل دخول سوريا.',
+          'تنزيل خرائط أوفلاين (Organic Maps / Google Maps) لدمشق وحلب.',
+          'تجهيز eSIM للترانزيت في بيروت أو عمّان فقط للمرحلة قبل الحدود.',
+          'التأكد أن الهاتف مفتوح الشبكة لقبول شريحة Syriatel أو MTN محلية.',
+        ],
+      },
+    ],
+  },
+  fr: {
+    h1: 'Checklist Interactive Pré-Départ Syrie 2026',
+    lead: 'Votre progression est enregistrée localement. Validez chaque étape essentielle avant votre vol.',
+    progressLabel: 'Préparation du voyage',
+    resetBtn: 'Réinitialiser',
+    navLabel: 'Checklist',
+    groups: [
+      {
+        title: '1. Passeport & Frontières',
+        items: [
+          'Passeport valide au moins 6 mois.',
+          'Aucun tampon israélien dans le passeport.',
+          'Horaires de Masnaa (07h00–00h00) vérifiés si arrivée via Beyrouth.',
+          'Adresse du premier hôtel et billet retour imprimés.',
+        ],
+      },
+      {
+        title: '2. Espèces & Nouvelle SYP 2026',
+        items: [
+          'Billets USD neufs (série 2013+ bande bleue) pour tout le séjour.',
+          'Montant exact en USD espèces prêt pour le visa à l’arrivée.',
+          'Repères des 6 nouveaux billets (10 à 500 SYP) vérifiés.',
+        ],
+      },
+      {
+        title: '3. Connectivité & VPN',
+        items: [
+          'VPN installé et testé AVANT l’entrée en Syrie.',
+          'Cartes hors ligne (Damas, Alep) téléchargées.',
+          'eSIM transit Liban/Jordanie prête uniquement pour le transfert.',
+          'Téléphone débloqué pour une SIM locale Syriatel/MTN.',
+        ],
+      },
+    ],
+  },
+  de: {
+    h1: 'Interaktive Syrien 2026 Pack- & Vorbereitungs-Checkliste',
+    lead: 'Ihr Fortschritt wird lokal im Browser gespeichert. Haken Sie jeden wichtigen 2026-Punkt vor Abreise ab.',
+    progressLabel: 'Reisebereitschaft',
+    resetBtn: 'Zurücksetzen',
+    navLabel: 'Checkliste',
+    groups: [
+      {
+        title: '1. Reisepass & Grenze',
+        items: [
+          'Reisepass noch mindestens 6 Monate gültig.',
+          'Keine israelischen Stempel im Reisepass.',
+          'Masnaa-Grenzzeiten (07:00–00:00) bei Anreise via Beirut geprüft.',
+          'Erste Hoteladresse & Rückflugticket bereitgelegt.',
+        ],
+      },
+      {
+        title: '2. Bargeld & Neue SYP 2026',
+        items: [
+          'Druckfrische USD-Scheine (ab 2013, blauer Streifen) für die gesamte Reise.',
+          'Passendes USD-Bargeld für das Visum bei Ankunft separiert.',
+          'Die 6 neuen Banknoten (10 bis 500 SYP) im Rechner angesehen.',
+        ],
+      },
+      {
+        title: '3. Internet, SIM & VPN',
+        items: [
+          'Zuverlässige VPN-App VOR Einreise installiert und getestet.',
+          'Offline-Karten für Damaskus & Aleppo heruntergeladen.',
+          'Transit-eSIM für Libanon/Jordanien nur für den Transfer eingeplant.',
+          'Smartphone ist SIM-Lock-frei für eine lokale Syriatel/MTN-SIM.',
+        ],
+      },
+    ],
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={t.lead}>
+  <section class="bg-[var(--color-petrol)] py-16 text-white">
+    <div class="q-container max-w-4xl space-y-4">
+      <Breadcrumbs items={[{ label: copy.nav.home, href: `/${lang}/` }, { label: t.navLabel }]} />
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{t.h1}</h1>
+      <p class="max-w-2xl text-base text-white/80">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container max-w-4xl space-y-8" id="q-checklist-app">
+      <!-- Live Progress Card -->
+      <div class="q-card sticky top-24 z-20 flex flex-col gap-4 bg-white/95 p-6 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex-1 space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="uppercase tracking-wider text-[var(--color-petrol-muted)]">{t.progressLabel}</span>
+            <span id="q-chk-pct" class="q-mono text-base font-extrabold text-[var(--color-teal)]">0%</span>
+          </div>
+          <div class="h-3 overflow-hidden rounded-full bg-[var(--color-seamist)]">
+            <div id="q-chk-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-[var(--color-turquoise)] to-[var(--color-amber)] transition-all duration-300"></div>
+          </div>
+        </div>
+        <button id="q-chk-reset" type="button" class="q-btn-ghost shrink-0 text-xs">
+          {t.resetBtn}
+        </button>
+      </div>
+
+      <!-- Checklist Groups -->
+      <div class="space-y-6">
+        {t.groups.map((grp, gIdx) => (
+          <div class="q-card p-6 sm:p-8 space-y-4">
+            <h2 class="text-xl font-extrabold text-[var(--color-petrol)]">{grp.title}</h2>
+            <div class="space-y-2.5">
+              {grp.items.map((item, iIdx) => {
+                const key = `g${gIdx}_i${iIdx}`;
+                return (
+                  <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--color-border-soft)] bg-[var(--color-ivory)] p-4 text-sm transition-all hover:border-[var(--color-turquoise)] has-[:checked]:border-emerald-300 has-[:checked]:bg-emerald-50/60">
+                    <input type="checkbox" data-chk-key={key} class="q-prep-chk mt-1 h-4 w-4 shrink-0 accent-[var(--color-teal)]" />
+                    <span class="transition-opacity">{item}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initChecklist() {
+    const root = document.getElementById('q-checklist-app');
+    if (!root) return;
+    const STORE_KEY = 'qantoria_checklist_2026';
+    const chks = Array.from(root.querySelectorAll('.q-prep-chk')) as HTMLInputElement[];
+    const pctEl = document.getElementById('q-chk-pct');
+    const barEl = document.getElementById('q-chk-bar');
+    const resetBtn = document.getElementById('q-chk-reset');
+    if (!pctEl || !barEl || !resetBtn) return;
+
+    const load = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+        chks.forEach((c) => {
+          const k = c.dataset.chkKey || '';
+          c.checked = Boolean(saved[k]);
+        });
+      } catch {
+        // ignore storage errors
+      }
+    };
+
+    const sync = () => {
+      const state: Record<string, boolean> = {};
+      let done = 0;
+      chks.forEach((c) => {
+        const k = c.dataset.chkKey || '';
+        state[k] = c.checked;
+        if (c.checked) done += 1;
+      });
+      const pct = chks.length ? Math.round((done / chks.length) * 100) : 0;
+      pctEl.textContent = `${pct}% (${done}/${chks.length})`;
+      barEl.style.width = `${pct}%`;
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch {
+        // ignore
+      }
+    };
+
+    load();
+    sync();
+
+    chks.forEach((c) => (c.onchange = sync));
+    resetBtn.onclick = () => {
+      chks.forEach((c) => (c.checked = false));
+      sync();
+    };
+  }
+
+  initChecklist();
+  document.addEventListener('astro:page-load', initChecklist);
+</script>

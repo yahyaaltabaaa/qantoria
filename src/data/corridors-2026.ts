@@ -1,0 +1,348 @@
+import type { LText } from './syria-2026';
+
+export interface CountryCorridor {
+  slug: string;
+  flag: string;
+  name: LText;
+  primaryAirports: string;
+  bestHubs: LText;
+  avgTravelTime: LText;
+  visaFeeUsd: number;
+  visaNote: LText;
+  currencyTip: LText;
+  diasporaTip: LText;
+  recommendedSlugs: string[];
+}
+
+export const COUNTRY_CORRIDORS_2026: CountryCorridor[] = [
+  {
+    slug: 'germany',
+    flag: '🇩🇪',
+    name: { en: 'Germany', ar: 'ألمانيا', fr: 'Allemagne', de: 'Deutschland' },
+    primaryAirports: 'FRA · BER · MUC · DUS',
+    bestHubs: {
+      en: 'Fly to Beirut (BEY) or Amman (AMM) via Lufthansa/MEA/RJ, or Istanbul/Doha to DAM.',
+      ar: 'طيران إلى بيروت (BEY) أو عمّان (AMM) أو عبر إسطنبول والدوحة إلى مطار دمشق.',
+      fr: 'Vol vers Beyrouth (BEY), Amman (AMM) ou via Istanbul/Doha vers Damas.',
+      de: 'Direkt/Umstieg nach Beirut (BEY), Amman (AMM) oder via Istanbul/Doha nach Damaskus.',
+    },
+    avgTravelTime: { en: '7 – 10 hrs total', ar: '7 – 10 ساعات إجمالاً', fr: '7 – 10 h au total', de: '7 – 10 Std. gesamt' },
+    visaFeeUsd: 75,
+    visaNote: {
+      en: 'German passport holders get Visa on Arrival (~$75 USD cash).',
+      ar: 'حاملو الجواز الألماني يحصلون على تأشيرة عند الوصول (~75 دولاراً نقداً).',
+      fr: 'Passeport allemand : visa à l’arrivée (~75 $ USD en espèces).',
+      de: 'Deutscher Reisepass: Visum bei Ankunft (~75 USD bar).',
+    },
+    currencyTip: {
+      en: 'Bring crisp Euros or new-series USD cash; €1 exchanges for ~139 New SYP in Damascus.',
+      ar: 'أحضر أوراق يورو أو دولار جديدة؛ اليورو الواحد يعادل تقريباً 139 ليرة سورية جديدة.',
+      fr: 'Apportez des euros ou USD neufs (~139 Nouvelles SYP par euro).',
+      de: 'Druckfrische Euro oder USD mitnehmen (~139 Neue SYP pro Euro).',
+    },
+    diasporaTip: {
+      en: 'Huge Syrian-German community: dual citizens entering on Syrian passport pay $0 visa fee.',
+      ar: 'للجالية السورية في ألمانيا: الدخول بالجواز السوري يعفيك من رسوم التأشيرة بالكامل.',
+      fr: 'Les binationaux entrant avec un passeport syrien ne paient aucun frais de visa.',
+      de: 'Doppelstaatsbürger mit syrischem Pass zahlen 0 USD Visagebühr.',
+    },
+    recommendedSlugs: ['grand-levant-circuit-8d', 'diaspora-family-custom-7d'],
+  },
+  {
+    slug: 'france',
+    flag: '🇫🇷',
+    name: { en: 'France', ar: 'فرنسا', fr: 'France', de: 'Frankreich' },
+    primaryAirports: 'CDG · ORY · LYS · MRS',
+    bestHubs: {
+      en: 'Direct Paris–Beirut flights (Air France / MEA) + 3h private transfer via Masnaa (07:00–00:00).',
+      ar: 'رحلات مباشرة من باريس إلى بيروت (Air France / MEA) ثم 3 ساعات براً عبر المصنع.',
+      fr: 'Vols directs Paris–Beyrouth (Air France / MEA) puis 3h de transfert privé via Masnaa.',
+      de: 'Direktflüge Paris–Beirut (Air France / MEA) + 3 Std. Privattransfer über Masnaa.',
+    },
+    avgTravelTime: { en: '7.5 – 9.5 hrs total', ar: '7.5 – 9.5 ساعات إجمالاً', fr: '7h30 – 9h30 au total', de: '7,5 – 9,5 Std. gesamt' },
+    visaFeeUsd: 75,
+    visaNote: {
+      en: 'French citizens receive Visa on Arrival (~$75 USD cash).',
+      ar: 'مواطنو فرنسا يحصلون على تأشيرة عند الوصول (~75 دولاراً نقداً).',
+      fr: 'Citoyens français : visa à l’arrivée (~75 $ USD en espèces).',
+      de: 'Französische Staatsbürger: Visum bei Ankunft (~75 USD bar).',
+    },
+    currencyTip: {
+      en: 'Keep $75 USD cash specifically for the border; carry clean €50/€100 notes for Damascus exchange.',
+      ar: 'جهّز 75 دولاراً للفيزا على المعبر، وباقي المصاريف يمكن حملها باليورو النظيف.',
+      fr: 'Prévoyez 75 $ USD pour la frontière et des billets de 50/100 € neufs pour le change.',
+      de: '75 USD bar für die Grenze, Rest problemlos in druckfrischen Euro.',
+    },
+    diasporaTip: {
+      en: 'Avoid late-night Beirut landings after 20:30 due to Masnaa’s Dec 4, 2026 overnight closure.',
+      ar: 'تجنّب رحلات بيروت التي تصل بعد 20:30 بسبب إغلاق معبر المصنع ليلاً بعد منتصف الليل.',
+      fr: 'Évitez les atterrissages à Beyrouth après 20h30 (fermeture nocturne de Masnaa dès 00h00).',
+      de: 'Vermeiden Sie späte Beirut-Landungen nach 20:30 Uhr wegen der Masnaa-Nachtschließung.',
+    },
+    recommendedSlugs: ['grand-levant-circuit-8d', 'aleppo-citadel-gastronomy-5d'],
+  },
+  {
+    slug: 'netherlands',
+    flag: '🇳🇱',
+    name: { en: 'Netherlands', ar: 'هولندا', fr: 'Pays-Bas', de: 'Niederlande' },
+    primaryAirports: 'AMS (Schiphol) · EIN',
+    bestHubs: {
+      en: 'Amsterdam (AMS) → Amman (Royal Jordanian) or Beirut via Istanbul/Athens + private border transfer.',
+      ar: 'أمستردام (AMS) ← عمّان أو بيروت عبر إسطنبول/أثينا مع توصيل خاص للمعبر.',
+      fr: 'Amsterdam (AMS) → Amman (RJ) ou Beyrouth via Istanbul + transfert privé.',
+      de: 'Amsterdam (AMS) → Amman (RJ) oder Beirut via Istanbul + Privattransfer.',
+    },
+    avgTravelTime: { en: '8 – 10.5 hrs total', ar: '8 – 10.5 ساعات إجمالاً', fr: '8 – 10h30 au total', de: '8 – 10,5 Std. gesamt' },
+    visaFeeUsd: 75,
+    visaNote: {
+      en: 'Dutch passport holders qualify for Visa on Arrival (~$75 USD cash).',
+      ar: 'حاملو الجواز الهولندي مؤهلون للتأشيرة عند الوصول (~75 دولاراً نقداً).',
+      fr: 'Passeport néerlandais : visa à l’arrivée (~75 $ USD en espèces).',
+      de: 'Niederländischer Pass: Visum bei Ankunft (~75 USD bar).',
+    },
+    currencyTip: {
+      en: 'Withdraw crisp Euros at Schiphol or exchange USD before departure; Dutch debit cards (Maestro/V-Pay) do not work in Syria.',
+      ar: 'بطاقات البنوك الهولندية لا تعمل في سوريا؛ اسحب يورو أو دولاراً جديداً قبل السفر.',
+      fr: 'Les cartes néerlandaises ne fonctionnent pas en Syrie ; retirez vos espèces avant le départ.',
+      de: 'Niederländische Karten funktionieren in Syrien nicht; Bargeld vor Abflug abheben.',
+    },
+    diasporaTip: {
+      en: 'Popular with Syrian-Dutch families booking 7-day private VIP vans from Amman/Beirut.',
+      ar: 'خيار شائع جداً لعائلات الجالية في هولندا بحجز فان خاص 7 مقاعد من عمّان أو بيروت.',
+      fr: 'Très apprécié des familles syro-néerlandaises en van privé depuis Amman ou Beyrouth.',
+      de: 'Beliebt bei syrisch-niederländischen Familien mit privatem 7-Sitzer-Van ab Amman/Beirut.',
+    },
+    recommendedSlugs: ['diaspora-family-custom-7d', 'damascus-heritage-4d'],
+  },
+  {
+    slug: 'sweden',
+    flag: '🇸🇪',
+    name: { en: 'Sweden', ar: 'السويد', fr: 'Suède', de: 'Schweden' },
+    primaryAirports: 'ARN (Stockholm) · GOT · MMX',
+    bestHubs: {
+      en: 'Stockholm (ARN) → Beirut or Amman via Istanbul/Doha/Vienna, then private overland transfer.',
+      ar: 'ستوكهولم (ARN) ← بيروت أو عمّان عبر إسطنبول أو الدوحة أو فيينا.',
+      fr: 'Stockholm (ARN) → Beyrouth ou Amman via Istanbul/Doha/Vienne.',
+      de: 'Stockholm (ARN) → Beirut oder Amman via Istanbul/Doha/Wien.',
+    },
+    avgTravelTime: { en: '8.5 – 11 hrs total', ar: '8.5 – 11 ساعة إجمالاً', fr: '8h30 – 11 h', de: '8,5 – 11 Std.' },
+    visaFeeUsd: 75,
+    visaNote: {
+      en: 'Swedish citizens receive Visa on Arrival (~$75 USD cash).',
+      ar: 'مواطنو السويد يحصلون على تأشيرة عند الوصول (~75 دولاراً نقداً).',
+      fr: 'Citoyens suédois : visa à l’arrivée (~75 $ USD en espèces).',
+      de: 'Schwedische Staatsbürger: Visum bei Ankunft (~75 USD bar).',
+    },
+    currencyTip: {
+      en: 'Convert SEK to USD or EUR in Sweden before flying—Swedish Krona is hard to exchange in Syria.',
+      ar: 'حوّل الكرونا السويدية إلى دولار أو يورو قبل السفر؛ يصعب تصريف الـ SEK داخل سوريا.',
+      fr: 'Convertissez vos SEK en USD/EUR avant le vol.',
+      de: 'Wechseln Sie SEK vor Abflug in USD oder EUR.',
+    },
+    diasporaTip: {
+      en: 'Great for summer family homecomings combining Damascus, Wadi al-Nasara, and the coast.',
+      ar: 'مثالية لرحلات الصيف العائلية التي تجمع بين دمشق ووادي النصارى والساحل.',
+      fr: 'Idéal pour les séjours familiaux estivaux entre Damas et la côte.',
+      de: 'Ideal für Sommer-Familienreisen zwischen Damaskus und Küste.',
+    },
+    recommendedSlugs: ['diaspora-family-custom-7d', 'grand-levant-circuit-8d'],
+  },
+  {
+    slug: 'uk',
+    flag: '🇬🇧',
+    name: { en: 'United Kingdom', ar: 'المملكة المتحدة', fr: 'Royaume-Uni', de: 'Vereinigtes Königreich' },
+    primaryAirports: 'LHR · LGW · MAN',
+    bestHubs: {
+      en: 'London Heathrow (LHR) direct to Beirut (MEA) or Amman (BA/RJ), or via Doha/Istanbul to DAM.',
+      ar: 'لندن هيثرو مباشرة إلى بيروت أو عمّان، أو عبر الدوحة/إسطنبول إلى دمشق.',
+      fr: 'Londres (LHR) direct vers Beyrouth ou Amman, ou via Doha/Istanbul vers Damas.',
+      de: 'London (LHR) direkt nach Beirut/Amman oder via Doha/Istanbul nach Damaskus.',
+    },
+    avgTravelTime: { en: '8 – 10.5 hrs total', ar: '8 – 10.5 ساعات إجمالاً', fr: '8 – 10h30', de: '8 – 10,5 Std.' },
+    visaFeeUsd: 150,
+    visaNote: {
+      en: 'Nov 13, 2026 update: Advance approval dropped! UK citizens now get Visa on Arrival ($150 USD cash).',
+      ar: 'تحديث 13 نوفمبر 2026: أُلغيت الموافقة المسبقة! يحصل البريطانيون على التأشيرة عند الوصول (150$ نقداً).',
+      fr: 'MàJ 13 nov. 2026 : approbation préalable levée ! Visa à l’arrivée (150 $ USD).',
+      de: 'Update 13. Nov. 2026: Vorabgenehmigung aufgehoben! Visum bei Ankunft (150 USD bar).',
+    },
+    currencyTip: {
+      en: 'Bring $150 USD crisp cash for the visa; £1 GBP trades around ~158 New SYP in Damascus.',
+      ar: 'أحضر 150 دولاراً نقداً للتأشيرة؛ الجنيه الإسترليني يعادل نحو 158 ليرة جديدة.',
+      fr: 'Prévoyez 150 $ USD pour le visa ; 1 £ ≈ 158 Nouvelles SYP.',
+      de: '150 USD bar fürs Visum einpacken; 1 GBP ≈ 158 Neue SYP.',
+    },
+    diasporaTip: {
+      en: 'Check UK FCDO travel insurance options before departure—standard UK policies often exclude Syria.',
+      ar: 'تحقق من تأمين السفر المتخصص قبل المغادرة لأن وثائق التأمين البريطانية العادية قد تستثني سوريا.',
+      fr: 'Vérifiez une assurance voyage spécialisée couvrant la Syrie.',
+      de: 'Spezialisierte Reiseversicherung mit Syrien-Deckung vor Abflug prüfen.',
+    },
+    recommendedSlugs: ['grand-levant-circuit-8d', 'damascus-heritage-4d'],
+  },
+  {
+    slug: 'turkey',
+    flag: '🇹🇷',
+    name: { en: 'Türkiye', ar: 'تركيا', fr: 'Turquie', de: 'Türkei' },
+    primaryAirports: 'IST · SAW · ESB · GZT',
+    bestHubs: {
+      en: 'Istanbul (IST) flights to Damascus/Beirut/Amman, or overland from Gaziantep/Hatay to Aleppo.',
+      ar: 'رحلات إسطنبول إلى دمشق أو بيروت، أو العبور البري السريع من غازي عنتاب/هاتاي نحو حلب.',
+      fr: 'Vols Istanbul → Damas/Beyrouth, ou route depuis Gaziantep vers Alep.',
+      de: 'Flüge Istanbul → Damaskus/Beirut oder Landweg ab Gaziantep nach Aleppo.',
+    },
+    avgTravelTime: { en: '2 – 4.5 hrs total', ar: '2 – 4.5 ساعات إجمالاً', fr: '2 – 4h30', de: '2 – 4,5 Std.' },
+    visaFeeUsd: 25,
+    visaNote: {
+      en: 'Check bilateral Turkish-Syrian border crossing updates; carry USD cash for entry fees.',
+      ar: 'تحقق من آخر التحديثات الثنائية للمعابر الشمالية مع حمل مبلغ نقدي احتياطي بالدولار.',
+      fr: 'Vérifiez les règles bilatérales récentes aux frontières nord.',
+      de: 'Aktuelle bilaterale Nordgrenzregeln kurz vor Abreise prüfen.',
+    },
+    currencyTip: {
+      en: '1 TRY ≈ 3.1 New SYP; USD cash still offers the tightest exchange spreads across Damascus & Aleppo.',
+      ar: 'الليرة التركية تعادل نحو 3.1 ليرة سورية جديدة، لكن الدولار يعطي أفضل سعر صرف.',
+      fr: '1 TRY ≈ 3,1 Nouvelles SYP ; les espèces USD restent les plus avantageuses.',
+      de: '1 TRY ≈ 3,1 Neue SYP; USD-Bargeld bietet den besten Wechselkurs.',
+    },
+    diasporaTip: {
+      en: 'Fastest weekend corridor to Aleppo Citadel & Damascus Old City.',
+      ar: 'أسرع مسار لرحلات نهاية الأسبوع القصيرة إلى حلب ودمشق.',
+      fr: 'Le corridor le plus rapide pour un week-end à Alep et Damas.',
+      de: 'Schnellste Verbindung für Kurztrips nach Aleppo und Damaskus.',
+    },
+    recommendedSlugs: ['aleppo-citadel-gastronomy-5d', 'damascus-heritage-4d'],
+  },
+  {
+    slug: 'uae',
+    flag: '🇦🇪',
+    name: { en: 'United Arab Emirates', ar: 'الإمارات العربية المتحدة', fr: 'Émirats arabes unis', de: 'Vereinigte Arabische Emirate' },
+    primaryAirports: 'DXB · AUH · SHJ',
+    bestHubs: {
+      en: 'Direct regional flights from Dubai/Abu Dhabi/Sharjah to Damascus (DAM) or Beirut/Amman.',
+      ar: 'رحلات إقليمية مباشرة من دبي وأبوظبي والشارقة إلى مطار دمشق الدولي أو بيروت وعمّان.',
+      fr: 'Vols directs régionaux Dubaï/Abu Dhabi → Damas (DAM) ou Beyrouth.',
+      de: 'Direktflüge ab Dubai/Abu Dhabi/Sharjah nach Damaskus (DAM) oder Beirut.',
+    },
+    avgTravelTime: { en: '3 – 4 hrs direct', ar: '3 – 4 ساعات مباشرة', fr: '3 – 4 h direct', de: '3 – 4 Std. direkt' },
+    visaFeeUsd: 25,
+    visaNote: {
+      en: 'Simplified entry for GCC citizens (~$25 USD or bilateral waiver); UAE expats follow passport nationality rules.',
+      ar: 'دخول ميسّر لمواطني الخليج، أما المقيمون في الإمارات فتُطبق عليهم رسوم جنسية جواز السفر.',
+      fr: 'Entrée simplifiée pour citoyens du Golfe ; expatriés selon leur passeport.',
+      de: 'Vereinfachte Einreise für Golfbürger; Expats nach Pass-Nationalität.',
+    },
+    currencyTip: {
+      en: '1 AED ≈ 33.2 New SYP; USD bills (pegged to AED) are accepted everywhere.',
+      ar: 'الدرهم الإماراتي يعادل ~33.2 ليرة جديدة، وأوراق الدولار مقبولة في كل مكان.',
+      fr: '1 AED ≈ 33,2 Nouvelles SYP ; billets USD acceptés partout.',
+      de: '1 AED ≈ 33,2 Neue SYP; USD-Bargeld überall problemlos.',
+    },
+    diasporaTip: {
+      en: 'Ideal for 4-day Eid or long-weekend luxury Damascus heritage escapes.',
+      ar: 'مثالية لعطلات الأعياد ونهاية الأسبوع الطويلة في فنادق دمشق التراثية.',
+      fr: 'Parfait pour un long week-end patrimonial à Damas.',
+      de: 'Perfekt für 4-Tage-Kurztrips nach Alt-Damaskus.',
+    },
+    recommendedSlugs: ['damascus-heritage-4d', 'aleppo-citadel-gastronomy-5d'],
+  },
+  {
+    slug: 'saudi-arabia',
+    flag: '🇸🇦',
+    name: { en: 'Saudi Arabia', ar: 'المملكة العربية السعودية', fr: 'Arabie saoudite', de: 'Saudi-Arabien' },
+    primaryAirports: 'RUH · JED · DMM',
+    bestHubs: {
+      en: 'Direct Riyadh/Jeddah flights to Damascus (DAM) or Amman (AMM) + smooth Jaber overland transfer.',
+      ar: 'رحلات مباشرة من الرياض وجدة إلى دمشق أو عمّان مع توصيل بري سلس عبر معبر جابر.',
+      fr: 'Vols Riyad/Djeddah → Damas (DAM) ou Amman + transfert Jaber.',
+      de: 'Flüge ab Riad/Dschidda nach Damaskus (DAM) oder Amman + Jaber-Transfer.',
+    },
+    avgTravelTime: { en: '2.5 – 4 hrs', ar: '2.5 – 4 ساعات', fr: '2h30 – 4 h', de: '2,5 – 4 Std.' },
+    visaFeeUsd: 25,
+    visaNote: {
+      en: 'Simplified entry for Saudi citizens; residents follow their passport nationality.',
+      ar: 'دخول ميسّر للمواطنين السعوديين، وللمقيمين حسب جنسية جواز السفر.',
+      fr: 'Entrée simplifiée pour citoyens saoudiens ; résidents selon passeport.',
+      de: 'Vereinfachte Einreise für saudische Staatsbürger; Expats nach Pass.',
+    },
+    currencyTip: {
+      en: '1 SAR ≈ 32.5 New SYP; Saudi Riyal and USD are both easily exchanged in Damascus.',
+      ar: 'الريال السعودي يعادل ~32.5 ليرة جديدة، ويمكن تصريف الريال والدولار بسهولة في دمشق.',
+      fr: '1 SAR ≈ 32,5 Nouvelles SYP ; SAR et USD facilement échangeables.',
+      de: '1 SAR ≈ 32,5 Neue SYP; SAR und USD leicht tauschbar.',
+    },
+    diasporaTip: {
+      en: 'Popular family road-trip and summer highland retreat route (Bloudan, Wadi al-Nasara, Coast).',
+      ar: 'مسار مفضل للعائلات في الصيف نحو بلودان ووادي النصارى والساحل.',
+      fr: 'Très prisé des familles pour Damas, Bloudan et la côte.',
+      de: 'Beliebt für Familienreisen nach Damaskus, Bloudan und an die Küste.',
+    },
+    recommendedSlugs: ['diaspora-family-custom-7d', 'damascus-heritage-4d'],
+  },
+  {
+    slug: 'usa',
+    flag: '🇺🇸',
+    name: { en: 'United States', ar: 'الولايات المتحدة', fr: 'États-Unis', de: 'Vereinigte Staaten' },
+    primaryAirports: 'JFK · IAD · ORD · LAX',
+    bestHubs: {
+      en: 'Fly Royal Jordanian to Amman (AMM), Qatar Airways via Doha, or Turkish via Istanbul to Beirut/DAM.',
+      ar: 'الملكية الأردنية إلى عمّان، أو القطرية عبر الدوحة، أو التركية عبر إسطنبول إلى بيروت/دمشق.',
+      fr: 'Royal Jordanian vers Amman, Qatar via Doha ou Turkish via Istanbul.',
+      de: 'Royal Jordanian nach Amman, Qatar via Doha oder Turkish via Istanbul.',
+    },
+    avgTravelTime: { en: '14 – 18 hrs total', ar: '14 – 18 ساعة إجمالاً', fr: '14 – 18 h', de: '14 – 18 Std.' },
+    visaFeeUsd: 200,
+    visaNote: {
+      en: 'Nov 13, 2026 update: Advance approval dropped! US citizens can obtain Visa on Arrival ($200 USD cash).',
+      ar: 'تحديث 13 نوفمبر 2026: أُلغيت الموافقة المسبقة! يحصل الأمريكيون على التأشيرة عند الوصول (200$ نقداً).',
+      fr: 'MàJ 13 nov. 2026 : approbation préalable levée ! Visa à l’arrivée (200 $ USD cash).',
+      de: 'Update 13. Nov. 2026: Vorabgenehmigung aufgehoben! Visum bei Ankunft (200 USD bar).',
+    },
+    currencyTip: {
+      en: 'Bring crisp, unmarked blue-strip $100 bills directly from your US bank; zero foreign ATMs operate inside Syria.',
+      ar: 'اسحب أوراق 100 دولار جديدة (الطبعة الزرقاء) مباشرة من بنكك قبل السفر.',
+      fr: 'Retirez des billets neufs de 100 $ à bande bleue directement à votre banque.',
+      de: 'Druckfrische 100-USD-Scheine mit blauem Streifen direkt bei Ihrer Bank holen.',
+    },
+    diasporaTip: {
+      en: 'Combine Jordan (Petra/Amman) + Syria on an 8-day Grand Levant overland itinerary.',
+      ar: 'يمكنك الجمع بين زيارة الأردن وسوريا في رحلة واحدة مميزة لمدة 8 أيام.',
+      fr: 'Combinez facilement la Jordanie et la Syrie sur 8 jours.',
+      de: 'Perfekt kombinierbar mit Jordanien (Amman/Petra) als 8-Tage-Levante-Reise.',
+    },
+    recommendedSlugs: ['grand-levant-circuit-8d', 'diaspora-family-custom-7d'],
+  },
+  {
+    slug: 'canada',
+    flag: '🇨🇦',
+    name: { en: 'Canada', ar: 'كندا', fr: 'Canada', de: 'Kanada' },
+    primaryAirports: 'YYZ · YUL · YVR',
+    bestHubs: {
+      en: 'Toronto/Montreal → Amman (RJ) or Beirut via Paris/Frankfurt/Istanbul + private border pickup.',
+      ar: 'تورنتو/مونتريال ← عمّان أو بيروت عبر باريس أو فرانكفورت أو إسطنبول.',
+      fr: 'Montréal/Toronto → Amman ou Beyrouth via Paris/Francfort/Istanbul.',
+      de: 'Toronto/Montreal → Amman oder Beirut via Paris/Frankfurt/Istanbul.',
+    },
+    avgTravelTime: { en: '13 – 17 hrs total', ar: '13 – 17 ساعة إجمالاً', fr: '13 – 17 h', de: '13 – 17 Std.' },
+    visaFeeUsd: 100,
+    visaNote: {
+      en: 'Canadian citizens receive Visa on Arrival ($100 USD cash only).',
+      ar: 'مواطنو كندا يحصلون على تأشيرة عند الوصول (100 دولار أمريكي نقداً فقط).',
+      fr: 'Citoyens canadiens : visa à l’arrivée (100 $ USD en espèces).',
+      de: 'Kanadische Staatsbürger: Visum bei Ankunft (100 USD bar).',
+    },
+    currencyTip: {
+      en: 'Convert CAD to crisp US Dollars in Canada before departure—USD is required for visas and best for exchange.',
+      ar: 'حوّل الدولار الكندي إلى دولار أمريكي جديد قبل المغادرة للحصول على أفضل صرف ودفع الفيزا.',
+      fr: 'Convertissez vos CAD en billets USD neufs avant le départ.',
+      de: 'CAD vor Abflug in druckfrische USD wechseln.',
+    },
+    diasporaTip: {
+      en: 'Huge Montreal & Toronto Syrian-Canadian diaspora: book flexible 7-day private family vans.',
+      ar: 'خيار مثالي للجالية السورية في مونتريال وتورنتو برحلات عائلية مرنة وفان خاص.',
+      fr: 'Très populaire auprès de la diaspora syro-canadienne de Montréal et Toronto.',
+      de: 'Sehr beliebt bei Familien aus Montreal und Toronto mit privatem Van.',
+    },
+    recommendedSlugs: ['diaspora-family-custom-7d', 'grand-levant-circuit-8d'],
+  },
+];

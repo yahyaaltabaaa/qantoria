@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import JsonLd from '../../../components/seo/JsonLd.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import { EDITORIAL_GUIDES_2026 } from '../../../data/guides-2026';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+
+const t = {
+  en: {
+    h1: 'Master Syria 2026 Travel FAQ',
+    lead: 'Search all verified late-2026 answers covering the New Syrian Pound, visas, land borders, SIM/eSIM connectivity, and local partner logistics.',
+    searchPlaceholder: 'Search questions (e.g. Visa, USD, Airalo, Masnaa)...',
+    all: 'All Topics',
+    navLabel: 'FAQ',
+  },
+  ar: {
+    h1: 'مركز الأسئلة الشائعة للسفر إلى سوريا 2026',
+    lead: 'ابحث في جميع الإجابات الموثّقة لعام 2026 حول الليرة السورية الجديدة، التأشيرات، المعابر، الإنترنت، والرحلات المنظمة.',
+    searchPlaceholder: 'ابحث في الأسئلة (مثل: تأشيرة، دولار، Airalo، المصنع)...',
+    all: 'جميع المواضيع',
+    navLabel: 'الأسئلة الشائعة',
+  },
+  fr: {
+    h1: 'FAQ Complète Voyage Syrie 2026',
+    lead: 'Recherchez toutes les réponses vérifiées fin 2026 sur la Nouvelle SYP, les visas, frontières et cartes SIM.',
+    searchPlaceholder: 'Rechercher (Visa, USD, Airalo, Masnaa)...',
+    all: 'Tous les thèmes',
+    navLabel: 'FAQ',
+  },
+  de: {
+    h1: 'Große Syrien 2026 Reise-FAQ',
+    lead: 'Durchsuchen Sie alle geprüften 2026-Antworten zu Neuer SYP, Visum, Grenzen, SIM-Karten und Planung.',
+    searchPlaceholder: 'Fragen durchsuchen (Visum, USD, Airalo, Masnaa)...',
+    all: 'Alle Themen',
+    navLabel: 'FAQ',
+  },
+}[lang];
+
+const allFaqs = EDITORIAL_GUIDES_2026.flatMap((g) =>
+  g.faqs[lang].map((item) => ({
+    catId: g.slug,
+    catLabel: g.category[lang],
+    q: item.q,
+    a: item.a,
+  }))
+);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={t.lead}>
+  <JsonLd data={faqSchema} />
+  <section class="bg-[var(--color-petrol)] py-16 text-white">
+    <div class="q-container max-w-4xl space-y-4">
+      <Breadcrumbs items={[{ label: copy.nav.home, href: `/${lang}/` }, { label: t.navLabel }]} />
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{t.h1}</h1>
+      <p class="max-w-2xl text-base text-white/80">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container max-w-4xl space-y-7" id="q-faq-hub">
+      <input
+        id="q-faq-search"
+        type="search"
+        placeholder={t.searchPlaceholder}
+        class="q-input text-base shadow-sm"
+      />
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-cat="all" class="q-faq-cat rounded-full bg-[var(--color-petrol)] px-4 py-1.5 text-xs font-bold text-white">
+          {t.all}
+        </button>
+        {EDITORIAL_GUIDES_2026.map((g) => (
+          <button
+            type="button"
+            data-cat={g.slug}
+            class="q-faq-cat rounded-full border border-[var(--color-border-soft)] bg-white px-4 py-1.5 text-xs font-bold text-[var(--color-petrol-muted)] hover:border-[var(--color-teal)]"
+          >
+            {g.category[lang]}
+          </button>
+        ))}
+      </div>
+
+      <div class="space-y-3" id="q-faq-list">
+        {allFaqs.map((item, idx) => (
+          <details
+            data-faq-item
+            data-cat={item.catId}
+            data-text={`${item.q} ${item.a} ${item.catLabel}`.toLowerCase()}
+            class="q-card group overflow-hidden"
+            open={idx === 0}
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-bold text-[var(--color-petrol)] hover:text-[var(--color-teal)]">
+              <div class="space-y-1">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--color-teal)]">{item.catLabel}</span>
+                <span>{item.q}</span>
+              </div>
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--color-seamist)] text-sm font-extrabold text-[var(--color-teal)] transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <div class="border-t border-[var(--color-border-soft)] px-6 py-4 text-sm leading-relaxed text-[var(--color-petrol-muted)]">
+              {item.a}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initFaqHub() {
+    const root = document.getElementById('q-faq-hub');
+    if (!root) return;
+    const searchEl = document.getElementById('q-faq-search') as HTMLInputElement | null;
+    const catBtns = Array.from(root.querySelectorAll('.q-faq-cat')) as HTMLButtonElement[];
+    const items = Array.from(root.querySelectorAll('[data-faq-item]')) as HTMLElement[];
+    if (!searchEl) return;
+
+    let activeCat = 'all';
+
+    const apply = () => {
+      const q = searchEl.value.trim().toLowerCase();
+      items.forEach((el) => {
+        const matchCat = activeCat === 'all' || el.dataset.cat === activeCat;
+        const matchText = !q || (el.dataset.text || '').includes(q);
+        el.style.display = matchCat && matchText ? '' : 'none';
+      });
+    };
+
+    catBtns.forEach((btn) => {
+      btn.onclick = () => {
+        activeCat = btn.dataset.cat || 'all';
+        catBtns.forEach((b) => {
+          b.className =
+            b === btn
+              ? 'q-faq-cat rounded-full bg-[var(--color-petrol)] px-4 py-1.5 text-xs font-bold text-white'
+              : 'q-faq-cat rounded-full border border-[var(--color-border-soft)] bg-white px-4 py-1.5 text-xs font-bold text-[var(--color-petrol-muted)] hover:border-[var(--color-teal)]';
+        });
+        apply();
+      };
+    });
+
+    searchEl.oninput = apply;
+  }
+
+  initFaqHub();
+  document.addEventListener('astro:page-load', initFaqHub);
+</script>

@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import { CURATED_PACKAGES_2026 } from '../../../data/syria-2026';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+const allLabel = lang === 'ar' ? 'الكل' : lang === 'fr' ? 'Tous' : lang === 'de' ? 'Alle' : 'All';
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${copy.nav.packages} | ${copy.brandName}`}
+  description={copy.packagesSection.subtitle}
+>
+  <section class="bg-[var(--color-petrol)] py-16 text-white">
+    <div class="q-container max-w-4xl space-y-4">
+      <Breadcrumbs items={[{ label: copy.nav.home, href: `/${lang}/` }, { label: copy.nav.packages }]} />
+      <span class="inline-flex rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-bold text-[var(--color-amber-luminous)]">
+        {copy.packagesSection.eyebrow}
+      </span>
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">
+        {copy.packagesSection.title}
+      </h1>
+      <p class="max-w-2xl text-base text-white/80">
+        {copy.packagesSection.subtitle}
+      </p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container space-y-8" id="q-pkg-filter-root">
+      <!-- Interactive Filter Pills -->
+      <div class="flex flex-wrap gap-2.5">
+        <button
+          type="button"
+          data-filter="all"
+          class="q-filter-pill rounded-full bg-[var(--color-petrol)] px-4 py-2 text-xs font-bold text-white transition-colors"
+        >
+          {allLabel} ({CURATED_PACKAGES_2026.length})
+        </button>
+        {CURATED_PACKAGES_2026.map((pkg) => (
+          <button
+            type="button"
+            data-filter={pkg.slug}
+            class="q-filter-pill rounded-full border border-[var(--color-border-soft)] bg-white px-4 py-2 text-xs font-bold text-[var(--color-petrol-muted)] transition-colors hover:border-[var(--color-teal)] hover:text-[var(--color-petrol)]"
+          >
+            {pkg.badge[lang]}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-2">
+        {CURATED_PACKAGES_2026.map((pkg) => (
+          <article data-pkg-card={pkg.slug} data-reveal class="q-card q-card-hover flex flex-col overflow-hidden">
+            <a href={`/${lang}/packages/${pkg.slug}/`} class="relative block aspect-[16/9] overflow-hidden bg-[var(--color-night)]">
+              <img
+                src={pkg.image}
+                alt={pkg.title[lang]}
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+              <div class="absolute inset-x-4 top-4 flex items-center justify-between">
+                <span class="rounded-full bg-[#06181e]/80 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
+                  {pkg.badge[lang]}
+                </span>
+                <span class="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[var(--color-petrol)]">
+                  {pkg.days} {copy.packagesSection.daysLabel}
+                </span>
+              </div>
+            </a>
+
+            <div class="flex flex-1 flex-col justify-between p-7">
+              <div class="space-y-3">
+                <p class="text-xs font-bold text-[var(--color-teal)]">{pkg.route[lang]}</p>
+                <h2 class="text-2xl font-extrabold">
+                  <a href={`/${lang}/packages/${pkg.slug}/`} class="hover:text-[var(--color-teal)]">
+                    {pkg.title[lang]}
+                  </a>
+                </h2>
+                <p class="text-sm text-[var(--color-petrol-muted)]">{pkg.subtitle[lang]}</p>
+                <ul class="space-y-1.5 pt-2 text-xs text-[var(--color-petrol)]">
+                  {pkg.highlights[lang].slice(0, 3).map((hl) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-turquoise)]"></span>
+                      <span>{hl}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mt-7 flex items-center justify-between border-t border-[var(--color-border-soft)] pt-5">
+                <div>
+                  <span class="block text-xs text-[var(--color-petrol-muted)]">{copy.packagesSection.fromLabel}</span>
+                  <span class="q-mono text-2xl font-extrabold text-[var(--color-petrol)]">${pkg.fromPriceUsd}</span>
+                  <span class="ms-1 text-xs text-[var(--color-petrol-muted)]">{copy.common.perPerson}</span>
+                </div>
+                <a href={`/${lang}/packages/${pkg.slug}/`} class="q-btn-primary text-sm">
+                  {copy.packagesSection.viewItinerary}
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initPackageFilter() {
+    const root = document.getElementById('q-pkg-filter-root');
+    if (!root) return;
+    const pills = Array.from(root.querySelectorAll('.q-filter-pill')) as HTMLButtonElement[];
+    const cards = Array.from(root.querySelectorAll('[data-pkg-card]')) as HTMLElement[];
+
+    pills.forEach((pill) => {
+      pill.onclick = () => {
+        const target = pill.dataset.filter || 'all';
+        pills.forEach((p) => {
+          const active = p === pill;
+          p.className = active
+            ? 'q-filter-pill rounded-full bg-[var(--color-petrol)] px-4 py-2 text-xs font-bold text-white transition-colors'
+            : 'q-filter-pill rounded-full border border-[var(--color-border-soft)] bg-white px-4 py-2 text-xs font-bold text-[var(--color-petrol-muted)] transition-colors hover:border-[var(--color-teal)] hover:text-[var(--color-petrol)]';
+        });
+        cards.forEach((card) => {
+          card.style.display = target === 'all' || card.dataset.pkgCard === target ? '' : 'none';
+        });
+      };
+    });
+  }
+
+  initPackageFilter();
+  document.addEventListener('astro:page-load', initPackageFilter);
+</script>

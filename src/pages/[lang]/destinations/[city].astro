@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import SyriaRouteMap from '../../../components/maps/SyriaRouteMap.astro';
+import { locales, type LocaleCode } from '../../../i18n/locales';
+import { uiCopy } from '../../../i18n/ui';
+import {
+  CURATED_PACKAGES_2026,
+  DESTINATIONS_2026,
+  SITE_URL,
+  type DestinationItem,
+} from '../../../data/syria-2026';
+
+export function getStaticPaths() {
+  return locales.flatMap((l) =>
+    DESTINATIONS_2026.map((dest) => ({
+      params: { lang: l.code, city: dest.id },
+      props: { dest },
+    }))
+  );
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+const { dest } = Astro.props as { dest: DestinationItem };
+const copy = uiCopy[lang];
+
+const CITY_COORDS: Record<string, [number, number]> = {
+  damascus: [36.2913, 33.5138],
+  aleppo: [37.1612, 36.2021],
+  palmyra: [38.2686, 34.5503],
+  krak: [36.2947, 34.7569],
+  hama: [36.7552, 35.1318],
+  latakia: [35.7919, 35.5317],
+};
+
+const [lng, lat] = CITY_COORDS[dest.id] ?? [36.2913, 33.5138];
+
+const destSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristDestination',
+  name: dest.name[lang],
+  description: dest.summary[lang],
+  url: `${SITE_URL}/${lang}/destinations/${dest.id}/`,
+  geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lng },
+};
+---
+
+<BaseLayout lang={lang} title={`${dest.name[lang]} 2026 Guide | ${copy.brandName}`} description={dest.summary[lang]} ogImage={dest.image} schema={destSchema}>
+  <section class="relative overflow-hidden bg-[var(--color-night)] py-20 text-white">
+    <img src={dest.image} alt={dest.name[lang]} class="absolute inset-0 h-full w-full object-cover opacity-45" />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#06181e] via-[#06181e]/60 to-[#06181e]/40" aria-hidden="true" />
+    <div class="q-container relative z-10 max-w-5xl space-y-4">
+      <Breadcrumbs
+        items={[
+          { label: copy.nav.home, href: `/${lang}/` },
+          { label: copy.nav.destinations, href: `/${lang}/destinations/` },
+          { label: dest.name[lang] },
+        ]}
+      />
+      <span class="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-[var(--color-amber-luminous)] backdrop-blur-md">
+        {dest.region[lang]} · {dest.idealDays} {copy.packagesSection.daysLabel}
+      </span>
+      <h1 class="text-4xl font-extrabold text-white sm:text-5xl">{dest.name[lang]}</h1>
+      <p class="max-w-3xl text-base text-white/85">{dest.summary[lang]}</p>
+    </div>
+  </section>
+
+  <section class="q-section">
+    <div class="q-container max-w-5xl space-y-10">
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="q-card p-6">
+          <span class="text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{copy.destinationsSection.idealStay}</span>
+          <div class="q-mono mt-1 text-2xl font-extrabold text-[var(--color-teal)]">{dest.idealDays} {copy.packagesSection.daysLabel}</div>
+        </div>
+        <div class="q-card p-6">
+          <span class="text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{lang === 'ar' ? 'تقدير يومي (دولار)' : lang === 'fr' ? 'Est. / Jour (USD)' : lang === 'de' ? 'Ca. / Tag (USD)' : 'USD / Day (Est.)'}</span>
+          <div class="q-mono mt-1 text-2xl font-extrabold text-[var(--color-petrol)]">~${dest.dailyBaseUsd}</div>
+        </div>
+        <div class="q-card p-6">
+          <span class="text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{lang === 'ar' ? 'تقدير يومي (ليرة جديدة)' : lang === 'fr' ? 'Nouvelle SYP / Jour' : lang === 'de' ? 'Neue SYP / Tag' : '2026 New SYP / Day'}</span>
+          <div class="q-mono mt-1 text-2xl font-extrabold text-[var(--color-amber-text)]">~{(dest.dailyBaseUsd * 122).toLocaleString('en-US')} SYP</div>
+        </div>
+      </div>
+
+      <div class="q-card p-7 space-y-3">
+        <h2 class="text-xl font-extrabold">{dest.name[lang]} — {lang === 'ar' ? 'أبرز المعالم' : lang === 'fr' ? 'Incontournables' : lang === 'de' ? 'Highlights' : 'Highlights'}</h2>
+        <p class="text-sm font-semibold text-[var(--color-teal)]">{dest.highlights[lang]}</p>
+        <p class="text-sm leading-relaxed text-[var(--color-petrol-muted)]">{dest.summary[lang]}</p>
+      </div>
+
+      <SyriaRouteMap
+        id={`map-${dest.id}`}
+        stops={[{ id: dest.id, name: dest.name[lang], lng, lat, note: dest.region[lang] }]}
+        height="340px"
+        title={dest.name[lang]}
+      />
+
+      <div class="flex flex-wrap gap-3">
+        <a href={`/${lang}/tools/planner/`} class="q-btn-amber text-sm">{copy.nav.planCta}</a>
+        <a href={`/${lang}/packages/`} class="q-btn-primary text-sm">{copy.packagesSection.viewAll}</a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {CURATED_PACKAGES_2026.slice(0, 2).map((pkg) => (
+          <a href={`/${lang}/packages/${pkg.slug}/`} class="q-card q-card-hover p-6 space-y-2">
+            <span class="text-xs font-bold text-[var(--color-teal)]">{pkg.days} {copy.packagesSection.daysLabel} · ${pkg.fromPriceUsd}</span>
+            <h3 class="text-lg font-extrabold text-[var(--color-petrol)]">{pkg.title[lang]}</h3>
+            <p class="text-xs text-[var(--color-petrol-muted)]">{pkg.route[lang]}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,265 +1,617 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { locales, type LocaleCode } from '../../i18n/locales';
-import { ui } from '../../i18n/ui';
+import FaqAccordion from '../../components/ui/FaqAccordion.astro';
+import { getLocaleStaticPaths, type LocaleCode } from '../../i18n/locales';
+import { uiCopy } from '../../i18n/ui';
+import {
+  CURATED_PACKAGES_2026,
+  DESTINATIONS_2026,
+  SITE_URL,
+} from '../../data/syria-2026';
+import { EDITORIAL_GUIDES_2026 } from '../../data/guides-2026';
 
 export function getStaticPaths() {
-  return locales.map(({ code }) => ({ params: { lang: code } }));
+  return getLocaleStaticPaths();
 }
 
-const lang = Astro.params.lang as LocaleCode;
-const copy = ui[lang];
+const { lang } = Astro.params as { lang: LocaleCode };
+const copy = uiCopy[lang];
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: copy.brandName,
+  url: `${SITE_URL}/${lang}/`,
+  inLanguage: lang,
+  description: copy.hero.subtitle,
+};
+
+const toolCards = [
+  {
+    key: 'currency',
+    href: `/${lang}/tools/currency/`,
+    badge: copy.toolsSection.cards.currency.badge,
+    title: copy.toolsSection.cards.currency.title,
+    desc: copy.toolsSection.cards.currency.desc,
+    accent: 'from-[#0b5d6b] to-[#14a3ae]',
+    icon: 'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+  },
+  {
+    key: 'visa',
+    href: `/${lang}/tools/visa/`,
+    badge: copy.toolsSection.cards.visa.badge,
+    title: copy.toolsSection.cards.visa.title,
+    desc: copy.toolsSection.cards.visa.desc,
+    accent: 'from-[#d9822b] to-[#f0a952]',
+    icon: 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm4 5h4m-4 4h8',
+  },
+  {
+    key: 'sim',
+    href: `/${lang}/tools/sim/`,
+    badge: copy.toolsSection.cards.sim.badge,
+    title: copy.toolsSection.cards.sim.title,
+    desc: copy.toolsSection.cards.sim.desc,
+    accent: 'from-[#072b33] to-[#0b5d6b]',
+    icon: 'M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01',
+  },
+  {
+    key: 'planner',
+    href: `/${lang}/tools/planner/`,
+    badge: copy.toolsSection.cards.planner.badge,
+    title: copy.toolsSection.cards.planner.title,
+    desc: copy.toolsSection.cards.planner.desc,
+    accent: 'from-[#14a3ae] to-[#0b5d6b]',
+    icon: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15',
+  },
+];
+
+const featuredPackages = CURATED_PACKAGES_2026.slice(0, 3);
+
+const marqueeItems = {
+  ar: [
+    'الليرة السورية الجديدة 2026 (~122 ليرة / 1$)',
+    'تحديث 13 نوفمبر: تأشيرة عند الوصول لأمريكا وبريطانيا وأوروبا',
+    'معبر المصنع (لبنان): 07:00 – 00:00 يومياً',
+    'الشريحة المحلية Syriatel/MTN الأفضل داخل سوريا',
+    'دمشق · حلب · تدمر · قلعة الحصن · حماة · بصرى',
+    'شركاء سياحة سوريون مرخّصون وموثوقون',
+  ],
+  fr: [
+    'Nouvelle SYP 2026 (~122 SYP / 1 $ · 2 zéros retirés)',
+    'MàJ 13 nov. : Visa à l’arrivée ouvert (UE, US, UK)',
+    'Frontière Masnaa (Liban) : 07h00 – 00h00 tous les jours',
+    'SIM locale Syriatel / MTN idéale en Syrie',
+    'Damas · Alep · Palmyre · Krak des Chevaliers · Hama · Bosra',
+    'Opérateurs syriens agréés et vérifiés',
+  ],
+  de: [
+    'Neue SYP 2026 (~122 SYP / 1 USD · 2 Nullen gestrichen)',
+    'Update 13. Nov.: Visum bei Ankunft für EU, US & UK',
+    'Grenze Masnaa (Libanon): Täglich 07:00 – 00:00',
+    'Lokale Syriatel / MTN SIM in Syrien am besten',
+    'Damaskus · Aleppo · Palmyra · Krak des Chevaliers · Hama · Bosra',
+    'Geprüfte lizenzierte syrische Partner',
+  ],
+  en: [
+    '2026 New SYP (~122 SYP / $1 USD · 2 Zeros Removed)',
+    'Nov 13 Update: Visa on Arrival Open for US, UK & EU',
+    'Masnaa / Lebanon Border: 07:00 – 00:00 Daily',
+    'Local Syriatel / MTN SIM Best Inside Syria',
+    'Damascus · Aleppo · Palmyra · Krak des Chevaliers · Hama · Bosra',
+    'Vetted Licensed Syrian Ground Operators',
+  ],
+}[lang];
+
+const stats = [
+  { count: 4, suffix: '', label: lang === 'ar' ? 'أدوات 2026 تفاعلية مجانية' : lang === 'fr' ? 'Outils live 2026' : lang === 'de' ? 'Live-Tools 2026' : 'Live 2026 Utilities' },
+  { count: 6, suffix: '', label: lang === 'ar' ? 'مناطق ووجهات سورية رئيسية' : lang === 'fr' ? 'Régions clés' : lang === 'de' ? 'Schlüsselregionen' : 'Iconic Syrian Regions' },
+  { count: 122, suffix: ' SYP', label: lang === 'ar' ? 'سعر مرجعي لكل 1 دولار' : lang === 'fr' ? 'Taux réf. / 1 $' : lang === 'de' ? 'Richtkurs / 1 USD' : 'Ref. New SYP / $1' },
+  { count: 4, suffix: '', label: lang === 'ar' ? 'لغات كاملة (AR · EN · FR · DE)' : lang === 'fr' ? 'Langues natives' : lang === 'de' ? 'Volle Sprachen' : 'Native Languages' },
+];
+
+const destSwitcherPayload = JSON.stringify(
+  DESTINATIONS_2026.map((d) => ({
+    id: d.id,
+    image: d.image,
+    name: d.name[lang],
+    region: d.region[lang],
+    idealDays: d.idealDays,
+    dailyBaseUsd: d.dailyBaseUsd,
+    summary: d.summary[lang],
+    highlights: d.highlights[lang],
+  }))
+);
+
+const homeExtra = {
+  en: {
+    guidesTitle: '2026 Editorial Field Guides',
+    guidesAll: 'All field guides',
+    faqTitle: 'Quick Answers for Visiting Syria in 2026',
+    allFaq: 'Browse Master FAQ Hub',
+    checklistCta: '2026 Pre-Departure Checklist',
+    partnerApply: 'Are you a licensed Syrian operator?',
+    dailyBudget: 'Est. daily budget',
+  },
+  ar: {
+    guidesTitle: 'أدلة 2026 التحريرية المعمّقة',
+    guidesAll: 'جميع الأدلة',
+    faqTitle: 'إجابات سريعة حول السفر إلى سوريا 2026',
+    allFaq: 'تصفّح مركز الأسئلة الشائعة',
+    checklistCta: 'قائمة التجهيز قبل السفر 2026',
+    partnerApply: 'هل أنت مكتب سياحي سوري مرخّص؟ انضم إلينا',
+    dailyBudget: 'الميزانية اليومية التقديرية',
+  },
+  fr: {
+    guidesTitle: 'Guides Éditoriaux 2026',
+    guidesAll: 'Tous les guides',
+    faqTitle: 'Questions clés sur la Syrie en 2026',
+    allFaq: 'Voir toute la FAQ',
+    checklistCta: 'Checklist Pré-Départ 2026',
+    partnerApply: 'Vous êtes un opérateur syrien agréé ?',
+    dailyBudget: 'Budget quotidien est.',
+  },
+  de: {
+    guidesTitle: 'Redaktionelle Feldführer 2026',
+    guidesAll: 'Alle Ratgeber',
+    faqTitle: 'Wichtige Fragen zu Syrien 2026',
+    allFaq: 'Zur kompletten FAQ',
+    checklistCta: '2026 Pack- & Vorbereitungs-Checkliste',
+    partnerApply: 'Lizenzierter syrischer Partner werden?',
+    dailyBudget: 'Gesch. Tagesbudget',
+  },
+}[lang];
+
+const homeFaqs = [
+  EDITORIAL_GUIDES_2026[0].faqs[lang][0],
+  EDITORIAL_GUIDES_2026[1].faqs[lang][0],
+  EDITORIAL_GUIDES_2026[2].faqs[lang][0],
+  EDITORIAL_GUIDES_2026[3].faqs[lang][0],
+];
 ---
 
-<BaseLayout lang={lang} title={`${copy.heroTitle} | Qantoria`} description={copy.heroDescription}>
-  <section class="hero">
-    <div class="page-shell hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">{copy.heroEyebrow}</p>
-        <h1 class="display-heading">{copy.heroTitle}</h1>
-        <p class="hero-description">{copy.heroDescription}</p>
-        <div class="hero-actions">
-          <a class="button-primary" href={`/${lang}/packages/`}>{copy.explorePackages}<span aria-hidden="true">↗</span></a>
-          <a class="button-secondary" href={`/${lang}/tools/`}>{copy.nav.tools}</a>
+<BaseLayout
+  lang={lang}
+  title={`${copy.brandName} — ${copy.brandTagline}`}
+  description={copy.hero.subtitle}
+  transparentHeader={true}
+  schema={websiteSchema}
+>
+  <!-- 1. CINEMATIC KEN-BURNS + PARALLAX HERO -->
+  <section class="relative flex min-h-[92svh] items-end overflow-hidden bg-[var(--color-night)] pb-12 pt-32 text-white md:pb-16">
+    <div data-hero-parallax class="absolute inset-0">
+      <img
+        src="/images/damascus-hero.webp"
+        alt="Umayyad Mosque courtyard and arches in Old Damascus, Syria"
+        width="1551"
+        height="1000"
+        loading="eager"
+        fetchpriority="high"
+        class="hero-safe q-ken-burns h-full w-full object-cover object-center"
+      />
+    </div>
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-[#06181e] via-[#06181e]/60 to-[#06181e]/35"
+      aria-hidden="true"
+    />
+
+    <div class="q-container relative z-10 space-y-10">
+      <div class="max-w-3xl space-y-6">
+        <span class="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-[var(--color-amber-luminous)] backdrop-blur-md">
+          <span class="q-live-dot h-2 w-2 rounded-full bg-[var(--color-turquoise)]"></span>
+          {copy.hero.badge}
+        </span>
+
+        <h1 class="hero-safe text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          {copy.hero.title}
+        </h1>
+
+        <p class="max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+          {copy.hero.subtitle}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href={`/${lang}/tools/`} class="q-btn-amber">
+            <span>{copy.hero.ctaPrimary}</span>
+            <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
+          </a>
+          <a
+            href={`/${lang}/packages/`}
+            class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-white/60 hover:bg-white/20"
+          >
+            {copy.hero.ctaSecondary}
+          </a>
+          <a
+            href={`/${lang}/checklist/`}
+            class="inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs font-bold text-[var(--color-amber-luminous)] underline decoration-white/30 underline-offset-4 hover:text-white"
+          >
+            {homeExtra.checklistCta}
+          </a>
         </div>
       </div>
-      <div class="hero-art" aria-label="A flowing Mediterranean-inspired brand motif" role="img">
-        <div class="art-sun"></div>
-        <div class="art-orbit orbit-one"></div>
-        <div class="art-orbit orbit-two"></div>
-        <div class="art-water water-one"></div>
-        <div class="art-water water-two"></div>
-        <div class="art-water water-three"></div>
-        <span class="art-caption">34°48′ N&nbsp; 36°16′ E</span>
+
+      <!-- Floating Glassmorphism Quick-Tools Bar -->
+      <div class="q-glass-dark rounded-2xl p-4 sm:p-5">
+        <div class="mb-3 flex items-center justify-between text-xs font-semibold text-white/70">
+          <span class="uppercase tracking-wider">{copy.hero.quickBarLabel}</span>
+          <span class="text-[var(--color-amber-luminous)]">{copy.hero.pulseDate}</span>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {toolCards.map((tool) => (
+            <a
+              href={tool.href}
+              class="group flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white transition-all hover:border-[var(--color-turquoise)] hover:bg-white/12 hover:-translate-y-0.5"
+            >
+              <div class="min-w-0">
+                <div class="truncate text-xs font-semibold text-[var(--color-amber-luminous)]">
+                  {tool.badge}
+                </div>
+                <div class="truncate text-sm font-bold text-white">
+                  {tool.title}
+                </div>
+              </div>
+              <span class="shrink-0 text-white/60 transition-transform group-hover:translate-x-0.5 group-hover:text-white">
+                {lang === 'ar' ? '←' : '→'}
+              </span>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
-    <div class="page-shell language-test">
-      <span>{copy.languageLabel}</span>
-      <div class="locale-pills" aria-label="Language direction test">
-        {locales.map((locale) => (
-          <span class:list={['locale-pill', locale.code === lang && 'locale-pill--active']} lang={locale.code} dir={locale.direction}>
-            {locale.label} <span class="locale-direction">{locale.direction.toUpperCase()}</span>
-          </span>
+  </section>
+
+  <!-- 2. INFINITE ANIMATED 2026 FIELD INTELLIGENCE MARQUEE RIBBON -->
+  <div class="q-marquee overflow-hidden border-y border-white/10 bg-[var(--color-petrol)] py-3 text-xs font-semibold text-white/90">
+    <div class="q-marquee-track">
+      {[0, 1].map(() => (
+        <div class="flex shrink-0 items-center gap-8 px-4">
+          {marqueeItems.map((item) => (
+            <span class="inline-flex items-center gap-3 whitespace-nowrap">
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-amber-luminous)]"></span>
+              <span>{item}</span>
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- 3. ANIMATED METRICS & LIVE PULSE STRIP -->
+  <section class="border-b border-[var(--color-border-soft)] bg-[var(--color-alabaster)]">
+    <div class="q-container py-8">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger-group>
+        {stats.map((st) => (
+          <div data-stagger-item class="rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-ivory)] p-5">
+            <div
+              class="q-mono text-3xl font-extrabold text-[var(--color-teal)]"
+              data-count-to={st.count}
+              data-count-suffix={st.suffix}
+            >
+              {st.count}{st.suffix}
+            </div>
+            <div class="mt-1 text-xs font-semibold text-[var(--color-petrol-muted)]">{st.label}</div>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="intro-section">
-    <div class="page-shell intro-grid">
-      <div class="intro-heading" data-reveal>
-        <p class="eyebrow">{copy.sectionEyebrow}</p>
-        <h2 class="section-heading">{copy.sectionTitle}</h2>
+  <!-- 4. FOUR ESSENTIAL 2026 TOOLS SPOTLIGHT BENTO GRID -->
+  <section class="q-section">
+    <div class="q-container">
+      <div class="mb-12 max-w-2xl space-y-3" data-reveal>
+        <span class="q-eyebrow">{copy.toolsSection.eyebrow}</span>
+        <h2 class="text-3xl font-extrabold sm:text-4xl">{copy.toolsSection.title}</h2>
+        <p class="text-[var(--color-petrol-muted)]">{copy.toolsSection.subtitle}</p>
       </div>
-      <p class="intro-description" data-reveal>{copy.sectionDescription}</p>
-    </div>
-    <div class="page-shell feature-grid">
-      <article class="feature-card" data-reveal>
-        <span class="feature-index">01</span>
-        <h3>{copy.nav.packages}</h3>
-        <p>{copy.revealDescription}</p>
-      </article>
-      <article class="feature-card feature-card--highlight" data-reveal>
-        <span class="feature-index">02</span>
-        <h3>{copy.nav.destinations}</h3>
-        <p>{copy.sectionDescription}</p>
-      </article>
-      <article class="feature-card" data-reveal>
-        <span class="feature-index">03</span>
-        <h3>{copy.nav.services}</h3>
-        <p>{copy.heroDescription}</p>
-      </article>
+
+      <div class="grid gap-6 md:grid-cols-2" data-stagger-group>
+        {toolCards.map((tool) => (
+          <a href={tool.href} data-stagger-item class="q-card q-card-hover q-spotlight group flex flex-col justify-between p-7">
+            <div class="relative z-10 space-y-4">
+              <div class="flex items-center justify-between gap-4">
+                <span class={`inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${tool.accent} text-white shadow-sm transition-transform duration-300 group-hover:scale-110`}>
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d={tool.icon} />
+                  </svg>
+                </span>
+                <span class="rounded-full bg-[var(--color-seamist)] px-3 py-1 text-xs font-bold text-[var(--color-teal)]">
+                  {tool.badge}
+                </span>
+              </div>
+
+              <h3 class="text-xl font-bold text-[var(--color-petrol)] transition-colors group-hover:text-[var(--color-teal)]">
+                {tool.title}
+              </h3>
+              <p class="text-sm leading-relaxed text-[var(--color-petrol-muted)]">
+                {tool.desc}
+              </p>
+            </div>
+
+            <div class="relative z-10 mt-6 flex items-center gap-2 text-sm font-bold text-[var(--color-teal)]">
+              <span>{copy.toolsSection.openTool}</span>
+              <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">
+                {lang === 'ar' ? '←' : '→'}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="reveal-section">
-    <div class="page-shell reveal-panel" data-reveal>
-      <div class="reveal-mark" aria-hidden="true">Q</div>
-      <div class="reveal-copy">
-        <p class="eyebrow">{copy.revealLabel}</p>
-        <h2 class="section-heading">{copy.revealTitle}</h2>
-        <p>{copy.revealDescription}</p>
+  <!-- 5. INTERACTIVE DESTINATION CINEMA SWITCHER -->
+  <section class="q-section bg-[var(--color-night)] text-white" id="q-dest-cinema" data-destinations={destSwitcherPayload}>
+    <div class="q-container space-y-8">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-flex text-xs font-bold uppercase tracking-widest text-[var(--color-amber-luminous)]">
+            {copy.destinationsSection.eyebrow}
+          </span>
+          <h2 class="text-3xl font-extrabold text-white sm:text-4xl">{copy.destinationsSection.title}</h2>
+          <p class="text-sm text-white/75">{copy.destinationsSection.subtitle}</p>
+        </div>
+        <a href={`/${lang}/destinations/`} class="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-white/20">
+          {copy.destinationsSection.exploreAll}
+        </a>
       </div>
-      <a class="button-primary" href={`/${lang}/contact/`}>{copy.nav.contact}<span aria-hidden="true">↗</span></a>
+
+      <!-- City Switcher Pills -->
+      <div class="flex flex-wrap gap-2.5">
+        {DESTINATIONS_2026.map((dest, idx) => (
+          <button
+            type="button"
+            data-city-btn={dest.id}
+            class:list={[
+              'q-city-pill rounded-full px-4 py-2 text-xs font-bold transition-all',
+              idx === 0
+                ? 'bg-[var(--color-amber)] text-white shadow-md'
+                : 'border border-white/20 bg-white/5 text-white/75 hover:border-white/50 hover:text-white',
+            ]}
+          >
+            {dest.name[lang]}
+          </button>
+        ))}
+      </div>
+
+      <!-- Featured Cinema Card -->
+      <div class="grid overflow-hidden rounded-3xl border border-white/12 bg-[var(--color-night-surface)] lg:grid-cols-12">
+        <div class="relative min-h-[280px] overflow-hidden lg:col-span-7 lg:min-h-[420px]">
+          <img
+            id="q-cinema-img"
+            src={DESTINATIONS_2026[0].image}
+            alt={DESTINATIONS_2026[0].name[lang]}
+            class="h-full w-full object-cover transition-opacity duration-300"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#06181e]/70 via-transparent to-transparent" aria-hidden="true" />
+        </div>
+
+        <div class="flex flex-col justify-between p-7 sm:p-9 lg:col-span-5 space-y-6">
+          <div class="space-y-4">
+            <span id="q-cinema-region" class="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[var(--color-amber-luminous)]">
+              {DESTINATIONS_2026[0].region[lang]}
+            </span>
+            <h3 id="q-cinema-name" class="text-3xl font-extrabold text-white">
+              {DESTINATIONS_2026[0].name[lang]}
+            </h3>
+            <p id="q-cinema-summary" class="text-sm leading-relaxed text-white/80">
+              {DESTINATIONS_2026[0].summary[lang]}
+            </p>
+            <p id="q-cinema-highlights" class="text-xs font-semibold text-[var(--color-turquoise)]">
+              {DESTINATIONS_2026[0].highlights[lang]}
+            </p>
+          </div>
+
+          <div class="space-y-4 border-t border-white/10 pt-5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-white/65">{homeExtra.dailyBudget}</span>
+              <strong id="q-cinema-budget" class="q-mono text-base text-[var(--color-amber-luminous)]">
+                ~${DESTINATIONS_2026[0].dailyBaseUsd} / {(DESTINATIONS_2026[0].dailyBaseUsd * 122).toLocaleString('en-US')} SYP
+              </strong>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a href={`/${lang}/tools/planner/`} class="q-btn-amber text-xs">
+                {copy.nav.planCta}
+              </a>
+              <a href={`/${lang}/destinations/`} class="inline-flex items-center rounded-full border border-white/25 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/10">
+                {copy.destinationsSection.exploreAll}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CURATED PARTNER JOURNEYS -->
+  <section class="q-section bg-[var(--color-seamist)]/55">
+    <div class="q-container">
+      <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
+        <div class="max-w-2xl space-y-3">
+          <span class="q-eyebrow">{copy.packagesSection.eyebrow}</span>
+          <h2 class="text-3xl font-extrabold sm:text-4xl">{copy.packagesSection.title}</h2>
+          <p class="text-[var(--color-petrol-muted)]">{copy.packagesSection.subtitle}</p>
+        </div>
+        <a href={`/${lang}/packages/`} class="q-btn-ghost shrink-0">
+          {copy.packagesSection.viewAll}
+        </a>
+      </div>
+
+      <div class="grid gap-7 lg:grid-cols-3" data-stagger-group>
+        {featuredPackages.map((pkg) => (
+          <article data-stagger-item class="q-card q-card-hover flex flex-col overflow-hidden">
+            <a href={`/${lang}/packages/${pkg.slug}/`} class="relative block aspect-[16/10] overflow-hidden bg-[var(--color-night)]">
+              <img
+                src={pkg.image}
+                alt={pkg.title[lang]}
+                width="1400"
+                height="880"
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+              <div class="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+                <span class="rounded-full bg-[#06181e]/80 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
+                  {pkg.badge[lang]}
+                </span>
+                <span class="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[var(--color-petrol)]">
+                  {pkg.days} {copy.packagesSection.daysLabel}
+                </span>
+              </div>
+            </a>
+
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div class="space-y-3">
+                <p class="text-xs font-bold text-[var(--color-teal)]">{pkg.route[lang]}</p>
+                <h3 class="text-xl font-bold">
+                  <a href={`/${lang}/packages/${pkg.slug}/`} class="transition-colors hover:text-[var(--color-teal)]">
+                    {pkg.title[lang]}
+                  </a>
+                </h3>
+                <p class="text-sm text-[var(--color-petrol-muted)]">{pkg.subtitle[lang]}</p>
+              </div>
+
+              <div class="mt-6 flex items-center justify-between border-t border-[var(--color-border-soft)] pt-4">
+                <div>
+                  <span class="block text-[11px] font-semibold text-[var(--color-petrol-muted)]">{copy.packagesSection.fromLabel}</span>
+                  <span class="q-mono text-lg font-extrabold text-[var(--color-petrol)]">${pkg.fromPriceUsd}</span>
+                </div>
+                <a
+                  href={`/${lang}/packages/${pkg.slug}/`}
+                  class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-teal)] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[var(--color-teal-hover)]"
+                >
+                  {copy.packagesSection.viewItinerary}
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 2026 EDITORIAL FIELD GUIDES -->
+  <section class="q-section">
+    <div class="q-container">
+      <div class="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end" data-reveal>
+        <div class="max-w-2xl space-y-2.5">
+          <span class="q-eyebrow">{copy.common.verifiedDec2026}</span>
+          <h2 class="text-3xl font-extrabold sm:text-4xl">{homeExtra.guidesTitle}</h2>
+        </div>
+        <a href={`/${lang}/guides/`} class="q-btn-ghost shrink-0">
+          {homeExtra.guidesAll}
+        </a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4" data-stagger-group>
+        {EDITORIAL_GUIDES_2026.map((g) => (
+          <a href={`/${lang}/guides/${g.slug}/`} data-stagger-item class="q-card q-card-hover group flex flex-col overflow-hidden">
+            <div class="aspect-[16/10] overflow-hidden bg-[var(--color-night)]">
+              <img src={g.image} alt={g.title[lang]} loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5 space-y-3">
+              <div class="space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--color-teal)]">{g.category[lang]}</span>
+                <h3 class="text-base font-bold leading-snug text-[var(--color-petrol)] group-hover:text-[var(--color-teal)]">{g.title[lang]}</h3>
+              </div>
+              <span class="q-mono text-[11px] text-[var(--color-petrol-muted)]">{g.updated}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. HOMEPAGE FAQ ACCORDION -->
+  <section class="q-section bg-[var(--color-seamist)]/50" data-reveal>
+    <div class="q-container max-w-4xl space-y-6">
+      <FaqAccordion title={homeExtra.faqTitle} items={homeFaqs} />
+      <div class="pt-2">
+        <a href={`/${lang}/faq/`} class="q-btn-ghost text-xs">
+          {homeExtra.allFaq} {lang === 'ar' ? '←' : '→'}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. EDITORIAL TRUST & PARTNER NETWORK BAND -->
+  <section class="bg-[var(--color-petrol)] py-20 text-white">
+    <div class="q-container">
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div class="space-y-5 lg:col-span-5" data-reveal>
+          <span class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-[var(--color-amber-luminous)]">
+            {copy.trustSection.eyebrow}
+          </span>
+          <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
+            {copy.trustSection.title}
+          </h2>
+          <p class="text-sm leading-relaxed text-white/80 sm:text-base">
+            {copy.trustSection.subtitle}
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href={`/${lang}/tools/planner/`} class="q-btn-amber">
+              {copy.trustSection.cta}
+            </a>
+            <a href={`/${lang}/partners/`} class="text-xs font-bold text-[var(--color-amber-luminous)] underline underline-offset-4 hover:text-white">
+              {homeExtra.partnerApply}
+            </a>
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-3 lg:col-span-7" data-stagger-group>
+          {copy.trustSection.points.map((pt, idx) => (
+            <div data-stagger-item class="rounded-2xl border border-white/12 bg-white/6 p-6 backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1">
+              <span class="q-mono text-xs font-bold text-[var(--color-turquoise)]">0{idx + 1}</span>
+              <h3 class="mt-3 text-base font-bold text-white">{pt.title}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-white/75">{pt.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
-<style>
-  .hero { overflow: hidden; padding-block: clamp(3rem, 7vw, 6.5rem) 2rem; }
-  .hero-inner {
-    display: grid;
-    min-height: min(36rem, 72vh);
-    align-items: center;
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.88fr);
-    gap: clamp(2rem, 7vw, 7rem);
+<script>
+  function initCinemaSwitcher() {
+    const root = document.getElementById('q-dest-cinema');
+    if (!root) return;
+    const destinations = JSON.parse(root.dataset.destinations || '[]');
+    const btns = Array.from(root.querySelectorAll('.q-city-pill')) as HTMLButtonElement[];
+    const img = document.getElementById('q-cinema-img') as HTMLImageElement | null;
+    const region = document.getElementById('q-cinema-region');
+    const name = document.getElementById('q-cinema-name');
+    const summary = document.getElementById('q-cinema-summary');
+    const highlights = document.getElementById('q-cinema-highlights');
+    const budget = document.getElementById('q-cinema-budget');
+    if (!img || !region || !name || !summary || !highlights || !budget) return;
+
+    btns.forEach((btn) => {
+      btn.onclick = () => {
+        const id = btn.dataset.cityBtn;
+        const d = destinations.find((x: any) => x.id === id);
+        if (!d) return;
+
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'q-city-pill rounded-full bg-[var(--color-amber)] px-4 py-2 text-xs font-bold text-white shadow-md transition-all'
+            : 'q-city-pill rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-bold text-white/75 transition-all hover:border-white/50 hover:text-white';
+        });
+
+        img.style.opacity = '0.25';
+        setTimeout(() => {
+          img.src = d.image;
+          img.alt = d.name;
+          region.textContent = d.region;
+          name.textContent = d.name;
+          summary.textContent = d.summary;
+          highlights.textContent = d.highlights;
+          budget.textContent = `~$${d.dailyBaseUsd} / ${(d.dailyBaseUsd * 122).toLocaleString('en-US')} SYP`;
+          img.style.opacity = '1';
+        }, 160);
+      };
+    });
   }
-  .hero-copy { max-width: 43rem; }
-  .hero-copy .eyebrow { margin: 0 0 1.15rem; }
-  .hero-copy h1 { margin: 0; }
-  .hero-description {
-    max-width: 38rem;
-    margin: 1.5rem 0 0;
-    color: var(--color-petrol-muted);
-    font-size: clamp(1rem, 1.3vw, 1.125rem);
-  }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-block-start: 2rem; }
-  .hero-art {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 0.92;
-    overflow: hidden;
-    border-radius: 48% 52% 42% 58% / 50% 45% 55% 50%;
-    background:
-      radial-gradient(ellipse at 63% 74%, rgb(20 163 174 / 58%), transparent 34%),
-      radial-gradient(ellipse at 50% 100%, #0b5d6b 0%, #0a4551 45%, transparent 46%),
-      linear-gradient(145deg, #e6f3f1 0%, #cde7e2 43%, #a9d8d1 100%);
-    isolation: isolate;
-  }
-  .art-sun {
-    position: absolute;
-    inset-block-start: 15%;
-    inset-inline-start: 25%;
-    width: 37%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #f8d7a5, #e5a84e);
-    box-shadow: 0 0 70px rgb(217 130 43 / 28%);
-  }
-  .art-orbit {
-    position: absolute;
-    inset-block-start: 8%;
-    inset-inline-start: 17%;
-    width: 67%;
-    aspect-ratio: 1;
-    border: 1px solid rgb(7 43 51 / 25%);
-    border-radius: 50%;
-    transform: rotate(-25deg) scaleY(0.52);
-  }
-  .orbit-two {
-    inset-block-start: 22%;
-    inset-inline-start: 9%;
-    width: 83%;
-    border-color: rgb(255 255 255 / 54%);
-    transform: rotate(22deg) scaleY(0.68);
-  }
-  .art-water {
-    position: absolute;
-    inset-inline-start: -8%;
-    width: 116%;
-    height: 27%;
-    border-block-start: 1px solid rgb(255 255 255 / 70%);
-    border-radius: 50%;
-    transform: rotate(-7deg);
-  }
-  .water-one { inset-block-end: 22%; }
-  .water-two { inset-block-end: 13%; transform: rotate(5deg); }
-  .water-three { inset-block-end: 4%; transform: rotate(-3deg); }
-  .art-caption {
-    position: absolute;
-    inset-inline-end: 9%;
-    inset-block-end: 12%;
-    color: rgb(255 255 255 / 86%);
-    direction: ltr;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-  }
-  .language-test {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    border-block-start: 1px solid var(--color-border-soft);
-    padding-block: 1rem 0;
-    color: var(--color-petrol-muted);
-    font-size: 0.78rem;
-  }
-  .locale-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .locale-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    border: 1px solid var(--color-border-soft);
-    border-radius: 9999px;
-    background: var(--color-alabaster);
-    padding: 0.2rem 0.65rem;
-    color: var(--color-petrol);
-    font-size: 0.7rem;
-    font-weight: 700;
-  }
-  .locale-pill--active { border-color: var(--color-teal); background: var(--color-teal); color: white; }
-  .locale-direction { color: var(--color-petrol-muted); font-size: 0.58rem; }
-  .locale-pill--active .locale-direction { color: rgb(255 255 255 / 76%); }
-  .intro-section { padding-block: var(--spacing-section); }
-  .intro-grid {
-    display: grid;
-    align-items: end;
-    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.7fr);
-    gap: 2rem;
-  }
-  .intro-heading .eyebrow { margin: 0 0 0.8rem; }
-  .intro-heading h2 { max-width: 40rem; margin: 0; }
-  .intro-description { max-width: 31rem; margin: 0; color: var(--color-petrol-muted); }
-  .feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    margin-block-start: 3rem;
-  }
-  .feature-card {
-    min-height: 15rem;
-    border: 1px solid var(--color-border-soft);
-    border-radius: var(--radius-card);
-    background: var(--color-alabaster);
-    padding: clamp(1.3rem, 3vw, 2rem);
-    box-shadow: var(--shadow-card);
-  }
-  .feature-card--highlight { border-color: transparent; background: var(--color-seamist); }
-  .feature-index { color: var(--color-amber-text); font-family: var(--font-mono); font-size: 0.8rem; }
-  .feature-card h3 {
-    margin: 1.6rem 0 0.4rem;
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    line-height: 1.25;
-  }
-  :global(:root[dir="rtl"]) .feature-card h3 { line-height: 1.4; }
-  .feature-card p { margin: 0; color: var(--color-petrol-muted); font-size: 0.9rem; }
-  .reveal-section { padding-block: 0 var(--spacing-section); }
-  .reveal-panel {
-    display: flex;
-    min-height: 19rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2.5rem;
-    overflow: hidden;
-    border-radius: 1.75rem;
-    background:
-      radial-gradient(ellipse at 13% 100%, rgb(20 163 174 / 23%), transparent 38%),
-      var(--color-night);
-    padding: clamp(2rem, 5vw, 4rem);
-    color: var(--color-night-text);
-  }
-  .reveal-copy { max-width: 39rem; }
-  .reveal-copy .eyebrow { color: var(--color-amber-luminous); }
-  .reveal-copy h2 { margin: 0.75rem 0; }
-  .reveal-copy > p:last-child { margin: 0; color: var(--color-night-muted); }
-  .reveal-mark {
-    color: rgb(20 163 174 / 26%);
-    font-family: var(--font-display);
-    font-size: clamp(8rem, 18vw, 15rem);
-    font-weight: 700;
-    line-height: 0.8;
-  }
-  .reveal-panel .button-primary { flex: 0 0 auto; }
-  @media (max-width: 800px) {
-    .hero-inner { min-height: 0; grid-template-columns: 1fr; }
-    .hero-art { width: min(100%, 34rem); margin-inline: auto; }
-    .intro-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .feature-grid { grid-template-columns: 1fr; margin-block-start: 2rem; }
-    .feature-card { min-height: 0; }
-    .reveal-panel { align-items: flex-start; flex-direction: column; gap: 1.5rem; }
-    .reveal-mark { display: none; }
-  }
-  @media (max-width: 520px) {
-    .language-test { align-items: flex-start; flex-direction: column; gap: 0.65rem; }
-  }
-</style>
+
+  initCinemaSwitcher();
+  document.addEventListener('astro:page-load', initCinemaSwitcher);
+</script>

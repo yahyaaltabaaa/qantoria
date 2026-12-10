@@ -1,0 +1,55 @@
+---
+import JsonLd from '../seo/JsonLd.astro';
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  title: string;
+  items: FaqItem[];
+  emitSchema?: boolean;
+}
+
+const { title, items, emitSchema = true } = Astro.props;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+{emitSchema && <JsonLd data={faqSchema} />}
+<div class="space-y-5">
+  <h2 class="text-2xl font-extrabold sm:text-3xl">{title}</h2>
+  <div class="space-y-3">
+    {items.map((item, idx) => (
+      <details
+        class="q-card group overflow-hidden"
+        open={idx === 0}
+      >
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-base font-bold text-[var(--color-petrol)] transition-colors hover:text-[var(--color-teal)]">
+          <span>{item.q}</span>
+          <span
+            aria-hidden="true"
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--color-seamist)] text-sm font-extrabold text-[var(--color-teal)] transition-transform duration-200 group-open:rotate-45"
+          >
+            +
+          </span>
+        </summary>
+        <div class="border-t border-[var(--color-border-soft)] px-6 py-4 text-sm leading-relaxed text-[var(--color-petrol-muted)]">
+          {item.a}
+        </div>
+      </details>
+    ))}
+  </div>
+</div>
