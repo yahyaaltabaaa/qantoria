@@ -1,0 +1,33 @@
+---
+description: Qantoria visual design system, Tailwind CSS v4 @theme tokens, bilingual LTR/RTL logical CSS rules, and typography standards.
+globs: ["**/*.astro", "**/*.tsx", "**/*.css"]
+alwaysApply: false
+---
+
+# Design System: Tailwind CSS v4 + Full RTL/LTR Parity
+
+## 1. Brand Tokens (`src/styles/global.css`)
+- Use Tailwind CSS v4 `@import "tailwindcss";` and `@theme` tokens defined in `BRAND_IDENTITY.md`.
+- Core palette:
+  - Petrol Ink `#072B33` (primary light-mode text)
+  - Mediterranean Teal `#0B5D6B` & Luminous Turquoise `#14A3AE` (brand & accents)
+  - Warm Amber `#D9822B` / Deep Amber Text `#A35A14` (offers & highlights)
+  - Action Emerald `#0E6E5D` (primary booking & WhatsApp CTAs)
+  - Warm Ivory `#FBF9F5` (primary canvas), Pure Alabaster `#FFFFFF` (cards/tools), Soft Sea Mist `#EEF5F6` (tool sections)
+  - Night Petrol `#06181E` & `#0D252D` (cinematic dark hero/footer sections)
+- Never use raw arbitrary hex codes when a `@theme` token exists. Maintain WCAG AA (`>= 4.5:1`) text contrast everywhere.
+
+## 2. Typography (Self-Hosted WOFF2 Only)
+- LTR (`en`, `fr`, `de`, `tr`, `nl`, `sv`): Display `Outfit` (600, 700), Body/UI `Plus Jakarta Sans` (400–700).
+- RTL (`ar`): Display `Alexandria` (600, 700), Body/UI `IBM Plex Sans Arabic` (400–700).
+- Numbers & Currency: `tabular-nums` (`font-variant-numeric: tabular-nums`) on all prices, calculators, and SYP 2026 converter outputs.
+- **Arabic Rule:** Never apply positive `letter-spacing` (`tracking-*`) to Arabic text; always force `rtl:tracking-normal`.
+
+## 3. Mandatory Logical Properties (RTL Safety)
+- **FORBIDDEN:** `ml-*`, `mr-*`, `pl-*`, `pr-*`, `left-*`, `right-*`, `text-left`, `text-right`, `border-l-*`, `border-r-*`.
+- **REQUIRED:** `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`, `text-end`, `border-s-*`, `border-e-*`.
+- Directional arrows/chevrons must include `rtl:rotate-180`.
+- Keep the Qantoria Q emblem inside `dir="ltr"` so the letter `Q` is never mirrored.
+
+## 4. Logo Asset Guardrail
+- Never embed multi-megabyte base64 SVG wrappers in the DOM. Use the lightweight pure vector `qantoria-logo.svg` (`~23 KB`) or a `<= 15 KB` WebP/AVIF navbar export with explicit `width` and `height`.

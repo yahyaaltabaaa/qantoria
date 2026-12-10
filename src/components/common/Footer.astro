@@ -1,0 +1,89 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { ui } from '../../i18n/ui';
+import type { LocaleCode } from '../../i18n/locales';
+
+interface Props {
+  lang: LocaleCode;
+  pathname: string;
+}
+
+const { lang, pathname } = Astro.props;
+const copy = ui[lang];
+---
+
+<footer class="site-footer">
+  <div class="page-shell footer-inner">
+    <div class="footer-brand">
+      <a class="footer-logo" href={`/${lang}/`} aria-label="Qantoria home">
+        <img src="/brand/qantoria-logo.svg" alt="Qantoria" width="70" height="58" />
+      </a>
+      <p>{copy.footerTagline}</p>
+    </div>
+    <div class="footer-meta">
+      <LanguageSwitcher lang={lang} pathname={pathname} />
+      <span>© {new Date().getFullYear()} Qantoria</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-night);
+    color: var(--color-night-text);
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 2.5rem;
+  }
+
+  .footer-brand p {
+    margin: 0.35rem 0 0;
+    color: var(--color-night-muted);
+    font-size: 0.9rem;
+  }
+
+  .footer-logo img {
+    display: block;
+    width: 4.5rem;
+    height: 3.75rem;
+    object-fit: contain;
+  }
+
+  .footer-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    color: var(--color-night-muted);
+    font-size: 0.8rem;
+  }
+
+  .footer-meta :global(.language-switcher) {
+    color: var(--color-night-muted);
+  }
+
+  .footer-meta :global(.language-link:hover),
+  .footer-meta :global(.language-link[aria-current="page"]) {
+    color: var(--color-night-text);
+  }
+
+  .footer-meta :global(.language-divider) {
+    color: var(--color-night-border);
+  }
+
+  @media (max-width: 600px) {
+    .footer-inner,
+    .footer-meta {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .footer-inner {
+      gap: 1.5rem;
+    }
+  }
+</style>

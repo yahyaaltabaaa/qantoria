@@ -1,0 +1,23 @@
+---
+description: Rules for MapLibre GL JS + OpenFreeMap, the 4 interactive travel tools (including 2026 SYP Converter), and Zero-Stripe WhatsApp/Telegram lead capture.
+globs: ["src/components/tools/**/*", "src/components/maps/**/*", "src/scripts/whatsapp*", "functions/**/*", "src/workers/**/*"]
+alwaysApply: false
+---
+
+# Interactive Tools, Maps & Zero-Stripe Lead Engine
+
+## 1. Zero-Cost Vector Maps (`MapLibre GL JS` + `OpenFreeMap`)
+- Use `maplibre-gl` with **OpenFreeMap** vector styles (`https://tiles.openfreemap.org/styles/liberty` or `positron`) — 100% free commercially with no API key.
+- Hydrate map components exclusively with `client:visible` and lazy-import `maplibre-gl` CSS/JS so non-map pages pay zero bundle cost.
+- Center Syria maps cleanly around `[38.5, 35.0]` with custom Qantoria Petrol/Turquoise markers and accessible fallback city lists for screen readers and crawlers.
+
+## 2. The 4 Core Interactive Tools (`src/components/tools/`)
+1. **Trip & Budget Planner (`TripPlanner`):** Multi-city Syria selector synced with MapLibre route line, duration (3–21 days), comfort tier (`Smart` | `Boutique` | `Luxury`), traveler count -> itemized USD/EUR/SYP estimate + 1-click **"Request Exact Agency Quote via WhatsApp"** pre-filled with the exact itinerary.
+2. **Visa & Border Checker (`VisaChecker`):** Nationality + entry point (`Damascus Airport`, `Aleppo Airport`, `Masnaa/Beirut`, `Nassib/Amman`, `Northern Turkey crossings`) -> requirements, documents checklist, `Last Verified` date stamp, and direct CTA to Qantoria Visa Assistance.
+3. **2026 New Syrian Pound Converter (`SypConverter2026`):** Supports the 2026 redenomination (two zeros removed, 6 new banknote denominations). Always display **New SYP (2026)** and **Old SYP equivalent** clearly side-by-side against USD/EUR/GBP/SAR/AED/TRY, plus a clean visual banknote reference strip to eliminate traveler confusion.
+4. **SIM & Connectivity Comparator (`SimComparator`):** Compares local Syrian SIMs (Syriatel / MTN) vs. roaming / eSIM options by stay length and data usage.
+
+## 3. Zero-Stripe Lead Capture & Attribution
+- Build WhatsApp links via a single typed helper `src/scripts/whatsapp.ts` that encodes: `Ref ID`, current language, page/package slug, selected tool summary, and `utm_source` (captured in `sessionStorage` without invasive cookies).
+- Form inquiries submit to Cloudflare Worker `POST /api/inquiry`, validated with **Cloudflare Turnstile** (free), and dispatched instantly to the agency's **Telegram Bot API** + backup email notification.
+- Never hardcode phone numbers, Telegram tokens, or chat IDs in client code; read public WhatsApp number from `PUBLIC_WHATSAPP_NUMBER` and secrets from Worker env bindings.

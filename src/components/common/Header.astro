@@ -1,0 +1,273 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { ui } from '../../i18n/ui';
+import type { LocaleCode } from '../../i18n/locales';
+
+interface Props {
+  lang: LocaleCode;
+  pathname: string;
+}
+
+const { lang, pathname } = Astro.props;
+const copy = ui[lang];
+const links = [
+  { label: copy.nav.packages, href: `/${lang}/packages/` },
+  { label: copy.nav.destinations, href: `/${lang}/destinations/` },
+  { label: copy.nav.services, href: `/${lang}/services/` },
+  { label: copy.nav.tools, href: `/${lang}/tools/` },
+  { label: copy.nav.about, href: `/${lang}/about/` },
+  { label: copy.nav.contact, href: `/${lang}/contact/` },
+];
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, '');
+const whatsappHref = `https://wa.me/${whatsappNumber ?? ''}?text=${encodeURIComponent(copy.whatsapp + ' — Qantoria')}`;
+---
+
+<header class="site-header">
+  <div class="page-shell header-inner">
+    <a class="brand-link" href={`/${lang}/`} aria-label="Qantoria home">
+      <img src="/brand/qantoria-logo.svg" alt="Qantoria" width="70" height="58" />
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      {links.map((link) => <a class="nav-link" href={link.href}>{link.label}</a>)}
+    </nav>
+
+    <div class="header-actions">
+      <div class="desktop-languages">
+        <LanguageSwitcher lang={lang} pathname={pathname} compact />
+      </div>
+      <a class="header-cta" href={whatsappHref} target="_blank" rel="noreferrer">{copy.whatsapp}</a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        aria-label={copy.menu}
+        data-menu-toggle
+      >
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-navigation" class="mobile-drawer" data-open="false" inert>
+    <nav class="mobile-nav page-shell" aria-label="Mobile navigation">
+      {links.map((link) => <a class="mobile-nav-link" href={link.href}>{link.label}</a>)}
+      <LanguageSwitcher lang={lang} pathname={pathname} />
+      <a class="button-primary mobile-cta" href={whatsappHref} target="_blank" rel="noreferrer">{copy.whatsapp}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  function closeMobileMenu() {
+    const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    const drawer = document.querySelector<HTMLElement>('#mobile-navigation');
+    if (!toggle || !drawer) return;
+    toggle.setAttribute('aria-expanded', 'false');
+    drawer.dataset.open = 'false';
+    drawer.inert = true;
+  }
+
+  function setupMobileMenu() {
+    const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    const drawer = document.querySelector<HTMLElement>('#mobile-navigation');
+    if (!toggle || !drawer || toggle.dataset.menuInitialized === 'true') return;
+    toggle.dataset.menuInitialized = 'true';
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      drawer.dataset.open = String(!isOpen);
+      drawer.inert = isOpen;
+    });
+
+    drawer.addEventListener('click', (event) => {
+      if (event.target instanceof HTMLAnchorElement) closeMobileMenu();
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMobileMenu();
+  });
+  document.addEventListener('astro:before-swap', closeMobileMenu);
+  document.addEventListener('astro:page-load', setupMobileMenu);
+  setupMobileMenu();
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 20;
+    border-bottom: 1px solid rgb(220 230 232 / 75%);
+    background: rgb(251 249 245 / 92%);
+    backdrop-filter: blur(16px);
+  }
+
+  .header-inner {
+    display: flex;
+    min-height: 5.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .brand-link img {
+    display: block;
+    width: 3.3rem;
+    height: 3rem;
+    object-fit: contain;
+  }
+
+  .desktop-nav,
+  .header-actions {
+    display: flex;
+    align-items: center;
+  }
+
+  .desktop-nav {
+    gap: clamp(0.7rem, 1.6vw, 1.5rem);
+  }
+
+  .nav-link {
+    color: var(--color-petrol-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: color 160ms ease;
+  }
+
+  .nav-link:hover {
+    color: var(--color-teal);
+  }
+
+  .header-actions {
+    gap: 1.1rem;
+  }
+
+  .header-cta {
+    display: inline-flex;
+    min-height: 2.8rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--color-amber);
+    padding-inline: 1.1rem;
+    color: var(--color-petrol);
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 160ms ease;
+  }
+
+  .header-cta:hover {
+    background: var(--color-amber-luminous);
+  }
+
+  .menu-toggle {
+    display: none;
+    width: 2.8rem;
+    height: 2.8rem;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.35rem;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-petrol);
+  }
+
+  .menu-toggle span {
+    width: 1rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  .mobile-drawer {
+    display: none;
+  }
+
+  @media (max-width: 1080px) {
+    .desktop-nav {
+      gap: 0.75rem;
+    }
+
+    .nav-link {
+      font-size: 0.74rem;
+    }
+
+    .desktop-languages {
+      display: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .header-inner {
+      min-height: 4.75rem;
+    }
+
+    .desktop-nav,
+    .header-cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: flex;
+    }
+
+    .mobile-drawer {
+      position: absolute;
+      inset-inline: 0;
+      top: 100%;
+      display: block;
+      overflow: hidden;
+      border-bottom: 1px solid var(--color-border-soft);
+      background: var(--color-ivory);
+      clip-path: inset(0 0 100%);
+      pointer-events: none;
+      transition: clip-path 260ms ease;
+    }
+
+    .mobile-drawer[data-open="true"] {
+      clip-path: inset(0);
+      pointer-events: auto;
+    }
+
+    .mobile-nav {
+      display: flex;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding-block: 1.1rem 1.5rem;
+    }
+
+    .mobile-nav-link {
+      width: 100%;
+      padding-block: 0.65rem;
+      color: var(--color-petrol);
+      font-weight: 600;
+    }
+
+    .mobile-nav :global(.language-switcher) {
+      margin-block: 0.75rem;
+    }
+
+    .mobile-cta {
+      width: 100%;
+      margin-block-start: 0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-drawer {
+      transition: none;
+    }
+  }
+</style>

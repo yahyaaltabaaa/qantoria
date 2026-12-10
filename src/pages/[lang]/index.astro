@@ -1,0 +1,265 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales, type LocaleCode } from '../../i18n/locales';
+import { ui } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return locales.map(({ code }) => ({ params: { lang: code } }));
+}
+
+const lang = Astro.params.lang as LocaleCode;
+const copy = ui[lang];
+---
+
+<BaseLayout lang={lang} title={`${copy.heroTitle} | Qantoria`} description={copy.heroDescription}>
+  <section class="hero">
+    <div class="page-shell hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">{copy.heroEyebrow}</p>
+        <h1 class="display-heading">{copy.heroTitle}</h1>
+        <p class="hero-description">{copy.heroDescription}</p>
+        <div class="hero-actions">
+          <a class="button-primary" href={`/${lang}/packages/`}>{copy.explorePackages}<span aria-hidden="true">↗</span></a>
+          <a class="button-secondary" href={`/${lang}/tools/`}>{copy.nav.tools}</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="A flowing Mediterranean-inspired brand motif" role="img">
+        <div class="art-sun"></div>
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-water water-one"></div>
+        <div class="art-water water-two"></div>
+        <div class="art-water water-three"></div>
+        <span class="art-caption">34°48′ N&nbsp; 36°16′ E</span>
+      </div>
+    </div>
+    <div class="page-shell language-test">
+      <span>{copy.languageLabel}</span>
+      <div class="locale-pills" aria-label="Language direction test">
+        {locales.map((locale) => (
+          <span class:list={['locale-pill', locale.code === lang && 'locale-pill--active']} lang={locale.code} dir={locale.direction}>
+            {locale.label} <span class="locale-direction">{locale.direction.toUpperCase()}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="page-shell intro-grid">
+      <div class="intro-heading" data-reveal>
+        <p class="eyebrow">{copy.sectionEyebrow}</p>
+        <h2 class="section-heading">{copy.sectionTitle}</h2>
+      </div>
+      <p class="intro-description" data-reveal>{copy.sectionDescription}</p>
+    </div>
+    <div class="page-shell feature-grid">
+      <article class="feature-card" data-reveal>
+        <span class="feature-index">01</span>
+        <h3>{copy.nav.packages}</h3>
+        <p>{copy.revealDescription}</p>
+      </article>
+      <article class="feature-card feature-card--highlight" data-reveal>
+        <span class="feature-index">02</span>
+        <h3>{copy.nav.destinations}</h3>
+        <p>{copy.sectionDescription}</p>
+      </article>
+      <article class="feature-card" data-reveal>
+        <span class="feature-index">03</span>
+        <h3>{copy.nav.services}</h3>
+        <p>{copy.heroDescription}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="reveal-section">
+    <div class="page-shell reveal-panel" data-reveal>
+      <div class="reveal-mark" aria-hidden="true">Q</div>
+      <div class="reveal-copy">
+        <p class="eyebrow">{copy.revealLabel}</p>
+        <h2 class="section-heading">{copy.revealTitle}</h2>
+        <p>{copy.revealDescription}</p>
+      </div>
+      <a class="button-primary" href={`/${lang}/contact/`}>{copy.nav.contact}<span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { overflow: hidden; padding-block: clamp(3rem, 7vw, 6.5rem) 2rem; }
+  .hero-inner {
+    display: grid;
+    min-height: min(36rem, 72vh);
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.88fr);
+    gap: clamp(2rem, 7vw, 7rem);
+  }
+  .hero-copy { max-width: 43rem; }
+  .hero-copy .eyebrow { margin: 0 0 1.15rem; }
+  .hero-copy h1 { margin: 0; }
+  .hero-description {
+    max-width: 38rem;
+    margin: 1.5rem 0 0;
+    color: var(--color-petrol-muted);
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-block-start: 2rem; }
+  .hero-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 0.92;
+    overflow: hidden;
+    border-radius: 48% 52% 42% 58% / 50% 45% 55% 50%;
+    background:
+      radial-gradient(ellipse at 63% 74%, rgb(20 163 174 / 58%), transparent 34%),
+      radial-gradient(ellipse at 50% 100%, #0b5d6b 0%, #0a4551 45%, transparent 46%),
+      linear-gradient(145deg, #e6f3f1 0%, #cde7e2 43%, #a9d8d1 100%);
+    isolation: isolate;
+  }
+  .art-sun {
+    position: absolute;
+    inset-block-start: 15%;
+    inset-inline-start: 25%;
+    width: 37%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #f8d7a5, #e5a84e);
+    box-shadow: 0 0 70px rgb(217 130 43 / 28%);
+  }
+  .art-orbit {
+    position: absolute;
+    inset-block-start: 8%;
+    inset-inline-start: 17%;
+    width: 67%;
+    aspect-ratio: 1;
+    border: 1px solid rgb(7 43 51 / 25%);
+    border-radius: 50%;
+    transform: rotate(-25deg) scaleY(0.52);
+  }
+  .orbit-two {
+    inset-block-start: 22%;
+    inset-inline-start: 9%;
+    width: 83%;
+    border-color: rgb(255 255 255 / 54%);
+    transform: rotate(22deg) scaleY(0.68);
+  }
+  .art-water {
+    position: absolute;
+    inset-inline-start: -8%;
+    width: 116%;
+    height: 27%;
+    border-block-start: 1px solid rgb(255 255 255 / 70%);
+    border-radius: 50%;
+    transform: rotate(-7deg);
+  }
+  .water-one { inset-block-end: 22%; }
+  .water-two { inset-block-end: 13%; transform: rotate(5deg); }
+  .water-three { inset-block-end: 4%; transform: rotate(-3deg); }
+  .art-caption {
+    position: absolute;
+    inset-inline-end: 9%;
+    inset-block-end: 12%;
+    color: rgb(255 255 255 / 86%);
+    direction: ltr;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+  }
+  .language-test {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-block-start: 1px solid var(--color-border-soft);
+    padding-block: 1rem 0;
+    color: var(--color-petrol-muted);
+    font-size: 0.78rem;
+  }
+  .locale-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .locale-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 9999px;
+    background: var(--color-alabaster);
+    padding: 0.2rem 0.65rem;
+    color: var(--color-petrol);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .locale-pill--active { border-color: var(--color-teal); background: var(--color-teal); color: white; }
+  .locale-direction { color: var(--color-petrol-muted); font-size: 0.58rem; }
+  .locale-pill--active .locale-direction { color: rgb(255 255 255 / 76%); }
+  .intro-section { padding-block: var(--spacing-section); }
+  .intro-grid {
+    display: grid;
+    align-items: end;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.7fr);
+    gap: 2rem;
+  }
+  .intro-heading .eyebrow { margin: 0 0 0.8rem; }
+  .intro-heading h2 { max-width: 40rem; margin: 0; }
+  .intro-description { max-width: 31rem; margin: 0; color: var(--color-petrol-muted); }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-block-start: 3rem;
+  }
+  .feature-card {
+    min-height: 15rem;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-card);
+    background: var(--color-alabaster);
+    padding: clamp(1.3rem, 3vw, 2rem);
+    box-shadow: var(--shadow-card);
+  }
+  .feature-card--highlight { border-color: transparent; background: var(--color-seamist); }
+  .feature-index { color: var(--color-amber-text); font-family: var(--font-mono); font-size: 0.8rem; }
+  .feature-card h3 {
+    margin: 1.6rem 0 0.4rem;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+  :global(:root[dir="rtl"]) .feature-card h3 { line-height: 1.4; }
+  .feature-card p { margin: 0; color: var(--color-petrol-muted); font-size: 0.9rem; }
+  .reveal-section { padding-block: 0 var(--spacing-section); }
+  .reveal-panel {
+    display: flex;
+    min-height: 19rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background:
+      radial-gradient(ellipse at 13% 100%, rgb(20 163 174 / 23%), transparent 38%),
+      var(--color-night);
+    padding: clamp(2rem, 5vw, 4rem);
+    color: var(--color-night-text);
+  }
+  .reveal-copy { max-width: 39rem; }
+  .reveal-copy .eyebrow { color: var(--color-amber-luminous); }
+  .reveal-copy h2 { margin: 0.75rem 0; }
+  .reveal-copy > p:last-child { margin: 0; color: var(--color-night-muted); }
+  .reveal-mark {
+    color: rgb(20 163 174 / 26%);
+    font-family: var(--font-display);
+    font-size: clamp(8rem, 18vw, 15rem);
+    font-weight: 700;
+    line-height: 0.8;
+  }
+  .reveal-panel .button-primary { flex: 0 0 auto; }
+  @media (max-width: 800px) {
+    .hero-inner { min-height: 0; grid-template-columns: 1fr; }
+    .hero-art { width: min(100%, 34rem); margin-inline: auto; }
+    .intro-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .feature-grid { grid-template-columns: 1fr; margin-block-start: 2rem; }
+    .feature-card { min-height: 0; }
+    .reveal-panel { align-items: flex-start; flex-direction: column; gap: 1.5rem; }
+    .reveal-mark { display: none; }
+  }
+  @media (max-width: 520px) {
+    .language-test { align-items: flex-start; flex-direction: column; gap: 0.65rem; }
+  }
+</style>

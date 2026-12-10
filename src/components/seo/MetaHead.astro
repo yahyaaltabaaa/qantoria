@@ -1,0 +1,41 @@
+---
+import { getLocale, locales, localizedPath, type LocaleCode } from '../../i18n/locales';
+
+interface Props {
+  lang: LocaleCode;
+  title: string;
+  description: string;
+  pathname: string;
+}
+
+const { lang, title, description, pathname } = Astro.props;
+const currentLocale = getLocale(lang);
+const canonical = new URL(pathname, Astro.site ?? 'https://qantoria.com').href;
+const defaultUrl = new URL(localizedPath('en', pathname), Astro.site ?? 'https://qantoria.com').href;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+<meta name="description" content={description} />
+<meta name="theme-color" content="#FBF9F5" />
+<link rel="icon" href="/brand/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="1024x1024" href="/brand/qantoria-app-icon-1024.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
+<link rel="canonical" href={canonical} />
+{locales.map((locale) => (
+  <link
+    rel="alternate"
+    hreflang={locale.hreflang}
+    href={new URL(localizedPath(locale.code, pathname), Astro.site ?? 'https://qantoria.com').href}
+  />
+))}
+<link rel="alternate" hreflang="x-default" href={defaultUrl} />
+<title>{title}</title>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Qantoria" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={currentLocale.hreflang} />

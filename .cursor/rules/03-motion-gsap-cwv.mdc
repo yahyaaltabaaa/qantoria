@@ -1,0 +1,29 @@
+---
+description: Cinematic GSAP, Lenis smooth scrolling, Astro View Transitions, Motion islands, and Core Web Vitals performance guardrails.
+globs: ["src/scripts/**/*", "src/components/**/*", "src/layouts/**/*"]
+alwaysApply: false
+---
+
+# Motion Architecture: GSAP + Lenis + View Transitions + CWV
+
+## 1. Unified Scroll & Ticker Loop
+- Initialize **Lenis** once in `src/scripts/lenis.ts` and drive it exclusively through `gsap.ticker.add((time) => lenis.raf(time * 1000))` with `gsap.ticker.lagSmoothing(0)`.
+- Sync `lenis.on('scroll', ScrollTrigger.update)`.
+- Disable or reduce Lenis smoothing automatically on coarse touch pointers and whenever `prefers-reduced-motion: reduce` is active.
+
+## 2. Astro View Transitions Lifecycle (Zero Memory Leaks)
+- Wrap every GSAP setup inside `gsap.context(() => { ... }, container)`.
+- Run initialization on `document.addEventListener('astro:page-load', init)`.
+- Clean up **all** animations, `ScrollTrigger` instances, and `Lenis` on `document.addEventListener('astro:before-swap', cleanup)` via `ctx.revert()`.
+- Use matching `transition:name="pkg-${slug}"` on Package Cards and Package Detail Hero images for seamless shared-element morphs.
+
+## 3. Core Web Vitals Protection (Non-Negotiable)
+- **LCP Guard:** Never hide the Hero `<h1>` or Hero `<Picture>` with `opacity: 0` in CSS before JS loads. Paint LCP immediately (`fetchpriority="high"`, `loading="eager"`), and animate only subtle transforms/clip-paths or below-the-fold reveals.
+- **CLS = 0.00:** Every image, map container, and pinned section must have explicit `aspect-ratio` or fixed dimensions in CSS.
+- **GPU-Only Properties:** Animate only `transform`, `opacity`, `clip-path`, and SVG stroke properties (`DrawSVG`). Never animate `width`, `height`, `top`, `left`, `margin`, or `padding`.
+
+## 4. Arabic SplitText Safety
+- On RTL (`dir="rtl"`) pages, **NEVER** split Arabic text by `chars` (it breaks connected Arabic ligatures!). Use `type: "lines"` or `type: "words"` only.
+
+## 5. Accessibility
+- Every animation helper must exit early when `window.matchMedia('(prefers-reduced-motion: reduce)').matches` is true, leaving all elements cleanly visible.

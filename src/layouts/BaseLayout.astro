@@ -1,0 +1,56 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import MetaHead from '../components/seo/MetaHead.astro';
+import Header from '../components/common/Header.astro';
+import Footer from '../components/common/Footer.astro';
+import '../styles/global.css';
+import { getLocale, type LocaleCode } from '../i18n/locales';
+
+interface Props {
+  lang: LocaleCode;
+  title: string;
+  description: string;
+  pathname?: string;
+}
+
+const { lang, title, description, pathname = Astro.url.pathname } = Astro.props;
+const locale = getLocale(lang);
+---
+
+<!doctype html>
+<html lang={lang} dir={locale.direction}>
+  <head>
+    <MetaHead lang={lang} title={title} description={description} pathname={pathname} />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{lang === 'ar' ? 'انتقل إلى المحتوى' : lang === 'fr' ? 'Aller au contenu' : lang === 'de' ? 'Zum Inhalt' : 'Skip to content'}</a>
+    <Header lang={lang} pathname={pathname} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer lang={lang} pathname={pathname} />
+    <script>
+      import '../scripts/lenis';
+      import '../scripts/animations';
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: fixed;
+    z-index: 100;
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+    transform: translateY(-180%);
+    border-radius: 0.5rem;
+    background: var(--color-petrol);
+    padding: 0.7rem 1rem;
+    color: white;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+</style>

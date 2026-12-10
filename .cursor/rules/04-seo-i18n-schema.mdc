@@ -1,0 +1,30 @@
+---
+description: International SEO (/{lang}/, hreflang, canonical), JSON-LD structured data, anti-doorway corridor rules, and image SEO for Qantoria.
+globs: ["src/pages/**/*", "src/content/**/*", "src/i18n/**/*", "src/components/seo/**/*"]
+alwaysApply: false
+---
+
+# SEO, Scalable i18n & Structured Data Standards
+
+## 1. Scalable `/{lang}/` Routing & Phased Rollout
+- Centralize active locales in `src/i18n/locales.ts` with `code`, `dir` (`ltr` | `rtl`), `hreflang`, `label`, and `enabled` flag.
+- Phase 1 launch locales: `en`, `ar`, `fr`, `de`. Adding new locales (`tr`, `nl`, `sv`, etc.) must require zero routing refactors.
+- Every localized page MUST output:
+  1. Absolute self-referencing `<link rel="canonical" href="https://qantoria.com/..." />`
+  2. Reciprocal `<link rel="alternate" hreflang="..." />` ONLY for locales where that exact page has a published translation
+  3. `<link rel="alternate" hreflang="x-default" href="https://qantoria.com/en/..." />`
+- Never publish untranslated fallback text on a localized URL; omit unpublished translations from `hreflang` and XML sitemaps.
+
+## 2. JSON-LD Structured Data (`src/components/seo/JsonLd.astro`)
+- Site-wide `@graph`: `TravelAgency` (`@id: https://qantoria.com/#organization`), `WebSite`, and per-page `BreadcrumbList`.
+- Packages (`/{lang}/packages/{slug}/`): `TouristTrip` + `Offer` (with `priceCurrency`, `price`, `availability`).
+- Interactive Tools (`/{lang}/tools/*`): `WebApplication` (`applicationCategory: "TravelApplication"`, `isAccessibleForFree: true`).
+- Destinations (`/{lang}/destinations/{city}/`): `TouristDestination`.
+- Blog & Dated Updates (`/{lang}/blog/{slug}/`): `Article` with `datePublished`, `dateModified`, and visible `Last Verified: YYYY-MM-DD` UI badge.
+
+## 3. Country Arrival Corridors (`/{lang}/from/{country}/`) Anti-Doorway Gate
+- Each corridor page MUST contain ≥ 70% country-specific operational content (departure airports, realistic flight hubs, passport/diaspora visa notes, local currency prep, tailored package picks). Never clone identical text with only the country name swapped.
+
+## 4. Media & Wikimedia Commons Attribution
+- Render photos through Astro `<Picture formats={['avif', 'webp']}>` with descriptive localized `alt` text and explicit `width`/`height`.
+- Store license and author attribution in content frontmatter for every Wikimedia Commons image and display clean credit captions where required by CC licenses.

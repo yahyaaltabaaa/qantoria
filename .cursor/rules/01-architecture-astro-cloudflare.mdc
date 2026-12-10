@@ -1,0 +1,25 @@
+---
+description: Core Astro 5, TypeScript, Zod Content Layer, and Cloudflare Workers Static Assets architecture rules for Qantoria.
+globs: ["**/*.astro", "**/*.ts", "**/*.tsx", "astro.config.*", "wrangler.*"]
+alwaysApply: true
+---
+
+# Architecture: Astro + Cloudflare Workers Static Assets
+
+## 1. Framework & Deployment
+- Use **Astro** static-first output deployed to **Cloudflare Workers Static Assets** via `wrangler.jsonc` (`assets.directory = "./dist"`).
+- Never install or reference `@astrojs/vercel` or Vercel-specific edge configs.
+- Keep server-side logic strictly in minimal Cloudflare Worker handlers (e.g., `/api/inquiry` for lead submission to Telegram/Email).
+
+## 2. TypeScript & Astro Content Layer
+- Enable strict TypeScript (`astro/tsconfigs/strict`). No `any` types in business logic or schemas.
+- Define all structured content (`packages`, `destinations`, `corridors`, `blog`) in `src/content.config.ts` using Astro Content Layer loaders and strict **Zod** schemas.
+- Store volatile operational data (2026 SYP currency rates, visa rules, SIM plans) in typed JSON files under `src/data/` so updates take seconds without touching UI code.
+
+## 3. Islands & Bundle Hygiene
+- Default to **zero-JS `.astro` components** for layout, cards, editorial content, and SEO sections.
+- Use interactive islands (`React` or `Preact` + `Motion`) **only** for stateful UI (the 4 smart tools, package filters, map widget, booking drawer).
+- Always hydrate non-hero interactive islands lazily with `client:visible` (never `client:load` for below-the-fold tools or maps).
+
+## 4. Clean Modularity
+- Keep components focused and under ~250 lines; extract data formatting, WhatsApp URL builders, and currency/budget math into pure functions in `src/lib/`.
