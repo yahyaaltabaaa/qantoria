@@ -62,7 +62,7 @@ const inquiryParams = new URLSearchParams({
   topic: 'package',
   item: pkg.title[lang],
   budget: `From $${pkg.fromPriceUsd} per person`,
-  notes: `${pkg.days} days · ${lang === 'ar' ? 'السعر التقديري للشخص' : lang === 'fr' ? 'Tarif indicatif par personne' : lang === 'de' ? 'Richtpreis pro Person' : 'Estimated price per person'}`,
+  notes: `${pkg.days} days · ${lang === 'ar' ? 'سعر للشخص' : lang === 'fr' ? 'Tarif par personne' : lang === 'de' ? 'Preis pro Person' : 'Price per person'}`,
 });
 const inquiryHref = `/${lang}/contact/?${inquiryParams.toString()}`;
 

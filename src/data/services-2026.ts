@@ -48,7 +48,7 @@ export const STANDALONE_SERVICES_2026: StandaloneService[] = [
       de: 'Lizenzierte Kulturguides & Tagesfahrzeuge',
     },
     summary: {
-      en: 'Hire a vetted multilingual historian (EN / AR / FR / DE) or private A/C vehicle for standalone day trips to Maaloula, Bosra, Palmyra, or Krak des Chevaliers.',
+      en: 'Hire a multilingual cultural historian (EN / AR / FR / DE) or a private vehicle for day trips to Maaloula, Bosra, Palmyra, or Krak des Chevaliers.',
       ar: 'احجز مرشداً تاريخياً مرخّصاً (عربي / إنجليزي / فرنسي / ألماني) أو سيارة خاصة لرحلات اليوم الواحد إلى معلولا وبصرى وتدمر وقلعة الحصن.',
       fr: 'Réservez un guide historien certifié ou un véhicule privé pour Maaloula, Bosra, Palmyre ou le Krak.',
       de: 'Buchen Sie lizenzierte Guides oder Privatfahrzeuge für Tagesausflüge nach Maaloula, Bosra, Palmyra oder Krak.',
@@ -64,7 +64,7 @@ export const STANDALONE_SERVICES_2026: StandaloneService[] = [
     slug: 'boutique-hotels',
     image: '/images/aleppo-mosque.webp',
     fromUsd: 85,
-    unit: { en: 'per night (est.)', ar: 'لليلة (تقديري)', fr: 'par nuit (est.)', de: 'pro Nacht (ca.)' },
+    unit: { en: 'per night', ar: 'لليلة', fr: 'par nuit', de: 'pro Nacht' },
     title: {
       en: 'Curated Old City Boutique Riads & Heritage Hotels',
       ar: 'فنادق البيوت الدمشقية التراثية والبوتيك المختارة',
@@ -78,10 +78,10 @@ export const STANDALONE_SERVICES_2026: StandaloneService[] = [
       de: 'Da Booking.com und Airbnb in Syrien nicht verfügbar sind, sichern unsere Partner geprüfte Hofhotels mit flexibler Zahlung.',
     },
     bullets: {
-      en: ['Verified Old Damascus courtyard riads (Bab Touma / Al-Qaymariya)', 'Reliable 24/7 backup power & Wi-Fi', 'Transparent USD cash rate confirmed in writing', 'Zero international credit card required'],
-      ar: ['بيوت دمشقية مرمّمة وموثوقة في باب توما والقيمرية', 'كهرباء بديلة 24/7 وإنترنت مستقر', 'تسعير واضح ومكتوب بالدولار بدون رسوم خفية', 'لا حاجة لبطاقة ائتمان دولية للحجز'],
-      fr: ['Riads vérifiés à Bab Touma et Al-Qaymariya', 'Électricité de secours 24h/24 et Wi-Fi', 'Tarif USD écrit et transparent', 'Aucune carte bancaire internationale requise'],
-      de: ['Geprüfte Riads in Bab Touma & Al-Qaymariya', '24/7 Notstrom & stabiles WLAN', 'Schriftlich bestätigte USD-Preise', 'Keine Kreditkarte für Buchung nötig'],
+      en: ['Verified Old Damascus courtyard riads (Bab Touma / Al-Qaymariya)', 'Reliable 24/7 backup power & Wi-Fi', 'Clear rate confirmed in writing', 'No international credit card required'],
+      ar: ['بيوت دمشقية مختارة في باب توما والقيمرية', 'كهرباء بديلة على مدار الساعة وإنترنت مستقر', 'سعر واضح يثبت كتابياً قبل الحجز', 'لا يلزمك استعمال بطاقة ائتمان دولية'],
+      fr: ['Riads sélectionnés à Bab Touma et Al-Qaymariya', 'Électricité de secours 24h/24 et Wi-Fi', 'Tarif clair confirmé par écrit', 'Aucune carte bancaire internationale requise'],
+      de: ['Ausgewählte Riads in Bab Touma & Al-Qaymariya', 'Notstrom rund um die Uhr & stabiles WLAN', 'Preis vorab schriftlich bestätigt', 'Keine internationale Kreditkarte erforderlich'],
     },
   },
   {

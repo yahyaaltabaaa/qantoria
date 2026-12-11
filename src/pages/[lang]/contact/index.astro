@@ -15,20 +15,20 @@ const copy = uiCopy[lang];
 
 const t = {
   en: {
-    h1: 'Contact & Licensed Partner Desk',
-    lead: 'Prepare a structured travel request, keep a local draft, and review it before opening your email client.',
+    h1: 'Start Planning Your Journey',
+    lead: 'Tell us what you have in mind. Prepare your trip details, save a draft, and send a clear request by email.',
   },
   ar: {
-    h1: 'تواصل معنا ومكتب الشركاء المرخّصين',
-    lead: 'جهّز طلب سفر منظماً واحفظ مسودته محلياً وراجعه قبل فتح برنامج البريد لإرساله.',
+    h1: 'ابدأ التخطيط لرحلتك',
+    lead: 'أخبرنا بما تخطط له. جهّز تفاصيل الرحلة واحفظ مسودتك وأرسل طلباً واضحاً عبر البريد الإلكتروني.',
   },
   fr: {
-    h1: 'Contact & Bureau Partenaires Agréés',
-    lead: 'Préparez une demande structurée, conservez un brouillon local et relisez-la avant d’ouvrir votre messagerie.',
+    h1: 'Commencer à préparer votre voyage',
+    lead: 'Parlez-nous de vos projets. Rassemblez les détails, gardez un brouillon et envoyez votre demande par e-mail.',
   },
   de: {
-    h1: 'Kontakt & Lizenziertes Partner-Desk',
-    lead: 'Erstellen Sie eine strukturierte Anfrage, speichern Sie einen lokalen Entwurf und prüfen Sie ihn vor dem Öffnen Ihres E-Mail-Programms.',
+    h1: 'Ihre Reiseplanung beginnen',
+    lead: 'Erzählen Sie uns von Ihren Plänen. Sammeln Sie die Reisedetails, speichern Sie einen Entwurf und senden Sie Ihre Anfrage per E-Mail.',
   },
 }[lang];
 ---
@@ -45,8 +45,9 @@ const t = {
   <section class="q-section">
     <InquiryPanel lang={lang} />
     <p class="q-container mt-5 max-w-3xl text-sm text-[var(--color-petrol-muted)]">
-      {lang === 'ar' ? 'لن يُرسل الطلب تلقائياً؛ يمكنك مراجعته وإرساله من برنامج البريد إلى ' : lang === 'fr' ? 'Rien n’est envoyé automatiquement ; vous pouvez relire puis envoyer le message à ' : lang === 'de' ? 'Es wird nichts automatisch gesendet. Sie können die Nachricht prüfen und an ' : 'Nothing is sent automatically; review and send the email to '}
-      <a href={`mailto:${SITE_EMAIL}`} class="font-bold text-[var(--color-teal)] underline">{SITE_EMAIL}</a>.
+      {lang === 'ar' ? 'للتواصل المباشر:' : lang === 'fr' ? 'Pour nous écrire directement :' : lang === 'de' ? 'Direkter Kontakt:' : 'For direct enquiries:'}
+      {' '}
+      <a href={`mailto:${SITE_EMAIL}`} class="font-bold text-[var(--color-teal)] underline">{SITE_EMAIL}</a>
     </p>
   </section>
 </BaseLayout>
