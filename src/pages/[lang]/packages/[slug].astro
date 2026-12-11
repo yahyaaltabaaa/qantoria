@@ -6,7 +6,6 @@ import { locales, type LocaleCode } from '../../../i18n/locales';
 import { uiCopy } from '../../../i18n/ui';
 import {
   CURATED_PACKAGES_2026,
-  SITE_EMAIL,
   SITE_URL,
   type CuratedPackage,
 } from '../../../data/syria-2026';
@@ -59,11 +58,13 @@ const labels = {
   },
 }[lang];
 
-const subject = encodeURIComponent(`Partner Quote Request: ${pkg.title.en} (${pkg.days} Days)`);
-const body = encodeURIComponent(
-  `Hello Qantoria Partner Desk,\n\nI would like a quote for: ${pkg.title.en} (${pkg.days} days, est. from $${pkg.fromPriceUsd}/person).\nPreferred travel dates:\nNumber of travelers:\nEntry gateway (DAM / Beirut / Amman):\n`
-);
-const mailtoHref = `mailto:${SITE_EMAIL}?subject=${subject}&body=${body}`;
+const inquiryParams = new URLSearchParams({
+  topic: 'package',
+  item: pkg.title[lang],
+  budget: `From $${pkg.fromPriceUsd} per person`,
+  notes: `${pkg.days} days · ${lang === 'ar' ? 'السعر التقديري للشخص' : lang === 'fr' ? 'Tarif indicatif par personne' : lang === 'de' ? 'Richtpreis pro Person' : 'Estimated price per person'}`,
+});
+const inquiryHref = `/${lang}/contact/?${inquiryParams.toString()}`;
 
 
 const PKG_MAP_STOPS: Record<string, { id: string; name: string; lng: number; lat: number }[]> = {
@@ -216,7 +217,7 @@ const tripSchema = {
             </div>
 
             <div class="flex flex-col gap-3">
-              <a href={mailtoHref} class="q-btn-amber w-full text-center text-sm">
+              <a href={inquiryHref} class="q-btn-amber w-full text-center text-sm">
                 {copy.common.requestQuote}
               </a>
               <a

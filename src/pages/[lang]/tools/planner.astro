@@ -6,7 +6,6 @@ import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
 import { uiCopy } from '../../../i18n/ui';
 import {
   DESTINATIONS_2026,
-  SITE_EMAIL,
   SITE_URL,
 } from '../../../data/syria-2026';
 
@@ -193,10 +192,11 @@ const appSchema = {
       class="q-container max-w-6xl"
       id="q-planner-app"
       data-destinations={destPayload}
-      data-email={SITE_EMAIL}
+      data-lang={lang}
       data-days-unit={t.daysUnit}
       data-copied={copy.common.copied}
       data-copy-label={copy.common.copySummary}
+      data-copy-error={lang === 'ar' ? 'تعذر النسخ' : lang === 'fr' ? 'Copie impossible' : lang === 'de' ? 'Kopieren fehlgeschlagen' : 'Copy unavailable'}
       data-per-person={copy.common.perPerson}
     >
       <div class="grid gap-8 lg:grid-cols-12">
@@ -322,10 +322,10 @@ const appSchema = {
             <div class="flex flex-col gap-3 pt-1">
               <a
                 id="q-plan-mailto"
-                href={`mailto:${SITE_EMAIL}`}
+                href={`/${lang}/contact/?topic=planner`}
                 class="q-btn-amber w-full text-center text-sm"
               >
-                {copy.common.sendEmail}
+                {lang === 'ar' ? 'إعداد طلب الرحلة' : lang === 'fr' ? 'Préparer la demande de voyage' : lang === 'de' ? 'Reiseanfrage vorbereiten' : 'Prepare trip inquiry'}
               </a>
               <button
                 id="q-plan-copy"
@@ -349,10 +349,11 @@ const appSchema = {
     const root = document.getElementById('q-planner-app');
     if (!root) return;
     const destinations = JSON.parse(root.dataset.destinations || '[]');
-    const email = root.dataset.email || 'info@qantoria.com';
+    const lang = root.dataset.lang || 'en';
     const daysUnit = root.dataset.daysUnit || 'days';
     const copiedLabel = root.dataset.copied || 'Copied!';
     const copyLabel = root.dataset.copyLabel || 'Copy';
+    const copyErrorLabel = root.dataset.copyError || 'Copy unavailable';
     const perPersonLabel = root.dataset.perPerson || '/ person';
 
     const chks = Array.from(root.querySelectorAll('.q-city-chk')) as HTMLInputElement[];
@@ -402,6 +403,7 @@ const appSchema = {
         bkTransport.textContent = '$0';
         bkDining.textContent = '$0';
         timelineOut.innerHTML = '';
+        mailtoEl.href = `/${lang}/contact/?topic=planner`;
         if ((window as any).__qantoriaMaps?.['q-planner-map']) {
           (window as any).__qantoriaMaps['q-planner-map'].update([]);
         }
@@ -458,9 +460,15 @@ const appSchema = {
         'Please connect me with a vetted licensed Syrian ground partner for a tailored quote.',
       ].join('\n');
 
-      const subject = encodeURIComponent(`Qantoria Trip Brief: ${totalDays} Days (${travelers} Travelers)`);
-      const body = encodeURIComponent(currentSummaryText);
-      mailtoEl.href = `mailto:${email}?subject=${subject}&body=${body}`;
+      const inquiryParams = new URLSearchParams({
+        topic: 'planner',
+        item: 'Custom Syria itinerary',
+        cities: selected.map((d: any) => d.name).join(', '),
+        budget: `$${totalUsd.toLocaleString('en-US')} USD`,
+        travelers: String(travelers),
+        notes: currentSummaryText,
+      });
+      mailtoEl.href = `/${lang}/contact/?${inquiryParams.toString()}`;
     };
 
     chks.forEach((c) => (c.onchange = calc));
@@ -472,11 +480,16 @@ const appSchema = {
       try {
         await navigator.clipboard.writeText(currentSummaryText);
         copyBtn.textContent = copiedLabel;
+        const dataLayer = (window as any).dataLayer || ((window as any).dataLayer = []);
+        dataLayer.push({ event: 'qantoria_brief_copied', page_path: location.pathname });
         setTimeout(() => {
           copyBtn.textContent = copyLabel;
         }, 1800);
       } catch {
-        // ignore clipboard permission errors
+        copyBtn.textContent = copyErrorLabel;
+        setTimeout(() => {
+          copyBtn.textContent = copyLabel;
+        }, 1800);
       }
     };
 

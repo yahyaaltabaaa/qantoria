@@ -77,9 +77,16 @@ const articleSchema = {
           <span class="text-xs font-bold uppercase tracking-wider text-[var(--color-teal)]">{copy.common.verifiedDec2026}</span>
           <p class="mt-1 text-sm font-bold text-[var(--color-petrol)]">{guide.relatedToolLabel[lang]}</p>
         </div>
-        <a href={`/${lang}${guide.relatedToolHref}`} class="q-btn-primary shrink-0 text-xs">
-          {guide.relatedToolLabel[lang]}
-        </a>
+        <div class="flex shrink-0 flex-wrap gap-2">
+          <a href={`/${lang}${guide.relatedToolHref}`} class="q-btn-primary text-xs">
+            {guide.relatedToolLabel[lang]}
+          </a>
+          {guide.relatedLinks?.map((link) => (
+            <a href={`/${lang}${link.href}`} class="inline-flex items-center justify-center rounded-full border border-[var(--color-teal)]/25 px-4 py-2 text-xs font-bold text-[var(--color-teal)] hover:bg-white">
+              {link.label[lang]}
+            </a>
+          ))}
+        </div>
       </div>
 
       <!-- Article Body Sections -->

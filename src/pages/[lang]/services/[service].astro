@@ -4,7 +4,6 @@ import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
 import { locales, type LocaleCode } from '../../../i18n/locales';
 import { uiCopy } from '../../../i18n/ui';
 import { STANDALONE_SERVICES_2026, type StandaloneService } from '../../../data/services-2026';
-import { SITE_EMAIL } from '../../../data/syria-2026';
 
 export function getStaticPaths() {
   return locales.flatMap((l) =>
@@ -20,7 +19,12 @@ const { svc } = Astro.props as { svc: StandaloneService };
 const copy = uiCopy[lang];
 
 const servicesLabel = lang === 'ar' ? 'الخدمات الفردية' : lang === 'de' ? 'Leistungen' : 'Services';
-const mailto = `mailto:${SITE_EMAIL}?subject=${encodeURIComponent(`Service Request: ${svc.title.en}`)}&body=${encodeURIComponent(`Hello Qantoria Partner Desk,\n\nI would like to book/inquire about: ${svc.title.en}\nDate(s):\nTravelers:\nNotes:\n`)}`;
+const inquiryParams = new URLSearchParams({
+  topic: 'service',
+  item: svc.title[lang],
+  budget: `From $${svc.fromUsd} ${svc.unit[lang]}`,
+});
+const inquiryHref = `/${lang}/contact/?${inquiryParams.toString()}`;
 ---
 
 <BaseLayout lang={lang} title={`${svc.title[lang]} | ${copy.brandName}`} description={svc.summary[lang]} ogImage={svc.image}>
@@ -59,7 +63,7 @@ const mailto = `mailto:${SITE_EMAIL}?subject=${encodeURIComponent(`Service Reque
           ))}
         </ul>
         <div class="pt-3">
-          <a href={mailto} class="q-btn-amber text-sm">{copy.common.requestQuote}</a>
+          <a href={inquiryHref} class="q-btn-amber text-sm">{copy.common.requestQuote}</a>
         </div>
       </div>
     </div>
