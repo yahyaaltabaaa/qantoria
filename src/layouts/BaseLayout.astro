@@ -51,6 +51,20 @@ const combinedSchema = schema
 <!doctype html>
 <html lang={lang} dir={locale.direction}>
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+    </script>
+    <script
+      is:inline
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-WBCV49GX"
+    ></script>
     <MetaHead
       lang={lang}
       title={title}
@@ -62,6 +76,14 @@ const combinedSchema = schema
     <ClientRouter />
   </head>
   <body>
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-WBCV49GX"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
     <div id="q-scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">
       {lang === 'ar'
@@ -79,6 +101,24 @@ const combinedSchema = schema
     <Footer lang={lang} pathname={pathname} />
     <script>
       import '../scripts/motion';
+    </script>
+    <script is:inline>
+      if (!document.documentElement.dataset.qantoriaEmailTracking) {
+        document.documentElement.dataset.qantoriaEmailTracking = 'true';
+        document.addEventListener('click', (event) => {
+          const target = event.target;
+          const link =
+            target instanceof Element ? target.closest('a[href^="mailto:"]') : null;
+          if (!link) return;
+
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'qantoria_lead_click',
+            method: 'email',
+            page_path: location.pathname,
+          });
+        });
+      }
     </script>
   </body>
 </html>
