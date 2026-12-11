@@ -1,0 +1,289 @@
+---
+import type { LocaleCode } from '../../i18n/locales';
+import { SITE_EMAIL } from '../../data/syria-2026';
+
+interface Props {
+  lang: LocaleCode;
+}
+
+const { lang } = Astro.props;
+const labels = {
+  en: {
+    email: 'Email address',
+    dates: 'Preferred dates',
+    travelers: 'Travelers',
+    item: 'Package or service',
+    cities: 'Cities or route',
+    budget: 'Estimated budget',
+    notes: 'Notes',
+    selectType: 'Inquiry type',
+    types: [['journey', 'Curated journey'], ['package', 'Package quote'], ['service', 'Service request'], ['transfer', 'Airport or border transfer'], ['visa', 'Visa assistance'], ['planner', 'Custom trip plan'], ['general', 'General inquiry']],
+    prepare: 'Prepare inquiry',
+    required: 'Please enter your name and a valid email address.',
+    typeRequired: 'Please choose an inquiry type.',
+    ready: 'Your inquiry brief is ready. Nothing has been sent yet.',
+    reference: 'Reference',
+    summary: 'Trip brief',
+    copy: 'Copy structured brief',
+    copied: 'Copied',
+    emailButton: 'Send via Email',
+    storageWarning: 'Your brief is ready, but this browser could not save a local draft.',
+    draftWarning: 'Local draft storage is unavailable in this browser.',
+    copyError: 'Could not copy automatically. Please select and copy the brief.',
+    noEmail: 'info@qantoria.com',
+  },
+  ar: {
+    email: 'البريد الإلكتروني',
+    dates: 'المواعيد المفضلة',
+    travelers: 'عدد المسافرين',
+    item: 'الباقة أو الخدمة',
+    cities: 'المدن أو المسار',
+    budget: 'الميزانية التقديرية',
+    notes: 'ملاحظات',
+    selectType: 'نوع الطلب',
+    types: [['journey', 'رحلة مختارة'], ['package', 'طلب عرض باقة'], ['service', 'طلب خدمة'], ['transfer', 'توصيل من المطار أو المعبر'], ['visa', 'مساعدة التأشيرة'], ['planner', 'خطة رحلة مخصصة'], ['general', 'استفسار عام']],
+    prepare: 'تجهيز الطلب',
+    required: 'يرجى إدخال الاسم وبريد إلكتروني صحيح.',
+    typeRequired: 'يرجى اختيار نوع الطلب.',
+    ready: 'ملخص طلبك جاهز. لم يتم إرسال أي شيء بعد.',
+    reference: 'الرقم المرجعي',
+    summary: 'ملخص الرحلة',
+    copy: 'نسخ ملخص الطلب',
+    copied: 'تم النسخ',
+    emailButton: 'الإرسال عبر البريد',
+    storageWarning: 'الملخص جاهز، لكن تعذر حفظ مسودة محلية في هذا المتصفح.',
+    draftWarning: 'حفظ المسودة المحلية غير متاح في هذا المتصفح.',
+    copyError: 'تعذر النسخ تلقائياً. يرجى تحديد الملخص ونسخه.',
+    noEmail: 'info@qantoria.com',
+  },
+  fr: {
+    email: 'Adresse e-mail',
+    dates: 'Dates souhaitées',
+    travelers: 'Voyageurs',
+    item: 'Circuit ou service',
+    cities: 'Villes ou itinéraire',
+    budget: 'Budget estimé',
+    notes: 'Notes',
+    selectType: 'Type de demande',
+    types: [['journey', 'Circuit sur mesure'], ['package', 'Devis de circuit'], ['service', 'Demande de service'], ['transfer', 'Transfert aéroport ou frontière'], ['visa', 'Aide au visa'], ['planner', 'Projet de voyage personnalisé'], ['general', 'Demande générale']],
+    prepare: 'Préparer la demande',
+    required: 'Veuillez saisir votre nom et une adresse e-mail valide.',
+    typeRequired: 'Veuillez choisir un type de demande.',
+    ready: 'Votre fiche est prête. Rien n’a encore été envoyé.',
+    reference: 'Référence',
+    summary: 'Résumé du voyage',
+    copy: 'Copier la fiche structurée',
+    copied: 'Copié',
+    emailButton: 'Envoyer par e-mail',
+    storageWarning: 'La fiche est prête, mais le navigateur n’a pas pu enregistrer de brouillon local.',
+    draftWarning: 'Le stockage local des brouillons est indisponible.',
+    copyError: 'Copie automatique impossible. Veuillez sélectionner et copier la fiche.',
+    noEmail: 'info@qantoria.com',
+  },
+  de: {
+    email: 'E-Mail-Adresse',
+    dates: 'Wunschtermin',
+    travelers: 'Reisende',
+    item: 'Reise oder Leistung',
+    cities: 'Städte oder Route',
+    budget: 'Geschätztes Budget',
+    notes: 'Notizen',
+    selectType: 'Anfrageart',
+    types: [['journey', 'Individuelle Reise'], ['package', 'Pauschalangebot'], ['service', 'Serviceanfrage'], ['transfer', 'Flughafen- oder Grenztransfer'], ['visa', 'Visumhilfe'], ['planner', 'Individuelle Reiseplanung'], ['general', 'Allgemeine Anfrage']],
+    prepare: 'Anfrage vorbereiten',
+    required: 'Bitte geben Sie Ihren Namen und eine gültige E-Mail-Adresse ein.',
+    typeRequired: 'Bitte wählen Sie eine Anfrageart.',
+    ready: 'Ihre Anfrageübersicht ist fertig. Es wurde noch nichts gesendet.',
+    reference: 'Referenz',
+    summary: 'Reiseübersicht',
+    copy: 'Strukturierte Übersicht kopieren',
+    copied: 'Kopiert',
+    emailButton: 'Per E-Mail senden',
+    storageWarning: 'Die Übersicht ist fertig, konnte aber nicht lokal gespeichert werden.',
+    draftWarning: 'Lokale Entwürfe sind in diesem Browser nicht verfügbar.',
+    copyError: 'Automatisches Kopieren fehlgeschlagen. Bitte markieren und kopieren Sie die Übersicht.',
+    noEmail: 'info@qantoria.com',
+  },
+}[lang];
+---
+
+<section class="q-container max-w-3xl" data-inquiry-panel data-lang={lang} data-email={SITE_EMAIL} data-labels={JSON.stringify(labels)}>
+  <form id="q-inquiry-form" class="q-card space-y-6 p-7 sm:p-10" novalidate>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="q-inquiry-name" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{lang === 'ar' ? 'الاسم الكامل' : lang === 'fr' ? 'Nom complet' : lang === 'de' ? 'Vollständiger Name' : 'Full name'}</label>
+        <input id="q-inquiry-name" name="name" type="text" required autocomplete="name" class="q-input" />
+      </div>
+      <div>
+        <label for="q-inquiry-email" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.email}</label>
+        <input id="q-inquiry-email" name="email" type="email" required autocomplete="email" class="q-input" />
+      </div>
+      <div>
+        <label for="q-inquiry-type" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.selectType}</label>
+        <select id="q-inquiry-type" name="type" required class="q-input font-semibold">
+          <option value="">{labels.selectType}</option>
+          {labels.types.map(([value, text]) => <option value={value}>{text}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for="q-inquiry-dates" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.dates}</label>
+        <input id="q-inquiry-dates" name="dates" type="text" autocomplete="off" class="q-input" />
+      </div>
+      <div>
+        <label for="q-inquiry-travelers" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.travelers}</label>
+        <input id="q-inquiry-travelers" name="travelers" type="number" min="1" max="30" class="q-input" />
+      </div>
+      <div>
+        <label for="q-inquiry-item" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.item}</label>
+        <input id="q-inquiry-item" name="selectedPackageOrService" type="text" class="q-input" />
+      </div>
+      <div>
+        <label for="q-inquiry-cities" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.cities}</label>
+        <input id="q-inquiry-cities" name="cities" type="text" class="q-input" />
+      </div>
+      <div>
+        <label for="q-inquiry-budget" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.budget}</label>
+        <input id="q-inquiry-budget" name="budget" type="text" class="q-input" />
+      </div>
+    </div>
+    <div>
+      <label for="q-inquiry-notes" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.notes}</label>
+      <textarea id="q-inquiry-notes" name="notes" rows="4" class="q-input"></textarea>
+    </div>
+    <p id="q-inquiry-message" class="text-sm font-semibold text-[var(--color-petrol)]" aria-live="polite"></p>
+    <button type="submit" class="q-btn-amber text-sm">{labels.prepare}</button>
+  </form>
+
+  <section id="q-inquiry-confirmation" class="q-card mt-8 hidden space-y-5 p-7 sm:p-10" aria-live="polite">
+    <div>
+      <h2 class="text-2xl font-extrabold text-[var(--color-petrol)]">{labels.ready}</h2>
+      <p class="mt-2 text-sm text-[var(--color-petrol-muted)]">{labels.reference}: <strong id="q-inquiry-reference" class="q-mono text-[var(--color-teal)]"></strong></p>
+    </div>
+    <div>
+      <h3 class="mb-2 font-bold">{labels.summary}</h3>
+      <pre id="q-inquiry-brief" class="overflow-x-auto whitespace-pre-wrap rounded-xl bg-[var(--color-ivory)] p-4 text-sm leading-relaxed"></pre>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <button id="q-inquiry-copy" type="button" class="q-btn-primary text-sm">{labels.copy}</button>
+      <a id="q-inquiry-email" class="q-btn-amber text-sm" href={`mailto:${SITE_EMAIL}`}>{labels.emailButton} ({labels.noEmail})</a>
+    </div>
+  </section>
+</section>
+
+<script>
+  import { loadInquiryDraft, saveInquiryDraft, submitInquiry, type InquiryPayload } from '../../lib/inquiryAdapter';
+
+  function initInquiryPanel() {
+    const root = document.querySelector<HTMLElement>('[data-inquiry-panel]');
+    const form = root?.querySelector<HTMLFormElement>('#q-inquiry-form');
+    if (!root || !form || form.dataset.initialized === 'true') return;
+    form.dataset.initialized = 'true';
+
+    const labels = JSON.parse(root.dataset.labels || '{}') as Record<string, string>;
+    const lang = root.dataset.lang as InquiryPayload['lang'];
+    const email = root.dataset.email || 'info@qantoria.com';
+    const fields = ['name', 'email', 'type', 'dates', 'travelers', 'selectedPackageOrService', 'cities', 'budget', 'notes'];
+    const message = root.querySelector<HTMLElement>('#q-inquiry-message');
+    const confirmation = root.querySelector<HTMLElement>('#q-inquiry-confirmation');
+    const reference = root.querySelector<HTMLElement>('#q-inquiry-reference');
+    const briefElement = root.querySelector<HTMLElement>('#q-inquiry-brief');
+    const emailLink = root.querySelector<HTMLAnchorElement>('#q-inquiry-email');
+    const copyButton = root.querySelector<HTMLButtonElement>('#q-inquiry-copy');
+
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+    const setValue = (name: string, value: string) => {
+      const control = field(name);
+      if (control && value) control.value = value;
+    };
+    const payloadFromForm = (): InquiryPayload => ({
+      type: field('type').value,
+      lang,
+      name: field('name').value.trim(),
+      email: field('email').value.trim(),
+      dates: field('dates').value.trim(),
+      travelers: field('travelers').value.trim(),
+      selectedPackageOrService: field('selectedPackageOrService').value.trim(),
+      cities: field('cities').value.split(',').map((city) => city.trim()).filter(Boolean),
+      budget: field('budget').value.trim(),
+      notes: field('notes').value.trim(),
+    });
+
+    try {
+      const draft = loadInquiryDraft();
+      if (draft && draft.lang === lang) {
+        for (const name of fields) {
+          const value = name === 'cities' ? draft.cities.join(', ') : draft[name as keyof InquiryPayload];
+          if (typeof value === 'string') setValue(name, value);
+        }
+      }
+    } catch {
+      if (message) message.textContent = labels.draftWarning;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const prefill: Record<string, string> = {
+      type: params.get('topic') || params.get('type') || '',
+      dates: params.get('dates') || '',
+      travelers: params.get('travelers') || '',
+      selectedPackageOrService: params.get('item') || '',
+      cities: params.get('cities') || '',
+      budget: params.get('budget') || '',
+      notes: params.get('notes') || '',
+    };
+    for (const [name, value] of Object.entries(prefill)) {
+      if (value) setValue(name, value);
+    }
+
+    form.addEventListener('input', () => {
+      try {
+        saveInquiryDraft(payloadFromForm());
+        if (message && message.textContent === labels.draftWarning) message.textContent = '';
+      } catch {
+        if (message) message.textContent = labels.draftWarning;
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const payload = payloadFromForm();
+      if (!payload.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+        if (message) message.textContent = labels.required;
+        field(!payload.name ? 'name' : 'email').focus();
+        return;
+      }
+      if (!payload.type) {
+        if (message) message.textContent = labels.typeRequired;
+        field('type').focus();
+        return;
+      }
+
+      const result = await submitInquiry(payload);
+      if (reference) reference.textContent = result.referenceCode;
+      if (briefElement) briefElement.textContent = result.brief;
+      if (emailLink) {
+        emailLink.href = `mailto:${email}?subject=${encodeURIComponent(result.subject)}&body=${encodeURIComponent(result.brief)}`;
+      }
+      if (message) message.textContent = result.draftSaved ? '' : labels.storageWarning;
+      confirmation?.classList.remove('hidden');
+      const dataLayer = (window as any).dataLayer || ((window as any).dataLayer = []);
+      dataLayer.push({ event: 'qantoria_inquiry_prepared', reference_id: result.referenceCode, inquiry_type: payload.type, page_path: location.pathname });
+      confirmation?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
+    });
+
+    copyButton?.addEventListener('click', async () => {
+      const brief = briefElement?.textContent || '';
+      try {
+        await navigator.clipboard.writeText(brief);
+        copyButton.textContent = labels.copied;
+        const dataLayer = (window as any).dataLayer || ((window as any).dataLayer = []);
+        dataLayer.push({ event: 'qantoria_brief_copied', page_path: location.pathname });
+        window.setTimeout(() => { copyButton.textContent = labels.copy; }, 1800);
+      } catch {
+        if (message) message.textContent = labels.copyError;
+      }
+    });
+  }
+
+  initInquiryPanel();
+  document.addEventListener('astro:page-load', initInquiryPanel);
+</script>
