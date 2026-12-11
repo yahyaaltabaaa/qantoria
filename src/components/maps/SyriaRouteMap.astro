@@ -45,8 +45,111 @@ const stopsJson = JSON.stringify(stops);
   declare global {
     interface Window {
       maplibregl?: any;
-      __qantoriaMaps?: Record<string, { update: (stops: any[]) => void }>;
+      __qantoriaMaps?: Record<string, { update: (stops: RouteStop[]) => void }>;
+      __qantoriaRTLTextPlugin?: Promise<void>;
     }
+  }
+
+  interface RouteStop {
+    id: string;
+    name: string;
+    lng: number;
+    lat: number;
+    note?: string;
+  }
+
+  function buildSmoothRoute(stops: RouteStop[]) {
+    if (stops.length < 2) {
+      return { type: 'FeatureCollection', features: [] };
+    }
+
+    const coordinates: [number, number][] = [];
+    const samplesPerLeg = 28;
+    const syriaCenter: [number, number] = [37.1, 35];
+
+    for (let leg = 0; leg < stops.length - 1; leg += 1) {
+      const start: [number, number] = [stops[leg].lng, stops[leg].lat];
+      const end: [number, number] = [stops[leg + 1].lng, stops[leg + 1].lat];
+      const dx = end[0] - start[0];
+      const dy = end[1] - start[1];
+      const distance = Math.hypot(dx, dy);
+
+      if (distance === 0) continue;
+
+      const midpoint: [number, number] = [(start[0] + end[0]) / 2, (start[1] + end[1]) / 2];
+      const perpendicular: [number, number] = [-dy / distance, dx / distance];
+      const outward: [number, number] = [midpoint[0] - syriaCenter[0], midpoint[1] - syriaCenter[1]];
+      const side = perpendicular[0] * outward[0] + perpendicular[1] * outward[1] >= 0 ? 1 : -1;
+      const curve = Math.min(0.18, Math.max(0.07, distance * 0.1));
+      const control: [number, number] = [
+        midpoint[0] + perpendicular[0] * curve * side,
+        midpoint[1] + perpendicular[1] * curve * side,
+      ];
+
+      for (let sample = leg === 0 ? 0 : 1; sample <= samplesPerLeg; sample += 1) {
+        const t = sample / samplesPerLeg;
+        const inverse = 1 - t;
+        coordinates.push([
+          inverse * inverse * start[0] + 2 * inverse * t * control[0] + t * t * end[0],
+          inverse * inverse * start[1] + 2 * inverse * t * control[1] + t * t * end[1],
+        ]);
+      }
+    }
+
+    if (coordinates.length < 2) {
+      return { type: 'FeatureCollection', features: [] };
+    }
+
+    return {
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          geometry: { type: 'LineString', coordinates },
+          properties: {},
+        },
+      ],
+    };
+  }
+
+  function prepareRTLTextPlugin(maplibregl: any): Promise<void> {
+    if (typeof maplibregl.getRTLTextPluginStatus !== 'function') {
+      return Promise.resolve();
+    }
+
+    const status = maplibregl.getRTLTextPluginStatus();
+    if (status === 'loaded') return Promise.resolve();
+    if (status === 'loading') return window.__qantoriaRTLTextPlugin || Promise.resolve();
+
+    if (status === 'unavailable' && !window.__qantoriaRTLTextPlugin) {
+      try {
+        window.__qantoriaRTLTextPlugin = Promise.resolve(
+          maplibregl.setRTLTextPlugin(
+            'https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.3.0/dist/mapbox-gl-rtl-text.js',
+            false
+          )
+        ).catch((error: unknown) => {
+          const currentStatus = maplibregl.getRTLTextPluginStatus();
+          if (currentStatus !== 'loading' && currentStatus !== 'loaded') {
+            console.warn(
+              'RTL plugin unavailable; MapLibre built-in text shaping will be used.',
+              error
+            );
+          }
+        });
+      } catch (error) {
+        const currentStatus = maplibregl.getRTLTextPluginStatus();
+        if (currentStatus !== 'loading' && currentStatus !== 'loaded') {
+          console.warn(
+            'RTL plugin registration failed; MapLibre built-in text shaping will be used.',
+            error
+          );
+        }
+        window.__qantoriaRTLTextPlugin = Promise.resolve();
+      }
+    }
+
+    return window.__qantoriaRTLTextPlugin || Promise.resolve();
   }
 
   function loadMapLibre(): Promise<any> {
@@ -79,9 +182,16 @@ const stopsJson = JSON.stringify(stops);
     host.dataset.mounted = 'true';
 
     loadMapLibre()
-      .then((ml) => {
-        host.innerHTML = '';
+      .then(async (ml) => {
         const initialStops = JSON.parse(host.dataset.mapStops || '[]');
+        if (
+          document.documentElement.dir === 'rtl' ||
+          initialStops.some((stop: RouteStop) => /[\u0590-\u08FF]/.test(stop.name))
+        ) {
+          await prepareRTLTextPlugin(ml);
+        }
+        host.innerHTML = '';
+
         const map = new ml.Map({
           container: host,
           style: 'https://tiles.openfreemap.org/styles/liberty',
@@ -93,45 +203,102 @@ const stopsJson = JSON.stringify(stops);
 
         let markers: any[] = [];
 
-        const drawStops = (stops: any[]) => {
+        const drawStops = (stops: RouteStop[]) => {
           markers.forEach((m) => m.remove());
           markers = [];
 
-          const coords = stops.map((s) => [s.lng, s.lat]);
-          const geojson =
-            coords.length >= 2
-              ? { type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: {} }
-              : { type: 'FeatureCollection', features: [] };
-
-          if (map.getSource('q-route')) {
-            map.getSource('q-route').setData(geojson);
+          const route = buildSmoothRoute(stops);
+          const routeSource = map.getSource('q-route');
+          if (routeSource) {
+            routeSource.setData(route);
           } else if (map.isStyleLoaded()) {
-            map.addSource('q-route', { type: 'geojson', data: geojson });
+            map.addSource('q-route', { type: 'geojson', data: route });
             map.addLayer({
-              id: 'q-route-line',
+              id: 'route-glow',
               type: 'line',
               source: 'q-route',
-              layout: { 'line-join': 'round', 'line-cap': 'round' },
+              layout: { 'line-cap': 'round', 'line-join': 'round' },
               paint: {
-                'line-color': '#0b5d6b',
-                'line-width': 3.5,
-                'line-dasharray': [2, 1.5],
+                'line-color': '#0F4C5C',
+                'line-width': 10,
+                'line-opacity': 0.16,
+                'line-blur': 4,
+              },
+            });
+            map.addLayer({
+              id: 'route-casing',
+              type: 'line',
+              source: 'q-route',
+              layout: { 'line-cap': 'round', 'line-join': 'round' },
+              paint: {
+                'line-color': '#FFFFFF',
+                'line-width': 5.5,
+                'line-opacity': 0.92,
+              },
+            });
+            map.addLayer({
+              id: 'route-core',
+              type: 'line',
+              source: 'q-route',
+              layout: { 'line-cap': 'round', 'line-join': 'round' },
+              paint: {
+                'line-color': '#0F4C5C',
+                'line-width': 3.2,
+                'line-opacity': 0.95,
+              },
+            });
+            map.addLayer({
+              id: 'route-accent',
+              type: 'line',
+              source: 'q-route',
+              layout: { 'line-cap': 'round', 'line-join': 'round' },
+              paint: {
+                'line-color': '#C59B5F',
+                'line-width': 1.6,
+                'line-dasharray': [2, 4],
+                'line-opacity': 0.85,
               },
             });
           }
 
           stops.forEach((stop, idx) => {
             const el = document.createElement('div');
+            el.dir = /[\u0590-\u08FF]/.test(stop.name) ? 'rtl' : 'ltr';
+            el.setAttribute('aria-label', `${idx + 1}. ${stop.name}`);
             el.style.cssText =
-              'width:28px;height:28px;border-radius:9999px;background:#072b33;color:#f0a952;border:2px solid #ffffff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,0.28);cursor:pointer;';
-            el.textContent = String(idx + 1);
-            const popup = new ml.Popup({ offset: 18 }).setHTML(
-              `<div style="font-family:sans-serif;padding:2px 4px;"><strong style="color:#072b33;">${stop.name}</strong>${stop.note ? `<div style="font-size:11px;color:#4e6269;margin-top:2px;">${stop.note}</div>` : ''}</div>`
-            );
-            const marker = new ml.Marker({ element: el })
+              'display:flex;align-items:center;gap:6px;max-width:220px;cursor:pointer;filter:drop-shadow(0 3px 8px rgba(7,43,51,0.2));';
+
+            const number = document.createElement('span');
+            number.textContent = String(idx + 1);
+            number.style.cssText =
+              'display:flex;width:29px;height:29px;flex:0 0 29px;align-items:center;justify-content:center;border:2px solid #C59B5F;border-radius:9999px;background:#0F4C5C;color:#ffffff;font-family:system-ui,sans-serif;font-size:12px;font-weight:800;';
+
+            const label = document.createElement('span');
+            label.textContent = stop.name;
+            label.style.cssText =
+              'max-width:175px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid rgba(15,76,92,0.12);border-radius:9999px;background:rgba(255,255,255,0.95);padding:6px 10px;color:#072B33;font-family:system-ui,sans-serif;font-size:12px;font-weight:700;line-height:1.2;backdrop-filter:blur(8px);';
+
+            el.append(number, label);
+
+            const popupContent = document.createElement('div');
+            popupContent.style.cssText = 'padding:2px 4px;font-family:system-ui,sans-serif;';
+            const popupTitle = document.createElement('strong');
+            popupTitle.textContent = stop.name;
+            popupTitle.style.color = '#072b33';
+            popupContent.append(popupTitle);
+            if (stop.note) {
+              const popupNote = document.createElement('div');
+              popupNote.textContent = stop.note;
+              popupNote.style.cssText = 'margin-top:2px;color:#4e6269;font-size:11px;';
+              popupContent.append(popupNote);
+            }
+
+            const popup = new ml.Popup({ offset: 18 }).setDOMContent(popupContent);
+            const marker = new ml.Marker({ element: el, anchor: 'bottom' })
               .setLngLat([stop.lng, stop.lat])
               .setPopup(popup)
               .addTo(map);
+            marker.getElement().setAttribute('aria-label', `${idx + 1}. ${stop.name}`);
             markers.push(marker);
           });
 
@@ -140,6 +307,7 @@ const stopsJson = JSON.stringify(stops);
           } else if (stops.length > 1) {
             const bounds = new ml.LngLatBounds();
             stops.forEach((s) => bounds.extend([s.lng, s.lat]));
+            map.resize();
             map.fitBounds(bounds, { padding: 55, maxZoom: 9, duration: 700 });
           }
         };
