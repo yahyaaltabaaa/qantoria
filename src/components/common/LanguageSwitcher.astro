@@ -1,21 +1,24 @@
 ---
 import { locales, localizedPath, type LocaleCode } from '../../i18n/locales';
+import { uiCopy } from '../../i18n/ui';
 
 interface Props {
   lang: LocaleCode;
   pathname: string;
   compact?: boolean;
   inverted?: boolean;
+  /** Large touch-friendly pills (mobile drawer). */
+  large?: boolean;
 }
 
-const { lang, pathname, compact = false, inverted = false } = Astro.props;
+const { lang, pathname, compact = false, inverted = false, large = false } = Astro.props;
 ---
 
 <nav
-  aria-label="Choose language"
+  aria-label={uiCopy[lang].nav.language}
   class:list={[
-    'q-lang-switcher inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-bold tracking-wide transition-colors',
-    compact ? 'gap-1.5' : 'gap-2',
+    'q-lang-switcher inline-flex items-center rounded-full border text-xs font-bold tracking-wide transition-colors',
+    large ? 'gap-2 p-1.5' : compact ? 'gap-0.5 px-1.5 py-0.5' : 'gap-0.5 px-1.5 py-0.5',
     inverted
       ? 'border-white/25 bg-white/10 text-white/80'
       : 'border-[var(--color-border-soft)] bg-white/80 text-[var(--color-petrol-muted)]',
@@ -23,7 +26,7 @@ const { lang, pathname, compact = false, inverted = false } = Astro.props;
 >
   {locales.map((locale, index) => (
     <>
-      {index > 0 && <span class="opacity-35" aria-hidden="true">/</span>}
+      {index > 0 && !large && <span class="opacity-35" aria-hidden="true">/</span>}
       <a
         href={localizedPath(locale.code, pathname)}
         lang={locale.code}
@@ -31,14 +34,19 @@ const { lang, pathname, compact = false, inverted = false } = Astro.props;
         aria-current={lang === locale.code ? 'page' : undefined}
         aria-label={locale.nativeLabel}
         class:list={[
-          'rounded px-1 py-0.5 transition-colors',
+          'inline-flex items-center justify-center rounded-full transition-colors',
+          large ? 'min-h-11 min-w-11 px-3 text-sm' : 'min-h-7 min-w-7 px-1.5',
           lang === locale.code
-            ? inverted
-              ? 'text-[var(--color-amber-luminous)]'
-              : 'text-[var(--color-teal)]'
-            : inverted
-              ? 'hover:text-white'
-              : 'hover:text-[var(--color-petrol)]',
+            ? large
+              ? 'bg-[var(--color-teal)] text-white'
+              : inverted
+                ? 'text-[var(--color-amber-luminous)]'
+                : 'text-[var(--color-teal)]'
+            : large
+              ? 'bg-[var(--color-seamist)] text-[var(--color-petrol)]'
+              : inverted
+                ? 'hover:text-white'
+                : 'hover:text-[var(--color-petrol)]',
         ]}
       >
         {locale.label}

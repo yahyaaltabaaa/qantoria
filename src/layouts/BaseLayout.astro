@@ -4,6 +4,8 @@ import MetaHead from '../components/seo/MetaHead.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import Header from '../components/common/Header.astro';
 import Footer from '../components/common/Footer.astro';
+import ConsentBanner from '../components/common/ConsentBanner.astro';
+import WhatsAppFloat from '../components/common/WhatsAppFloat.astro';
 import '../styles/global.css';
 import { getLocale, type LocaleCode } from '../i18n/locales';
 import { SITE_EMAIL, SITE_URL } from '../data/syria-2026';
@@ -14,6 +16,8 @@ interface Props {
   description: string;
   pathname?: string;
   transparentHeader?: boolean;
+  /** Hide the floating WhatsApp button on small screens (page has its own sticky action bar). */
+  hideWhatsAppFloatOnMobile?: boolean;
   ogImage?: string;
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
@@ -24,6 +28,7 @@ const {
   description,
   pathname = Astro.url.pathname,
   transparentHeader = false,
+  hideWhatsAppFloatOnMobile = false,
   ogImage,
   schema,
 } = Astro.props;
@@ -32,13 +37,14 @@ const locale = getLocale(lang);
 
 const baseOrgSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'TravelAgency',
+  '@id': `${SITE_URL}/#organization`,
   name: 'Qantoria',
   alternateName: 'قنتوريا',
   url: SITE_URL,
   logo: `${SITE_URL}/brand/qantoria-app-icon-1024.png`,
   email: SITE_EMAIL,
-  description: 'Independent 2026 Syria travel intelligence platform & curated journeys operated by licensed local partners.',
+  description: 'Syria travel planning and curated journeys, with practical guidance in English, Arabic, French and German.',
 };
 
 const combinedSchema = schema
@@ -54,11 +60,28 @@ const combinedSchema = schema
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        window.dataLayer.push(arguments);
+      if (!window.__qantoriaGtmBootstrapped) {
+        window.__qantoriaGtmBootstrapped = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function gtag() {
+          window.dataLayer.push(arguments);
+        };
+        // Consent Mode v2: everything denied until the visitor accepts in the banner.
+        window.gtag('consent', 'default', {
+          analytics_storage: 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          wait_for_update: 500,
+        });
+        try {
+          if (localStorage.getItem('qantoria.consent.v1') === 'granted') {
+            window.gtag('consent', 'update', { analytics_storage: 'granted' });
+          }
+        } catch (e) {}
+        // Standard GTM bootstrap event: without it Page View triggers never fire.
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
       }
-      gtag('js', new Date());
     </script>
     <script
       is:inline
@@ -99,22 +122,26 @@ const combinedSchema = schema
       <slot />
     </main>
     <Footer lang={lang} pathname={pathname} />
+    <WhatsAppFloat lang={lang} pathname={pathname} hideOnMobile={hideWhatsAppFloatOnMobile} />
+    <ConsentBanner lang={lang} />
     <script>
       import '../scripts/motion';
     </script>
     <script is:inline>
-      if (!document.documentElement.dataset.qantoriaEmailTracking) {
-        document.documentElement.dataset.qantoriaEmailTracking = 'true';
+      if (!document.documentElement.dataset.qantoriaLeadTracking) {
+        document.documentElement.dataset.qantoriaLeadTracking = 'true';
         document.addEventListener('click', (event) => {
           const target = event.target;
           const link =
-            target instanceof Element ? target.closest('a[href^="mailto:"]') : null;
+            target instanceof Element
+              ? target.closest('a[href^="mailto:"], a[href^="https://wa.me/"]')
+              : null;
           if (!link) return;
 
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({
             event: 'qantoria_lead_click',
-            method: 'email',
+            method: link.getAttribute('href').startsWith('mailto:') ? 'email' : 'whatsapp',
             page_path: location.pathname,
           });
         });

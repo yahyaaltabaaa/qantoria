@@ -11,6 +11,18 @@ export interface SiteCopy {
     about: string;
     contact: string;
     planCta: string;
+    services: string;
+    guides: string;
+    planMenu: string;
+    allTools: string;
+    checklist: string;
+    from: string;
+    faq: string;
+    talkCta: string;
+    openMenu: string;
+    closeMenu: string;
+    language: string;
+    primaryNav: string;
   };
   hero: {
     badge: string;
@@ -101,6 +113,18 @@ export const uiCopy: Record<LocaleCode, SiteCopy> = {
       about: 'About',
       contact: 'Contact',
       planCta: 'Plan My Trip',
+      services: 'Services',
+      guides: 'Guides',
+      planMenu: 'Plan your trip',
+      allTools: 'All tools',
+      checklist: 'Pre-departure checklist',
+      from: 'Travel from your country',
+      faq: 'FAQ',
+      talkCta: 'Talk to an expert',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
+      language: 'Choose language',
+      primaryNav: 'Primary navigation',
     },
     hero: {
       badge: 'Syria, thoughtfully planned · December 2026',
@@ -152,7 +176,7 @@ export const uiCopy: Record<LocaleCode, SiteCopy> = {
       },
     },
     packagesSection: {
-      eyebrow: 'Curated Partner Journeys',
+      eyebrow: 'Curated Journeys',
       title: 'Journeys shaped with care and local knowledge.',
       subtitle:
         'Considered itineraries, clear arrangements, and experienced local partners across Damascus, Aleppo, and the wider country.',
@@ -223,6 +247,18 @@ export const uiCopy: Record<LocaleCode, SiteCopy> = {
       about: 'عن قنتوريا',
       contact: 'تواصل معنا',
       planCta: 'خطط رحلتك',
+      services: 'الخدمات',
+      guides: 'الأدلة',
+      planMenu: 'خطّط رحلتك',
+      allTools: 'كل الأدوات',
+      checklist: 'قائمة التجهيز قبل السفر',
+      from: 'السفر حسب بلدك',
+      faq: 'الأسئلة الشائعة',
+      talkCta: 'تحدّث مع خبير',
+      openMenu: 'فتح القائمة',
+      closeMenu: 'إغلاق القائمة',
+      language: 'اختيار اللغة',
+      primaryNav: 'القائمة الرئيسية',
     },
     hero: {
       badge: 'سوريا بخط سير هادئ ومدروس · ديسمبر 2026',
@@ -274,7 +310,7 @@ export const uiCopy: Record<LocaleCode, SiteCopy> = {
       },
     },
     packagesSection: {
-      eyebrow: 'رحلات الشركاء المختارة',
+      eyebrow: 'رحلات مختارة',
       title: 'رحلات مصممة بعناية ومعرفة محلية.',
       subtitle:
         'برامج مدروسة وترتيبات واضحة وشركاء يقدمون الخبرة الميدانية في دمشق وحلب وخارجها.',
@@ -345,6 +381,18 @@ export const uiCopy: Record<LocaleCode, SiteCopy> = {
       about: 'À propos',
       contact: 'Contact',
       planCta: 'Planifier',
+      services: 'Services',
+      guides: 'Guides',
+      planMenu: 'Préparer votre voyage',
+      allTools: 'Tous les outils',
+      checklist: 'Checklist avant le départ',
+      from: 'Depuis votre pays',
+      faq: 'FAQ',
+      talkCta: 'Parler à un expert',
+      openMenu: 'Ouvrir le menu',
+      closeMenu: 'Fermer le menu',
+      language: 'Choisir la langue',
+      primaryNav: 'Navigation principale',
     },
     hero: {
       badge: 'Voyager en Syrie, avec calme et précision · Décembre 2026',
@@ -396,7 +444,7 @@ export const uiCopy: Record<LocaleCode, SiteCopy> = {
       },
     },
     packagesSection: {
-      eyebrow: 'Circuits Partenaires',
+      eyebrow: 'Circuits sélectionnés',
       title: 'Des circuits composés avec soin et connaissance locale.',
       subtitle:
         'Des itinéraires réfléchis, des prestations lisibles et des partenaires locaux expérimentés à Damas, Alep et ailleurs.',
@@ -458,7 +506,7 @@ export const uiCopy: Record<LocaleCode, SiteCopy> = {
   },
   de: {
     brandName: 'QANTORIA',
-    brandTagline: 'Syrien-Reiseintelligenz & Kuratierte Partnerreisen',
+    brandTagline: 'Syrien-Reiseintelligenz & Kuratierte Reisen',
     nav: {
       home: 'Start',
       tools: 'Tools 2026',
@@ -467,6 +515,18 @@ export const uiCopy: Record<LocaleCode, SiteCopy> = {
       about: 'Über uns',
       contact: 'Kontakt',
       planCta: 'Reise planen',
+      services: 'Leistungen',
+      guides: 'Ratgeber',
+      planMenu: 'Reise vorbereiten',
+      allTools: 'Alle Tools',
+      checklist: 'Checkliste vor der Abreise',
+      from: 'Anreise nach Land',
+      faq: 'FAQ',
+      talkCta: 'Beratung anfragen',
+      openMenu: 'Menü öffnen',
+      closeMenu: 'Menü schließen',
+      language: 'Sprache wählen',
+      primaryNav: 'Hauptnavigation',
     },
     hero: {
       badge: 'Syrien mit Ruhe und Präzision planen · Dezember 2026',
@@ -518,7 +578,7 @@ export const uiCopy: Record<LocaleCode, SiteCopy> = {
       },
     },
     packagesSection: {
-      eyebrow: 'Kuratierte Partnerreisen',
+      eyebrow: 'Kuratierte Reisen',
       title: 'Routen mit Sorgfalt und lokaler Erfahrung geplant.',
       subtitle:
         'Durchdachte Programme, klare Leistungen und erfahrene lokale Partner in Damaskus, Aleppo und darüber hinaus.',
@@ -568,7 +628,7 @@ export const uiCopy: Record<LocaleCode, SiteCopy> = {
     },
     common: {
       verifiedDec2026: 'Geprüft Dezember 2026',
-      requestQuote: 'Partnerangebot anfragen',
+      requestQuote: 'Angebot anfragen',
       backToTools: 'Alle Tools 2026',
       backToPackages: 'Alle Reisen',
       copySummary: 'Zusammenfassung kopieren',

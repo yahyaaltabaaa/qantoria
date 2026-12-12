@@ -2,6 +2,8 @@
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { type LocaleCode } from '../../i18n/locales';
 import { uiCopy } from '../../i18n/ui';
+import { contactCopy } from '../../i18n/extra';
+import { hasWhatsApp, whatsappUrl } from '../../lib/contact';
 
 interface Props {
   lang: LocaleCode;
@@ -11,14 +13,39 @@ interface Props {
 
 const { lang, pathname, transparent = false } = Astro.props;
 const copy = uiCopy[lang];
+const contact = contactCopy[lang];
+const whatsappHref = hasWhatsApp ? whatsappUrl(contact.greeting) : null;
 
-const navItems = [
-  { href: `/${lang}/tools/`, label: copy.nav.tools, match: `/${lang}/tools` },
-  { href: `/${lang}/packages/`, label: copy.nav.packages, match: `/${lang}/packages` },
+const isActivePath = (match: string) => pathname.startsWith(match);
+
+const navBefore = [
   { href: `/${lang}/destinations/`, label: copy.nav.destinations, match: `/${lang}/destinations` },
-  { href: `/${lang}/guides/`, label: lang === 'ar' ? 'الأدلة 2026' : lang === 'de' ? 'Ratgeber' : 'Guides', match: `/${lang}/guides` },
+  { href: `/${lang}/packages/`, label: copy.nav.packages, match: `/${lang}/packages` },
+  { href: `/${lang}/services/`, label: copy.nav.services, match: `/${lang}/services` },
+];
+const navAfter = [
+  { href: `/${lang}/guides/`, label: copy.nav.guides, match: `/${lang}/guides` },
   { href: `/${lang}/about/`, label: copy.nav.about, match: `/${lang}/about` },
 ];
+
+const planItems = [
+  { href: `/${lang}/tools/planner/`, label: copy.toolsSection.cards.planner.title },
+  { href: `/${lang}/tools/visa/`, label: copy.toolsSection.cards.visa.title },
+  { href: `/${lang}/tools/currency/`, label: copy.toolsSection.cards.currency.title },
+  { href: `/${lang}/tools/sim/`, label: copy.toolsSection.cards.sim.title },
+  { href: `/${lang}/tools/`, label: copy.nav.allTools, muted: true },
+  { href: `/${lang}/checklist/`, label: copy.nav.checklist, divider: true },
+  { href: `/${lang}/from/`, label: copy.nav.from },
+  { href: `/${lang}/faq/`, label: copy.nav.faq },
+];
+const planActive = [`/${lang}/tools`, `/${lang}/checklist`, `/${lang}/from`, `/${lang}/faq`].some(isActivePath);
+
+const linkClass = (active: boolean) => [
+  'relative py-1 text-sm font-semibold transition-colors whitespace-nowrap',
+  active ? 'q-nav-active text-[var(--color-amber-luminous)]' : 'opacity-90 hover:opacity-100',
+];
+const drawerLink =
+  'flex min-h-11 items-center rounded-xl px-3 text-base font-semibold transition-colors hover:bg-[var(--color-seamist)]';
 ---
 
 <header
@@ -32,108 +59,143 @@ const navItems = [
   ]}
 >
   <div class="q-container flex h-20 items-center justify-between gap-4">
-    <!-- Crisp Horizontal Brand Lockup -->
     <a
       href={`/${lang}/`}
       class="group inline-flex items-center gap-3 focus-visible:outline-none"
       aria-label={`${copy.brandName} — ${copy.nav.home}`}
     >
       <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/95 p-1.5 shadow-sm ring-1 ring-black/5 transition-transform duration-200 group-hover:scale-105">
-        <img
-          src="/brand/qantoria-logo.svg"
-          alt="Qantoria"
-          width="32"
-          height="32"
-          class="h-full w-full object-contain"
-        />
+        <img src="/brand/qantoria-logo.svg" alt="Qantoria" width="32" height="32" class="h-full w-full object-contain" />
       </span>
       <span class="flex flex-col leading-none">
-        <span class="font-[var(--font-display)] text-lg font-extrabold tracking-tight">
-          {copy.brandName}
-        </span>
-        <span class="mt-0.5 text-[10px] font-semibold tracking-widest uppercase opacity-75">
-          SYRIA · 2026
-        </span>
+        <span class="font-[var(--font-display)] text-lg font-extrabold tracking-tight">{copy.brandName}</span>
+        <span class="mt-0.5 text-[10px] font-semibold tracking-widest uppercase opacity-75">SYRIA</span>
       </span>
     </a>
 
-    <!-- Desktop Nav -->
-    <nav aria-label="Primary" class="hidden items-center gap-7 lg:flex">
-      {navItems.map((item) => {
-        const isActive = pathname.startsWith(item.match);
+    <!-- Desktop navigation -->
+    <nav aria-label={copy.nav.primaryNav} class="hidden items-center gap-5 xl:flex 2xl:gap-7">
+      {navBefore.map((item) => {
+        const active = isActivePath(item.match);
         return (
-          <a
-            href={item.href}
-            aria-current={isActive ? 'page' : undefined}
-            class:list={[
-              'relative py-1 text-sm font-semibold transition-colors',
-              isActive
-                ? 'q-nav-active text-[var(--color-amber-luminous)]'
-                : 'opacity-90 hover:opacity-100',
-            ]}
-          >
+          <a href={item.href} aria-current={active ? 'page' : undefined} class:list={linkClass(active)}>
+            {item.label}
+          </a>
+        );
+      })}
+
+      <div class="relative" data-plan-root>
+        <button
+          id="q-plan-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="q-plan-menu"
+          class:list={[...linkClass(planActive), 'inline-flex items-center gap-1.5']}
+        >
+          {copy.nav.planMenu}
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div
+          id="q-plan-menu"
+          hidden
+          class="absolute start-0 top-full z-50 mt-3 w-72 rounded-2xl border border-[var(--color-border-soft)] bg-white p-2 text-[var(--color-petrol)] shadow-xl"
+        >
+          {planItems.map((item) => (
+            <>
+              {item.divider && <div class="my-1 border-t border-[var(--color-border-soft)]" role="separator"></div>}
+              <a
+                href={item.href}
+                class:list={[
+                  'flex min-h-10 items-center rounded-xl px-3 text-sm hover:bg-[var(--color-seamist)]',
+                  item.muted ? 'font-medium text-[var(--color-petrol-muted)]' : 'font-semibold',
+                ]}
+              >
+                {item.label}
+              </a>
+            </>
+          ))}
+        </div>
+      </div>
+
+      {navAfter.map((item) => {
+        const active = isActivePath(item.match);
+        return (
+          <a href={item.href} aria-current={active ? 'page' : undefined} class:list={linkClass(active)}>
             {item.label}
           </a>
         );
       })}
     </nav>
 
-    <!-- Desktop Right Controls -->
-    <div class="hidden items-center gap-3 lg:flex">
+    <!-- Desktop controls -->
+    <div class="hidden items-center gap-3 xl:flex">
       <LanguageSwitcher lang={lang} pathname={pathname} inverted={transparent} />
       <a
-        href={`/${lang}/tools/planner/`}
-        class="inline-flex items-center gap-2 rounded-full bg-[var(--color-amber)] px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-[var(--color-amber-hover)] hover:-translate-y-0.5"
+        href={`/${lang}/contact/`}
+        class="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--color-amber)] px-4 text-xs font-bold text-[var(--color-petrol)] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[var(--color-amber-luminous)]"
       >
-        <span>{copy.nav.planCta}</span>
+        {copy.nav.talkCta}
       </a>
     </div>
 
-    <!-- Mobile Menu Button -->
-    <div class="flex items-center gap-2 lg:hidden">
-      <LanguageSwitcher lang={lang} pathname={pathname} compact={true} inverted={transparent} />
-      <button
-        id="q-mobile-menu-btn"
-        type="button"
-        aria-expanded="false"
-        aria-controls="q-mobile-drawer"
-        aria-label="Toggle Menu"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-current/20 bg-current/5 transition-colors"
-      >
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
-    </div>
+    <!-- Mobile / tablet menu button -->
+    <button
+      id="q-mobile-menu-btn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="q-mobile-drawer"
+      aria-label={copy.nav.openMenu}
+      data-label-open={copy.nav.openMenu}
+      data-label-close={copy.nav.closeMenu}
+      class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-current/20 bg-current/5 transition-colors xl:hidden"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
   </div>
 
-  <!-- Mobile Drawer -->
+  <!-- Mobile drawer -->
   <div
     id="q-mobile-drawer"
     hidden
-    class="border-t border-[var(--color-border-soft)] bg-[#fbf9f5] px-5 py-6 text-[var(--color-petrol)] shadow-xl lg:hidden"
+    data-lenis-prevent
+    class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-[var(--color-border-soft)] bg-[#fbf9f5] px-5 py-5 text-[var(--color-petrol)] shadow-xl xl:hidden"
   >
-    <div class="flex flex-col gap-3">
-      {navItems.map((item) => (
-        <a
-          href={item.href}
-          class="rounded-xl px-3 py-2.5 text-base font-semibold transition-colors hover:bg-[var(--color-seamist)]"
-        >
+    <nav aria-label={copy.nav.primaryNav} class="flex flex-col gap-1">
+      {[...navBefore, ...navAfter].map((item) => (
+        <a href={item.href} aria-current={isActivePath(item.match) ? 'page' : undefined} class={drawerLink}>
           {item.label}
         </a>
       ))}
+
+      <p class="mt-3 px-3 text-xs font-bold tracking-wide text-[var(--color-petrol-muted)] uppercase">{copy.nav.planMenu}</p>
+      {planItems.filter((item) => !item.muted).map((item) => (
+        <a href={item.href} class={drawerLink}>{item.label}</a>
+      ))}
+      <a href={`/${lang}/contact/`} class={drawerLink}>{copy.nav.contact}</a>
+    </nav>
+
+    <div class="mt-4 flex flex-col gap-3 border-t border-[var(--color-border-soft)] pt-4">
+      <LanguageSwitcher lang={lang} pathname={pathname} large={true} />
       <a
         href={`/${lang}/contact/`}
-        class="rounded-xl px-3 py-2.5 text-base font-semibold transition-colors hover:bg-[var(--color-seamist)]"
+        class="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--color-amber)] px-5 text-sm font-bold text-[var(--color-petrol)]"
       >
-        {copy.nav.contact}
+        {copy.nav.talkCta}
       </a>
-      <a
-        href={`/${lang}/tools/planner/`}
-        class="mt-2 inline-flex items-center justify-center rounded-full bg-[var(--color-teal)] px-5 py-3 text-sm font-bold text-white"
-      >
-        {copy.nav.planCta}
-      </a>
+      {whatsappHref && (
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-12 items-center justify-center rounded-full bg-[#25D366] px-5 text-sm font-bold text-[var(--color-petrol)]"
+        >
+          {contact.whatsapp}
+        </a>
+      )}
     </div>
   </div>
 </header>
@@ -161,33 +223,67 @@ const navItems = [
 </style>
 
 <script>
+  let headerController: AbortController | null = null;
+
   function initQantoriaHeader() {
+    // Re-initialising must not stack listeners: abort the previous page's controller first.
+    headerController?.abort();
+    headerController = new AbortController();
+    const { signal } = headerController;
+
     const header = document.getElementById('q-site-header');
     const btn = document.getElementById('q-mobile-menu-btn');
     const drawer = document.getElementById('q-mobile-drawer');
+    const planBtn = document.getElementById('q-plan-btn');
+    const planMenu = document.getElementById('q-plan-menu');
+    const planRoot = document.querySelector<HTMLElement>('[data-plan-root]');
     if (!header) return;
 
     const isTransparent = header.dataset.transparent === 'true';
-
     const onScroll = () => {
       if (!isTransparent) return;
-      if (window.scrollY > 48) {
-        header.classList.add('is-scrolled');
-      } else {
-        header.classList.remove('is-scrolled');
-      }
+      header.classList.toggle('is-scrolled', window.scrollY > 48);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true, signal });
+
+    const setDrawer = (open: boolean, returnFocus = false) => {
+      if (!btn || !drawer) return;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', (open ? btn.dataset.labelClose : btn.dataset.labelOpen) || '');
+      drawer.hidden = !open;
+      if (!open && returnFocus) btn.focus();
+    };
+    const setPlan = (open: boolean, returnFocus = false) => {
+      if (!planBtn || !planMenu) return;
+      planBtn.setAttribute('aria-expanded', String(open));
+      planMenu.hidden = !open;
+      if (!open && returnFocus) planBtn.focus();
     };
 
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    btn?.addEventListener('click', () => setDrawer(btn.getAttribute('aria-expanded') !== 'true'), { signal });
+    planBtn?.addEventListener('click', () => setPlan(planBtn.getAttribute('aria-expanded') !== 'true'), { signal });
+    drawer?.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a')) setDrawer(false);
+    }, { signal });
 
-    if (btn && drawer) {
-      btn.onclick = () => {
-        const expanded = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!expanded));
-        drawer.hidden = expanded;
-      };
-    }
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      if (planBtn?.getAttribute('aria-expanded') === 'true') setPlan(false, true);
+      if (btn?.getAttribute('aria-expanded') === 'true') setDrawer(false, true);
+    }, { signal });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Node ? event.target : null;
+      if (!target) return;
+      if (planRoot && !planRoot.contains(target)) setPlan(false);
+      if (!header.contains(target)) setDrawer(false);
+    }, { signal });
+
+    planMenu?.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget instanceof Node ? event.relatedTarget : null;
+      if (planRoot && next && !planRoot.contains(next)) setPlan(false);
+    }, { signal });
   }
 
   initQantoriaHeader();

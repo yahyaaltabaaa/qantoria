@@ -5,6 +5,8 @@ import InquiryPanel from '../../../components/inquiry/InquiryPanel.astro';
 import { getLocaleStaticPaths, type LocaleCode } from '../../../i18n/locales';
 import { uiCopy } from '../../../i18n/ui';
 import { SITE_EMAIL } from '../../../data/syria-2026';
+import { contactCopy } from '../../../i18n/extra';
+import { hasWhatsApp, whatsappUrl } from '../../../lib/contact';
 
 export function getStaticPaths() {
   return getLocaleStaticPaths();
@@ -13,41 +15,47 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: LocaleCode };
 const copy = uiCopy[lang];
 
+const contact = contactCopy[lang];
 const t = {
-  en: {
-    h1: 'Start Planning Your Journey',
-    lead: 'Tell us what you have in mind. Prepare your trip details, save a draft, and send a clear request by email.',
-  },
-  ar: {
-    h1: 'ابدأ التخطيط لرحلتك',
-    lead: 'أخبرنا بما تخطط له. جهّز تفاصيل الرحلة واحفظ مسودتك وأرسل طلباً واضحاً عبر البريد الإلكتروني.',
-  },
-  fr: {
-    h1: 'Commencer à préparer votre voyage',
-    lead: 'Parlez-nous de vos projets. Rassemblez les détails, gardez un brouillon et envoyez votre demande par e-mail.',
-  },
-  de: {
-    h1: 'Ihre Reiseplanung beginnen',
-    lead: 'Erzählen Sie uns von Ihren Plänen. Sammeln Sie die Reisedetails, speichern Sie einen Entwurf und senden Sie Ihre Anfrage per E-Mail.',
-  },
+  en: { h1: 'Start Planning Your Journey' },
+  ar: { h1: 'ابدأ التخطيط لرحلتك' },
+  fr: { h1: 'Commencer à préparer votre voyage' },
+  de: { h1: 'Ihre Reiseplanung beginnen' },
 }[lang];
+const whatsappHref = hasWhatsApp ? whatsappUrl(contact.greeting) : null;
 ---
 
-<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={t.lead}>
+<BaseLayout lang={lang} title={`${t.h1} | ${copy.brandName}`} description={contact.lead}>
   <section class="bg-[var(--color-petrol)] py-16 text-white">
     <div class="q-container max-w-4xl space-y-4">
       <Breadcrumbs items={[{ label: copy.nav.home, href: `/${lang}/` }, { label: copy.nav.contact }]} />
       <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{t.h1}</h1>
-      <p class="max-w-2xl text-base text-white/80">{t.lead}</p>
+      <p class="max-w-2xl text-base text-white/80">{contact.lead}</p>
     </div>
   </section>
 
   <section class="q-section">
     <InquiryPanel lang={lang} />
-    <p class="q-container mt-5 max-w-3xl text-sm text-[var(--color-petrol-muted)]">
-      {lang === 'ar' ? 'للتواصل المباشر:' : lang === 'fr' ? 'Pour nous écrire directement :' : lang === 'de' ? 'Direkter Kontakt:' : 'For direct enquiries:'}
-      {' '}
-      <a href={`mailto:${SITE_EMAIL}`} class="font-bold text-[var(--color-teal)] underline">{SITE_EMAIL}</a>
-    </p>
+    <div class="q-container mt-6 max-w-3xl">
+      <p class="text-sm font-semibold text-[var(--color-petrol-muted)]">{contact.quickTitle}</p>
+      <div class="mt-3 flex flex-wrap gap-3">
+        {whatsappHref && (
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center rounded-full bg-[#25D366] px-5 text-sm font-bold text-[var(--color-petrol)]"
+          >
+            {contact.whatsapp}
+          </a>
+        )}
+        <a
+          href={`mailto:${SITE_EMAIL}`}
+          class="inline-flex min-h-11 items-center rounded-full border border-[var(--color-teal)]/40 px-5 text-sm font-bold text-[var(--color-teal)] hover:bg-[var(--color-seamist)]"
+        >
+          {contact.emailUs} · {SITE_EMAIL}
+        </a>
+      </div>
+    </div>
   </section>
 </BaseLayout>

@@ -1,0 +1,111 @@
+---
+import { consentCopy } from '../../i18n/extra';
+import type { LocaleCode } from '../../i18n/locales';
+
+interface Props {
+  lang: LocaleCode;
+}
+
+const { lang } = Astro.props;
+const c = consentCopy[lang];
+---
+
+<div
+  id="q-consent"
+  role="region"
+  aria-labelledby="q-consent-title"
+  hidden
+  class="fixed inset-x-3 z-[70] mx-auto max-w-2xl rounded-2xl border border-[var(--color-petrol)]/15 bg-white p-4 shadow-2xl sm:p-5"
+  style="bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));"
+>
+  <p id="q-consent-title" class="text-sm font-extrabold text-[var(--color-petrol)]">{c.title}</p>
+  <p class="mt-1 text-xs leading-relaxed text-[var(--color-petrol-muted)]">
+    {c.body}{' '}
+    <a href={`/${lang}/privacy/`} class="font-bold text-[var(--color-teal)] underline">{c.privacy}</a>
+  </p>
+  <div class="mt-3 flex flex-wrap gap-2">
+    <button
+      type="button"
+      data-consent-choice="granted"
+      class="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--color-teal)] px-5 text-sm font-bold text-white hover:bg-[var(--color-teal-hover)]"
+    >
+      {c.accept}
+    </button>
+    <button
+      type="button"
+      data-consent-choice="denied"
+      class="inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--color-petrol)]/30 bg-white px-5 text-sm font-bold text-[var(--color-petrol)] hover:bg-[var(--color-seamist)]"
+    >
+      {c.reject}
+    </button>
+  </div>
+</div>
+
+<script>
+  const KEY = 'qantoria.consent.v1';
+  type Choice = 'granted' | 'denied';
+  type GtagWindow = Window & { gtag?: (...args: unknown[]) => void };
+
+  function readChoice(): Choice | null {
+    try {
+      const value = localStorage.getItem(KEY);
+      return value === 'granted' || value === 'denied' ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveChoice(choice: Choice): void {
+    try {
+      localStorage.setItem(KEY, choice);
+    } catch {
+      /* storage blocked: the choice simply applies to this page view */
+    }
+  }
+
+  function applyConsent(choice: Choice): void {
+    (window as GtagWindow).gtag?.('consent', 'update', {
+      analytics_storage: choice,
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
+  }
+
+  function banner(): HTMLElement | null {
+    return document.getElementById('q-consent');
+  }
+
+  function sync(): void {
+    if (readChoice() === null) banner()?.removeAttribute('hidden');
+    else banner()?.setAttribute('hidden', '');
+  }
+
+  if (!document.documentElement.dataset.qantoriaConsentBound) {
+    document.documentElement.dataset.qantoriaConsentBound = 'true';
+
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+
+      const choiceButton = target.closest<HTMLElement>('[data-consent-choice]');
+      if (choiceButton) {
+        const choice = choiceButton.dataset.consentChoice === 'granted' ? 'granted' : 'denied';
+        saveChoice(choice);
+        applyConsent(choice);
+        banner()?.setAttribute('hidden', '');
+        return;
+      }
+
+      if (target.closest('[data-open-consent]')) {
+        const el = banner();
+        el?.removeAttribute('hidden');
+        el?.querySelector<HTMLElement>('[data-consent-choice]')?.focus();
+      }
+    });
+
+    document.addEventListener('astro:page-load', sync);
+  }
+
+  sync();
+</script>

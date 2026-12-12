@@ -2,6 +2,8 @@
 import { locales, localizedPath, type LocaleCode } from '../../i18n/locales';
 import { uiCopy } from '../../i18n/ui';
 import { IMAGE_CREDITS, SITE_EMAIL } from '../../data/syria-2026';
+import { consentCopy, contactCopy } from '../../i18n/extra';
+import { hasWhatsApp, whatsappUrl } from '../../lib/contact';
 
 interface Props {
   lang: LocaleCode;
@@ -10,6 +12,9 @@ interface Props {
 
 const { lang, pathname } = Astro.props;
 const copy = uiCopy[lang];
+const consent = consentCopy[lang];
+const contact = contactCopy[lang];
+const whatsappHref = hasWhatsApp ? whatsappUrl(contact.greeting) : null;
 ---
 
 <footer class="bg-[var(--color-night)] text-white/85">
@@ -55,7 +60,7 @@ const copy = uiCopy[lang];
           <li><a href={`/${lang}/tools/visa/`} class="transition-colors hover:text-white">{copy.toolsSection.cards.visa.title}</a></li>
           <li><a href={`/${lang}/tools/sim/`} class="transition-colors hover:text-white">{copy.toolsSection.cards.sim.title}</a></li>
           <li><a href={`/${lang}/tools/planner/`} class="transition-colors hover:text-white">{copy.toolsSection.cards.planner.title}</a></li>
-          <li><a href={`/${lang}/checklist/`} class="transition-colors hover:text-white">{lang === 'ar' ? 'قائمة التجهيز 2026' : lang === 'de' ? 'Checkliste 2026' : '2026 Checklist'}</a></li>
+          <li><a href={`/${lang}/checklist/`} class="transition-colors hover:text-white">{copy.nav.checklist}</a></li>
         </ul>
       </div>
 
@@ -71,10 +76,10 @@ const copy = uiCopy[lang];
           <li><a href={`/${lang}/destinations/`} class="transition-colors hover:text-white">{copy.nav.destinations}</a></li>
           <li><a href={`/${lang}/guides/`} class="transition-colors hover:text-white">{lang === 'ar' ? 'الأدلة 2026' : lang === 'de' ? 'Ratgeber' : 'Guides'}</a></li>
           <li><a href={`/${lang}/about/`} class="transition-colors hover:text-white">{copy.nav.about}</a></li>
-          <li><a href={`/${lang}/faq/`} class="transition-colors hover:text-white">{lang === 'ar' ? 'الأسئلة الشائعة' : 'FAQ'}</a></li>
+          <li><a href={`/${lang}/faq/`} class="transition-colors hover:text-white">{copy.nav.faq}</a></li>
           <li><a href={`/${lang}/partners/`} class="transition-colors hover:text-white">{lang === 'ar' ? 'للشركاء والمكاتب' : lang === 'fr' ? 'Partenaires' : lang === 'de' ? 'Partner werden' : 'For Partners'}</a></li>
           <li><a href={`/${lang}/contact/`} class="transition-colors hover:text-white">{copy.nav.contact}</a></li>
-          <li><a href={`/${lang}/privacy/`} class="transition-colors hover:text-white">{lang === 'ar' ? 'الخصوصية والشروط' : lang === 'fr' ? 'Confidentialité' : lang === 'de' ? 'Datenschutz' : 'Privacy & Terms'}</a></li>
+          <li><a href={`/${lang}/privacy/`} class="transition-colors hover:text-white">{lang === 'ar' ? 'الخصوصية' : lang === 'fr' ? 'Confidentialité' : lang === 'de' ? 'Datenschutz' : 'Privacy'}</a></li>
         </ul>
       </div>
 
@@ -92,13 +97,28 @@ const copy = uiCopy[lang];
         >
           <span>{SITE_EMAIL}</span>
         </a>
+        {whatsappHref && (
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ms-2 inline-flex items-center gap-2 rounded-full border border-[#25D366]/60 bg-[#25D366]/10 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#25D366]/20"
+          >
+            <span>{contact.whatsapp}</span>
+          </a>
+        )}
       </div>
     </div>
 
     <!-- Bottom Attribution & Copyright -->
     <div class="mt-12 border-t border-white/10 pt-8 text-xs text-white/55">
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p>{copy.footer.rights}</p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <p>{copy.footer.rights}</p>
+          <button type="button" data-open-consent class="underline decoration-white/25 underline-offset-2 transition-colors hover:text-white">
+            {consent.settings}
+          </button>
+        </div>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span class="font-semibold text-white/70">{copy.footer.creditsLabel}:</span>
           {IMAGE_CREDITS.map((credit) => (

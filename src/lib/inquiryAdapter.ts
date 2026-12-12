@@ -5,6 +5,7 @@ export interface InquiryPayload {
   lang: LocaleCode;
   name: string;
   email: string;
+  phone: string;
   dates: string;
   travelers: string;
   selectedPackageOrService: string;
@@ -13,36 +14,36 @@ export interface InquiryPayload {
   notes: string;
 }
 
-export interface PreparedInquiry {
-  payload: InquiryPayload;
-  referenceCode: string;
-  brief: string;
-  subject: string;
-  draftSaved: boolean;
+export interface SubmitOptions {
+  turnstileToken?: string;
+  honeypot?: string;
+  page?: string;
 }
 
-const DRAFT_KEY = 'qantoria.latest-inquiry.v1';
-const REFERENCE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export type InquiryResult =
+  | { status: 'sent'; referenceCode: string }
+  | { status: 'captcha_failed' }
+  /** Network or server problem. The visitor's details stay in the form (and in the local draft) so they can retry. */
+  | { status: 'error'; reason: string };
 
-function createReferenceCode(): string {
-  const values = new Uint8Array(4);
-  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
-    crypto.getRandomValues(values);
-  } else {
-    for (let index = 0; index < values.length; index += 1) {
-      values[index] = Math.floor(Math.random() * 256);
-    }
-  }
-
-  const code = Array.from(values, (value) => REFERENCE_ALPHABET[value % REFERENCE_ALPHABET.length]).join('');
-  return `QNT-2026-${code}`;
-}
+const DRAFT_KEY = 'qantoria.latest-inquiry.v2';
+const LEGACY_DRAFT_KEY = 'qantoria.latest-inquiry.v1';
+const REQUEST_TIMEOUT_MS = 15_000;
 
 export function saveInquiryDraft(payload: InquiryPayload): void {
   if (typeof localStorage === 'undefined') {
     throw new Error('Inquiry drafts are unavailable in this browser.');
   }
   localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+}
+
+export function clearInquiryDraft(): void {
+  try {
+    localStorage.removeItem(DRAFT_KEY);
+    localStorage.removeItem(LEGACY_DRAFT_KEY);
+  } catch {
+    /* storage unavailable: nothing to clear */
+  }
 }
 
 export function loadInquiryDraft(): InquiryPayload | null {
@@ -78,39 +79,48 @@ export function loadInquiryDraft(): InquiryPayload | null {
     return null;
   }
 
-  return draft as InquiryPayload;
+  const candidate = draft as Partial<InquiryPayload>;
+  return { ...(candidate as InquiryPayload), phone: typeof candidate.phone === 'string' ? candidate.phone : '' };
 }
 
-export async function submitInquiry(payload: InquiryPayload): Promise<PreparedInquiry> {
-  let draftSaved = true;
+/** Sends the inquiry to the site's own endpoint (/api/inquiry). The visitor never has to open an e-mail client. */
+export async function submitInquiry(payload: InquiryPayload, options: SubmitOptions = {}): Promise<InquiryResult> {
   try {
     saveInquiryDraft(payload);
   } catch {
-    draftSaved = false;
+    /* drafts are a convenience only */
   }
 
-  const referenceCode = createReferenceCode();
-  const brief = [
-    'Qantoria travel inquiry',
-    `Reference: ${referenceCode}`,
-    `Inquiry type: ${payload.type}`,
-    `Name: ${payload.name}`,
-    `Email: ${payload.email}`,
-    `Dates: ${payload.dates || 'Not specified'}`,
-    `Travelers: ${payload.travelers || 'Not specified'}`,
-    `Selected package or service: ${payload.selectedPackageOrService || 'Not specified'}`,
-    `Cities: ${payload.cities.length ? payload.cities.join(', ') : 'Not specified'}`,
-    `Estimated budget: ${payload.budget || 'Not specified'}`,
-    '',
-    'Notes:',
-    payload.notes || 'None',
-  ].join('\n');
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const response = await fetch('/api/inquiry', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        ...payload,
+        cities: payload.cities.join(', '),
+        page: options.page ?? location.pathname,
+        turnstileToken: options.turnstileToken ?? '',
+        company_website: options.honeypot ?? '',
+      }),
+      signal: controller.signal,
+    });
+    const data = (await response.json().catch(() => null)) as {
+      ok?: boolean;
+      reference?: string;
+      error?: string;
+    } | null;
 
-  return {
-    payload,
-    referenceCode,
-    brief,
-    subject: `[Qantoria ${referenceCode}] ${payload.selectedPackageOrService || payload.type}`,
-    draftSaved,
-  };
+    if (response.ok && data?.ok === true && typeof data.reference === 'string') {
+      clearInquiryDraft();
+      return { status: 'sent', referenceCode: data.reference };
+    }
+    if (data?.error === 'captcha_failed') return { status: 'captcha_failed' };
+    return { status: 'error', reason: data?.error ?? `http_${response.status}` };
+  } catch {
+    return { status: 'error', reason: 'network' };
+  } finally {
+    window.clearTimeout(timer);
+  }
 }

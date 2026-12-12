@@ -1,179 +1,187 @@
 ---
 import type { LocaleCode } from '../../i18n/locales';
-import { SITE_EMAIL } from '../../data/syria-2026';
+import { inquiryCopy, contactCopy } from '../../i18n/extra';
+import { WHATSAPP_NUMBER, hasWhatsApp, whatsappUrl, TURNSTILE_SITE_KEY } from '../../lib/contact';
 
 interface Props {
   lang: LocaleCode;
 }
 
 const { lang } = Astro.props;
-const labels = {
-  en: {
-    email: 'Email address',
-    dates: 'Preferred dates',
-    travelers: 'Travelers',
-    item: 'Package or service',
-    cities: 'Cities or route',
-    budget: 'Available budget',
-    notes: 'Notes',
-    selectType: 'Inquiry type',
-    types: [['journey', 'Curated journey'], ['package', 'Package quote'], ['service', 'Service request'], ['transfer', 'Airport or border transfer'], ['visa', 'Visa assistance'], ['planner', 'Custom trip plan'], ['general', 'General inquiry']],
-    prepare: 'Prepare inquiry',
-    required: 'Please enter your name and a valid email address.',
-    typeRequired: 'Please choose an inquiry type.',
-    ready: 'Your trip details are ready to send.',
-    reference: 'Reference',
-    summary: 'Trip details',
-    copy: 'Copy trip details',
-    copied: 'Copied',
-    emailButton: 'Send Trip Details',
-    storageWarning: 'Your brief is ready, but this browser could not save a local draft.',
-    draftWarning: 'Local draft storage is unavailable in this browser.',
-    copyError: 'Could not copy automatically. Please select and copy the brief.',
-    noEmail: 'info@qantoria.com',
-  },
-  ar: {
-    email: 'البريد الإلكتروني',
-    dates: 'المواعيد المفضلة',
-    travelers: 'عدد المسافرين',
-    item: 'الباقة أو الخدمة',
-    cities: 'المدن أو المسار',
-    budget: 'الميزانية المتاحة',
-    notes: 'ملاحظات',
-    selectType: 'نوع الطلب',
-    types: [['journey', 'رحلة مختارة'], ['package', 'طلب عرض باقة'], ['service', 'طلب خدمة'], ['transfer', 'توصيل من المطار أو المعبر'], ['visa', 'مساعدة التأشيرة'], ['planner', 'خطة رحلة مخصصة'], ['general', 'استفسار عام']],
-    prepare: 'تجهيز الطلب',
-    required: 'يرجى إدخال الاسم وبريد إلكتروني صحيح.',
-    typeRequired: 'يرجى اختيار نوع الطلب.',
-    ready: 'تفاصيل رحلتك جاهزة للإرسال.',
-    reference: 'الرقم المرجعي',
-    summary: 'تفاصيل الرحلة',
-    copy: 'نسخ تفاصيل الرحلة',
-    copied: 'تم النسخ',
-    emailButton: 'إرسال تفاصيل الرحلة',
-    storageWarning: 'الملخص جاهز، لكن تعذر حفظ مسودة محلية في هذا المتصفح.',
-    draftWarning: 'حفظ المسودة المحلية غير متاح في هذا المتصفح.',
-    copyError: 'تعذر النسخ تلقائياً. يرجى تحديد الملخص ونسخه.',
-    noEmail: 'info@qantoria.com',
-  },
-  fr: {
-    email: 'Adresse e-mail',
-    dates: 'Dates souhaitées',
-    travelers: 'Voyageurs',
-    item: 'Circuit ou service',
-    cities: 'Villes ou itinéraire',
-    budget: 'Budget disponible',
-    notes: 'Notes',
-    selectType: 'Type de demande',
-    types: [['journey', 'Circuit sur mesure'], ['package', 'Devis de circuit'], ['service', 'Demande de service'], ['transfer', 'Transfert aéroport ou frontière'], ['visa', 'Aide au visa'], ['planner', 'Projet de voyage personnalisé'], ['general', 'Demande générale']],
-    prepare: 'Préparer la demande',
-    required: 'Veuillez saisir votre nom et une adresse e-mail valide.',
-    typeRequired: 'Veuillez choisir un type de demande.',
-    ready: 'Les détails de votre voyage sont prêts à être envoyés.',
-    reference: 'Référence',
-    summary: 'Détails du voyage',
-    copy: 'Copier les détails',
-    copied: 'Copié',
-    emailButton: 'Envoyer les détails',
-    storageWarning: 'La fiche est prête, mais le navigateur n’a pas pu enregistrer de brouillon local.',
-    draftWarning: 'Le stockage local des brouillons est indisponible.',
-    copyError: 'Copie automatique impossible. Veuillez sélectionner et copier la fiche.',
-    noEmail: 'info@qantoria.com',
-  },
-  de: {
-    email: 'E-Mail-Adresse',
-    dates: 'Wunschtermin',
-    travelers: 'Reisende',
-    item: 'Reise oder Leistung',
-    cities: 'Städte oder Route',
-    budget: 'Verfügbares Budget',
-    notes: 'Notizen',
-    selectType: 'Anfrageart',
-    types: [['journey', 'Individuelle Reise'], ['package', 'Pauschalangebot'], ['service', 'Serviceanfrage'], ['transfer', 'Flughafen- oder Grenztransfer'], ['visa', 'Visumhilfe'], ['planner', 'Individuelle Reiseplanung'], ['general', 'Allgemeine Anfrage']],
-    prepare: 'Anfrage vorbereiten',
-    required: 'Bitte geben Sie Ihren Namen und eine gültige E-Mail-Adresse ein.',
-    typeRequired: 'Bitte wählen Sie eine Anfrageart.',
-    ready: 'Ihre Reisedetails sind bereit zum Versand.',
-    reference: 'Referenz',
-    summary: 'Reisedetails',
-    copy: 'Reisedetails kopieren',
-    copied: 'Kopiert',
-    emailButton: 'Reisedetails senden',
-    storageWarning: 'Die Übersicht ist fertig, konnte aber nicht lokal gespeichert werden.',
-    draftWarning: 'Lokale Entwürfe sind in diesem Browser nicht verfügbar.',
-    copyError: 'Automatisches Kopieren fehlgeschlagen. Bitte markieren und kopieren Sie die Übersicht.',
-    noEmail: 'info@qantoria.com',
-  },
-}[lang];
+const t = inquiryCopy[lang];
+const contact = contactCopy[lang];
+const errorWhatsAppHref = hasWhatsApp ? whatsappUrl(contact.greeting) : null;
+
+// Only what the client script needs, so the page does not ship the whole dictionary.
+const scriptLabels = {
+  required: t.required,
+  emailInvalid: t.emailInvalid,
+  phoneInvalid: t.phoneInvalid,
+  captchaRequired: t.captchaRequired,
+  send: t.send,
+  sending: t.sending,
+  draftWarning: t.draftWarning,
+};
+
+const labelClass = 'mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]';
 ---
 
-<section class="q-container max-w-3xl" data-inquiry-panel data-lang={lang} data-email={SITE_EMAIL} data-labels={JSON.stringify(labels)}>
+<section
+  class="q-container max-w-3xl"
+  data-inquiry-panel
+  data-lang={lang}
+  data-labels={JSON.stringify(scriptLabels)}
+  data-turnstile-sitekey={TURNSTILE_SITE_KEY}
+  data-wa-number={hasWhatsApp ? WHATSAPP_NUMBER : ''}
+  data-wa-followup={contact.followUp('__REF__')}
+>
   <form id="q-inquiry-form" class="q-card space-y-6 p-7 sm:p-10" novalidate>
     <div class="grid gap-5 sm:grid-cols-2">
       <div>
-        <label for="q-inquiry-name" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{lang === 'ar' ? 'الاسم الكامل' : lang === 'fr' ? 'Nom complet' : lang === 'de' ? 'Vollständiger Name' : 'Full name'}</label>
+        <label for="q-inquiry-name" class={labelClass}>{t.name}</label>
         <input id="q-inquiry-name" name="name" type="text" required autocomplete="name" class="q-input" />
       </div>
       <div>
-        <label for="q-inquiry-email" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.email}</label>
-        <input id="q-inquiry-email" name="email" type="email" required autocomplete="email" class="q-input" />
+        <label for="q-inquiry-email" class={labelClass}>{t.email}</label>
+        <input id="q-inquiry-email" name="email" type="email" autocomplete="email" inputmode="email" class="q-input" />
       </div>
       <div>
-        <label for="q-inquiry-type" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.selectType}</label>
-        <select id="q-inquiry-type" name="type" required class="q-input font-semibold">
-          <option value="">{labels.selectType}</option>
-          {labels.types.map(([value, text]) => <option value={value}>{text}</option>)}
+        <label for="q-inquiry-phone" class={labelClass}>{t.phone}</label>
+        <input id="q-inquiry-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" class="q-input" />
+      </div>
+      <div>
+        <label for="q-inquiry-type" class={labelClass}>{t.type}</label>
+        <select id="q-inquiry-type" name="type" class="q-input font-semibold">
+          {t.types.map(([value, text]) => <option value={value} selected={value === 'general'}>{text}</option>)}
         </select>
       </div>
-      <div>
-        <label for="q-inquiry-dates" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.dates}</label>
-        <input id="q-inquiry-dates" name="dates" type="text" autocomplete="off" class="q-input" />
-      </div>
-      <div>
-        <label for="q-inquiry-travelers" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.travelers}</label>
-        <input id="q-inquiry-travelers" name="travelers" type="number" min="1" max="30" class="q-input" />
-      </div>
-      <div>
-        <label for="q-inquiry-item" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.item}</label>
-        <input id="q-inquiry-item" name="selectedPackageOrService" type="text" class="q-input" />
-      </div>
-      <div>
-        <label for="q-inquiry-cities" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.cities}</label>
-        <input id="q-inquiry-cities" name="cities" type="text" class="q-input" />
-      </div>
-      <div>
-        <label for="q-inquiry-budget" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.budget}</label>
-        <input id="q-inquiry-budget" name="budget" type="text" class="q-input" />
-      </div>
     </div>
+
     <div>
-      <label for="q-inquiry-notes" class="mb-2 block text-xs font-bold uppercase text-[var(--color-petrol-muted)]">{labels.notes}</label>
-      <textarea id="q-inquiry-notes" name="notes" rows="4" class="q-input"></textarea>
+      <label for="q-inquiry-notes" class={labelClass}>{t.notes}</label>
+      <textarea id="q-inquiry-notes" name="notes" rows="4" placeholder={t.notesPlaceholder} class="q-input"></textarea>
     </div>
-    <p id="q-inquiry-message" class="text-sm font-semibold text-[var(--color-petrol)]" aria-live="polite"></p>
-    <button type="submit" class="q-btn-amber text-sm">{labels.prepare}</button>
+
+    <details id="q-inquiry-more" class="rounded-xl border border-[var(--color-border-soft)] bg-[var(--color-ivory)]/60 p-4">
+      <summary class="flex min-h-11 cursor-pointer items-center text-sm font-bold text-[var(--color-teal)]">{t.moreDetails}</summary>
+      <div class="mt-4 grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="q-inquiry-dates" class={labelClass}>{t.dates}</label>
+          <input id="q-inquiry-dates" name="dates" type="text" autocomplete="off" class="q-input" />
+        </div>
+        <div>
+          <label for="q-inquiry-travelers" class={labelClass}>{t.travelers}</label>
+          <input id="q-inquiry-travelers" name="travelers" type="number" min="1" max="30" inputmode="numeric" class="q-input" />
+        </div>
+        <div>
+          <label for="q-inquiry-item" class={labelClass}>{t.item}</label>
+          <input id="q-inquiry-item" name="selectedPackageOrService" type="text" class="q-input" />
+        </div>
+        <div>
+          <label for="q-inquiry-cities" class={labelClass}>{t.cities}</label>
+          <input id="q-inquiry-cities" name="cities" type="text" class="q-input" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="q-inquiry-budget" class={labelClass}>{t.budget}</label>
+          <input id="q-inquiry-budget" name="budget" type="text" class="q-input" />
+        </div>
+      </div>
+    </details>
+
+    <!-- Honeypot: invisible to people, tempting to bots. -->
+    <div aria-hidden="true" class="absolute h-0 w-0 overflow-hidden opacity-0" style="inset-inline-start:-9999px">
+      <label for="q-inquiry-company">Company website</label>
+      <input id="q-inquiry-company" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    {TURNSTILE_SITE_KEY && <div id="q-inquiry-turnstile" class="min-h-0"></div>}
+
+    <div
+      id="q-inquiry-error"
+      role="alert"
+      class="hidden rounded-xl border border-[#c0392b]/40 bg-[#fdf2f0] p-4 text-sm text-[#7a1f14]"
+    >
+      <p class="font-bold">{t.errorTitle}</p>
+      <p class="mt-1">{t.errorBody}</p>
+      {errorWhatsAppHref && (
+        <a
+          href={errorWhatsAppHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-2 inline-block font-bold text-[var(--color-teal)] underline"
+        >
+          {t.errorWhatsApp}
+        </a>
+      )}
+    </div>
+
+    <p id="q-inquiry-message" class="text-sm font-semibold text-[var(--color-petrol)]" role="status" aria-live="polite"></p>
+
+    <div class="flex flex-wrap items-center gap-4">
+      <button id="q-inquiry-submit" type="submit" class="q-btn-amber text-sm">{t.send}</button>
+      <p class="text-xs text-[var(--color-petrol-muted)]">
+        {t.privacyNote}{' '}
+        <a href={`/${lang}/privacy/`} class="font-bold text-[var(--color-teal)] underline">{t.privacyLink}</a>
+      </p>
+    </div>
   </form>
 
-  <section id="q-inquiry-confirmation" class="q-card mt-8 hidden space-y-5 p-7 sm:p-10" aria-live="polite">
-    <div>
-      <h2 class="text-2xl font-extrabold text-[var(--color-petrol)]">{labels.ready}</h2>
-      <p class="mt-2 text-sm text-[var(--color-petrol-muted)]">{labels.reference}: <strong id="q-inquiry-reference" class="q-mono text-[var(--color-teal)]"></strong></p>
-    </div>
-    <div>
-      <h3 class="mb-2 font-bold">{labels.summary}</h3>
-      <pre id="q-inquiry-brief" class="overflow-x-auto whitespace-pre-wrap rounded-xl bg-[var(--color-ivory)] p-4 text-sm leading-relaxed"></pre>
-    </div>
-    <div class="flex flex-wrap gap-3">
-      <button id="q-inquiry-copy" type="button" class="q-btn-primary text-sm">{labels.copy}</button>
-      <a id="q-inquiry-email" class="q-btn-amber text-sm" href={`mailto:${SITE_EMAIL}`}>{labels.emailButton} ({labels.noEmail})</a>
-    </div>
+  <section id="q-inquiry-sent" class="q-card hidden space-y-5 p-7 sm:p-10" tabindex="-1" aria-live="polite">
+    <h2 class="text-2xl font-extrabold text-[var(--color-petrol)]">{t.sentTitle}</h2>
+    <p class="text-sm text-[var(--color-petrol-muted)]">{t.sentBody}</p>
+    <p class="text-sm text-[var(--color-petrol-muted)]">
+      {t.reference}: <strong id="q-inquiry-sent-ref" class="q-mono text-[var(--color-teal)]"></strong>
+    </p>
+    {hasWhatsApp && (
+      <a id="q-inquiry-sent-wa" class="q-btn-amber text-sm" href="#" target="_blank" rel="noopener noreferrer">
+        {t.whatsappFollowUp}
+      </a>
+    )}
   </section>
+
 </section>
 
 <script>
-  import { loadInquiryDraft, saveInquiryDraft, submitInquiry, type InquiryPayload } from '../../lib/inquiryAdapter';
+  import {
+    loadInquiryDraft,
+    saveInquiryDraft,
+    submitInquiry,
+    type InquiryPayload,
+  } from '../../lib/inquiryAdapter';
 
-  function initInquiryPanel() {
+  type TurnstileApi = {
+    render: (el: HTMLElement, options: Record<string, unknown>) => string;
+    reset: (id?: string) => void;
+  };
+  type TurnstileWindow = Window & { turnstile?: TurnstileApi };
+
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function track(event: Record<string, unknown>): void {
+    const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+    (w.dataLayer ||= []).push(event);
+  }
+
+  let turnstileScript: Promise<void> | null = null;
+  function loadTurnstile(): Promise<void> {
+    if ((window as TurnstileWindow).turnstile) return Promise.resolve();
+    if (!turnstileScript) {
+      turnstileScript = new Promise<void>((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.onload = () => resolve();
+        script.onerror = () => {
+          turnstileScript = null;
+          reject(new Error('turnstile'));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return turnstileScript;
+  }
+
+  function initInquiryPanel(): void {
     const root = document.querySelector<HTMLElement>('[data-inquiry-panel]');
     const form = root?.querySelector<HTMLFormElement>('#q-inquiry-form');
     if (!root || !form || form.dataset.initialized === 'true') return;
@@ -181,25 +189,35 @@ const labels = {
 
     const labels = JSON.parse(root.dataset.labels || '{}') as Record<string, string>;
     const lang = root.dataset.lang as InquiryPayload['lang'];
-    const email = root.dataset.email || 'info@qantoria.com';
-    const fields = ['name', 'email', 'type', 'dates', 'travelers', 'selectedPackageOrService', 'cities', 'budget', 'notes'];
-    const message = root.querySelector<HTMLElement>('#q-inquiry-message');
-    const confirmation = root.querySelector<HTMLElement>('#q-inquiry-confirmation');
-    const reference = root.querySelector<HTMLElement>('#q-inquiry-reference');
-    const briefElement = root.querySelector<HTMLElement>('#q-inquiry-brief');
-    const emailLink = root.querySelector<HTMLAnchorElement>('#q-inquiry-email');
-    const copyButton = root.querySelector<HTMLButtonElement>('#q-inquiry-copy');
+    const siteKey = root.dataset.turnstileSitekey || '';
+    const waNumber = root.dataset.waNumber || '';
+    const waTemplate = root.dataset.waFollowup || '';
 
-    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+    const fields = ['name', 'email', 'phone', 'type', 'dates', 'travelers', 'selectedPackageOrService', 'cities', 'budget', 'notes'];
+    const message = root.querySelector<HTMLElement>('#q-inquiry-message');
+    const errorBox = root.querySelector<HTMLElement>('#q-inquiry-error');
+    const submitButton = root.querySelector<HTMLButtonElement>('#q-inquiry-submit');
+    const details = root.querySelector<HTMLDetailsElement>('#q-inquiry-more');
+    const sentPanel = root.querySelector<HTMLElement>('#q-inquiry-sent');
+    const sentRef = root.querySelector<HTMLElement>('#q-inquiry-sent-ref');
+    const sentWhatsApp = root.querySelector<HTMLAnchorElement>('#q-inquiry-sent-wa');
+    const turnstileHost = root.querySelector<HTMLElement>('#q-inquiry-turnstile');
+
+    const field = (name: string) =>
+      form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
     const setValue = (name: string, value: string) => {
       const control = field(name);
       if (control && value) control.value = value;
     };
+    const say = (text: string) => {
+      if (message) message.textContent = text;
+    };
     const payloadFromForm = (): InquiryPayload => ({
-      type: field('type').value,
+      type: field('type').value || 'general',
       lang,
       name: field('name').value.trim(),
       email: field('email').value.trim(),
+      phone: field('phone').value.trim(),
       dates: field('dates').value.trim(),
       travelers: field('travelers').value.trim(),
       selectedPackageOrService: field('selectedPackageOrService').value.trim(),
@@ -208,6 +226,7 @@ const labels = {
       notes: field('notes').value.trim(),
     });
 
+    // 1) restore a local draft, 2) let URL parameters (planner / package pages) override it.
     try {
       const draft = loadInquiryDraft();
       if (draft && draft.lang === lang) {
@@ -217,7 +236,7 @@ const labels = {
         }
       }
     } catch {
-      if (message) message.textContent = labels.draftWarning;
+      say(labels.draftWarning);
     }
 
     const params = new URLSearchParams(window.location.search);
@@ -233,54 +252,115 @@ const labels = {
     for (const [name, value] of Object.entries(prefill)) {
       if (value) setValue(name, value);
     }
+    if (details && ['dates', 'travelers', 'selectedPackageOrService', 'cities', 'budget'].some((n) => field(n).value)) {
+      details.open = true;
+    }
+
+    // Turnstile is loaded lazily the first time the visitor touches the form.
+    let turnstileId: string | null = null;
+    let turnstileToken = '';
+    const ensureTurnstile = () => {
+      if (!siteKey || !turnstileHost || turnstileId !== null) return;
+      turnstileId = '';
+      loadTurnstile()
+        .then(() => {
+          const api = (window as TurnstileWindow).turnstile;
+          if (!api) return;
+          turnstileId = api.render(turnstileHost, {
+            sitekey: siteKey,
+            language: lang,
+            callback: (token: string) => {
+              turnstileToken = token;
+            },
+            'expired-callback': () => {
+              turnstileToken = '';
+            },
+            'error-callback': () => {
+              turnstileToken = '';
+            },
+          });
+        })
+        .catch(() => {
+          turnstileId = null;
+        });
+    };
+    form.addEventListener('focusin', ensureTurnstile, { once: true });
 
     form.addEventListener('input', () => {
       try {
         saveInquiryDraft(payloadFromForm());
-        if (message && message.textContent === labels.draftWarning) message.textContent = '';
+        if (message && message.textContent === labels.draftWarning) say('');
       } catch {
-        if (message) message.textContent = labels.draftWarning;
+        say(labels.draftWarning);
       }
     });
+
+    const setBusy = (busy: boolean) => {
+      if (!submitButton) return;
+      submitButton.disabled = busy;
+      submitButton.setAttribute('aria-busy', busy ? 'true' : 'false');
+      submitButton.textContent = busy ? labels.sending : labels.send;
+    };
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      errorBox?.classList.add('hidden');
       const payload = payloadFromForm();
-      if (!payload.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
-        if (message) message.textContent = labels.required;
+      const phoneDigits = payload.phone.replace(/\D/g, '');
+
+      if (!payload.name || (!payload.email && !payload.phone)) {
+        say(labels.required);
         field(!payload.name ? 'name' : 'email').focus();
         return;
       }
-      if (!payload.type) {
-        if (message) message.textContent = labels.typeRequired;
-        field('type').focus();
+      if (payload.email && !EMAIL_RE.test(payload.email)) {
+        say(labels.emailInvalid);
+        field('email').focus();
+        return;
+      }
+      if (payload.phone && (phoneDigits.length < 6 || phoneDigits.length > 16)) {
+        say(labels.phoneInvalid);
+        field('phone').focus();
+        return;
+      }
+      if (siteKey && !turnstileToken) {
+        ensureTurnstile();
+        say(labels.captchaRequired);
         return;
       }
 
-      const result = await submitInquiry(payload);
-      if (reference) reference.textContent = result.referenceCode;
-      if (briefElement) briefElement.textContent = result.brief;
-      if (emailLink) {
-        emailLink.href = `mailto:${email}?subject=${encodeURIComponent(result.subject)}&body=${encodeURIComponent(result.brief)}`;
-      }
-      if (message) message.textContent = result.draftSaved ? '' : labels.storageWarning;
-      confirmation?.classList.remove('hidden');
-      const dataLayer = (window as any).dataLayer || ((window as any).dataLayer = []);
-      dataLayer.push({ event: 'qantoria_inquiry_prepared', reference_id: result.referenceCode, inquiry_type: payload.type, page_path: location.pathname });
-      confirmation?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
-    });
+      say('');
+      setBusy(true);
+      const honeypot = (field('company_website') as HTMLInputElement | null)?.value ?? '';
+      const result = await submitInquiry(payload, { turnstileToken, honeypot });
+      setBusy(false);
 
-    copyButton?.addEventListener('click', async () => {
-      const brief = briefElement?.textContent || '';
-      try {
-        await navigator.clipboard.writeText(brief);
-        copyButton.textContent = labels.copied;
-        const dataLayer = (window as any).dataLayer || ((window as any).dataLayer = []);
-        dataLayer.push({ event: 'qantoria_brief_copied', page_path: location.pathname });
-        window.setTimeout(() => { copyButton.textContent = labels.copy; }, 1800);
-      } catch {
-        if (message) message.textContent = labels.copyError;
+      if (result.status === 'captcha_failed') {
+        turnstileToken = '';
+        const api = (window as TurnstileWindow).turnstile;
+        if (api && turnstileId) api.reset(turnstileId);
+        say(labels.captchaRequired);
+        return;
       }
+
+      if (result.status === 'error') {
+        // Nothing is lost: the form keeps every value and the visitor can simply retry.
+        errorBox?.classList.remove('hidden');
+        track({ event: 'qantoria_inquiry_failed', inquiry_type: payload.type, page_path: location.pathname, reason: result.reason });
+        errorBox?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
+        return;
+      }
+
+      form.classList.add('hidden');
+      if (sentRef) sentRef.textContent = result.referenceCode;
+      if (sentWhatsApp && waNumber) {
+        const text = waTemplate.replace('__REF__', result.referenceCode);
+        sentWhatsApp.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+      }
+      sentPanel?.classList.remove('hidden');
+      track({ event: 'qantoria_inquiry_sent', reference_id: result.referenceCode, inquiry_type: payload.type, page_path: location.pathname });
+      sentPanel?.focus();
+      sentPanel?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
     });
   }
 

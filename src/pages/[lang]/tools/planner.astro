@@ -19,7 +19,7 @@ const copy = uiCopy[lang];
 const t = {
   en: {
     h1: 'Interactive Syria Route & Budget Planner (2026)',
-    lead: 'Select your dream cities, group size, and comfort level to get an instant itemized USD + 2026 New SYP cash budget, auto-generated day timeline, and 1-click brief for vetted licensed Syrian partners.',
+    lead: 'Select your dream cities, group size, and comfort level to get an instant itemized USD + 2026 New SYP cash budget, auto-generated day timeline, and a ready-to-send brief for our team.',
     citiesTitle: '1. Choose Your Destinations',
     prefsTitle: '2. Trip Style & Logistics',
     travelersLabel: 'Number of Travelers',
@@ -44,11 +44,11 @@ const t = {
     bkTransport: 'Car & Guide',
     bkDining: 'Food & Sites',
     timelineTitle: 'Auto-Generated Route Pacing',
-    briefNote: 'Zero obligation: your structured route brief goes directly to our vetted licensed partner desk.',
+    briefNote: 'No obligation: send your route brief to our team and we’ll reply with a tailored quote.',
   },
   ar: {
     h1: 'مخطط المسار والميزانية التفاعلي في سوريا (2026)',
-    lead: 'اختر المدن التي ترغب بزيارتها، وعدد المسافرين، ومستوى الراحة لتحصل فوراً على ميزانية مفصّلة بالدولار والليرة السورية الجديدة 2026 وجدول أيام مقترح وملخص جاهز للإرسال إلى شركائنا المرخّصين.',
+    lead: 'اختر المدن التي ترغب بزيارتها، وعدد المسافرين، ومستوى الراحة لتحصل فوراً على ميزانية مفصّلة بالدولار والليرة السورية الجديدة 2026 وجدول أيام مقترح وملخص جاهز للإرسال إلى فريقنا.',
     citiesTitle: '1. اختر الوجهات والمدن',
     prefsTitle: '2. تفاصيل الرحلة ومستوى الراحة',
     travelersLabel: 'عدد المسافرين',
@@ -73,11 +73,11 @@ const t = {
     bkTransport: 'السيارة والمرشد',
     bkDining: 'الطعام والتذاكر',
     timelineTitle: 'توزيع الأيام المقترح على المسار',
-    briefNote: 'بدون أي التزام: يُرسل ملخصك المنظم مباشرة إلى مكتب شركائنا السياحيين المرخّصين.',
+    briefNote: 'بدون أي التزام: أرسل ملخص مسارك إلى فريقنا وسنردّ عليك بعرض مناسب.',
   },
   fr: {
     h1: 'Planificateur d’Itinéraire & Budget Syrie 2026',
-    lead: 'Sélectionnez vos villes, la taille du groupe et le niveau de confort pour obtenir une ventilation USD + Nouvelle SYP, un calendrier jour par jour et une fiche partenaire.',
+    lead: 'Sélectionnez vos villes, la taille du groupe et le niveau de confort pour obtenir une ventilation USD + Nouvelle SYP, un calendrier jour par jour et une fiche prête à envoyer à notre équipe.',
     citiesTitle: '1. Choisissez vos destinations',
     prefsTitle: '2. Style de voyage & Logistique',
     travelersLabel: 'Nombre de voyageurs',
@@ -102,7 +102,7 @@ const t = {
     bkTransport: 'Voiture & Guide',
     bkDining: 'Repas & Sites',
     timelineTitle: 'Rythme suggéré par étape',
-    briefNote: 'Sans engagement : votre fiche structurée est transmise à nos partenaires syriens agréés.',
+    briefNote: 'Sans engagement : envoyez votre fiche d’itinéraire à notre équipe, nous vous répondrons avec un devis adapté.',
   },
   de: {
     h1: 'Interaktiver Syrien Routen- & Budgetplaner (2026)',
@@ -131,7 +131,7 @@ const t = {
     bkTransport: 'Auto & Guide',
     bkDining: 'Essen & Eintritte',
     timelineTitle: 'Vorgeschlagener Etappenplan',
-    briefNote: 'Unverbindlich: Ihr strukturiertes Reiseprofil geht direkt an lizenzierte Partner vor Ort.',
+    briefNote: 'Unverbindlich: Senden Sie Ihr Reiseprofil an unser Team – wir antworten mit einem passenden Angebot.',
   },
 }[lang];
 
@@ -457,7 +457,7 @@ const appSchema = {
         `Entry Gateway: ${entryText}`,
         `Estimated Budget: $${totalUsd.toLocaleString('en-US')} USD (~${newSyp.toLocaleString('en-US')} New SYP)`,
         '',
-        'Please connect me with a vetted licensed Syrian ground partner for a tailored quote.',
+        'Please prepare a tailored quote for this trip.',
       ].join('\n');
 
       const inquiryParams = new URLSearchParams({

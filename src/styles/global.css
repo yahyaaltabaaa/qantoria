@@ -184,15 +184,15 @@
   gap: 0.55rem;
   border-radius: 9999px;
   background: var(--color-amber);
-  color: #ffffff;
-  font-weight: 600;
+  color: var(--color-petrol);
+  font-weight: 700;
   padding: 0.85rem 1.65rem;
   transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
   box-shadow: 0 10px 24px -10px rgba(217, 130, 43, 0.55);
 }
 
 .q-btn-amber:hover {
-  background: var(--color-amber-hover);
+  background: var(--color-amber-luminous);
   transform: translateY(-1px);
 }
 

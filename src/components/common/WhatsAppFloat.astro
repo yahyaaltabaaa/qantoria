@@ -1,0 +1,47 @@
+---
+import { hasWhatsApp, whatsappUrl, absoluteUrl } from '../../lib/contact';
+import { contactCopy } from '../../i18n/extra';
+import type { LocaleCode } from '../../i18n/locales';
+
+interface Props {
+  lang: LocaleCode;
+  pathname: string;
+  /** Hide on small screens when the page already has its own sticky action bar. */
+  hideOnMobile?: boolean;
+}
+
+const { lang, pathname, hideOnMobile = false } = Astro.props;
+const c = contactCopy[lang];
+const url = hasWhatsApp ? whatsappUrl(`${c.greeting}\n${absoluteUrl(pathname)}`) : null;
+---
+
+{
+  url && (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={c.whatsappAria}
+      class:list={[
+        'fixed end-4 z-40 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#25D366] px-4 text-sm font-extrabold text-[var(--color-petrol)] shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-petrol)]',
+        hideOnMobile && 'max-lg:hidden',
+      ]}
+      style="bottom: calc(1rem + env(safe-area-inset-bottom, 0px));"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="22"
+        height="22"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+      </svg>
+      <span class="hidden sm:inline">{c.whatsapp}</span>
+    </a>
+  )
+}

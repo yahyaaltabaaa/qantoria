@@ -14,61 +14,127 @@ const copy = uiCopy[lang];
 
 const t = {
   en: {
-    h1: 'Privacy, Editorial Independence & Terms',
-    lead: 'Qantoria is built with privacy-first static architecture: zero user accounts, zero credit-card collection, and full transparency on partner referrals.',
-    navLabel: 'Privacy & Terms',
+    h1: 'Privacy & Editorial Independence',
+    lead: 'What we collect, why, and the choices you have. Qantoria has no user accounts and never asks for payment details or passport scans.',
+    navLabel: 'Privacy',
     blocks: [
       {
-        title: '1. Zero Payment & Account Data Storage',
-        body: 'Qantoria never collects credit card numbers, passport scans, or passwords on this website. All calculators (currency, visa, SIM, route planner, and checklist) run 100% locally in your browser.',
+        title: '1. No accounts, no payment data',
+        body: 'Qantoria has no user accounts and never collects card numbers, passport scans or passwords on this website. The calculators, route planner and checklist run in your browser.',
       },
       {
-        title: '2. Partner Referrals & Editorial Independence',
-        body: 'When you choose to email info@qantoria.com with a trip brief, we share only the details you write with a vetted licensed Syrian operator so they can prepare your quote. Qantoria may earn a referral commission at zero extra cost to you.',
+        title: '2. Trip requests you send us',
+        body: 'When you submit the contact form, your name, email and/or phone number, and the trip details you type are sent through our server (hosted on Cloudflare), saved in our private inquiry database and sent to our team by email, so we can reply and prepare your quote. We share only what is needed with the local suppliers who deliver your trip, such as hotels, guides and drivers. A bot-protection check (Cloudflare Turnstile) may run on the form.',
       },
       {
-        title: '3. Field Information Disclaimer',
-        body: 'While every 2026 currency rate, visa fee, and border schedule is carefully verified against official and field sources, conditions can change without notice. Always confirm final rules before departure.',
+        title: '3. Analytics and cookie choices',
+        body: 'With your consent we use Google Tag Manager to measure how the site is used. It stays off until you accept in the banner, and advertising storage is never enabled. You can change your choice at any time with “Cookie settings” in the footer.',
+      },
+      {
+        title: '4. What is stored in your browser',
+        body: 'Your browser keeps a draft of the contact form so you do not lose your work (deleted once a request is sent successfully) and your cookie choice. You can clear both in your browser settings.',
+      },
+      {
+        title: '5. Your rights',
+        body: 'To ask what we hold about you, or to correct or delete it, email info@qantoria.com.',
+      },
+      {
+        title: '6. Field information disclaimer',
+        body: 'Currency rates, visa fees and border schedules can change without notice, even when carefully verified against official and field sources. Always confirm final rules before departure.',
       },
     ],
   },
   ar: {
-    h1: 'الخصوصية والاستقلالية التحريرية والشروط',
-    lead: 'بُنيت قنتوريا ببنية تقنية ثابتة تحترم خصوصيتك: لا حسابات مستخدمين، لا تخزين لبطاقات بنكية، وشفافية كاملة في الإحالات والشراكات.',
-    navLabel: 'الخصوصية والشروط',
+    h1: 'الخصوصية والاستقلالية التحريرية',
+    lead: 'ما الذي نجمعه ولماذا، وما الخيارات المتاحة لك. ليس لدى قنتوريا حسابات مستخدمين، ولا تطلب بيانات دفع أو صور جوازات.',
+    navLabel: 'الخصوصية',
     blocks: [
       {
-        title: '1. عدم جمع بيانات الدفع أو الجوازات',
-        body: 'لا تجمع قنتوريا أبداً بيانات بطاقات ائتمان أو صور جوازات سفر عبر الموقع. جميع الأدوات التفاعلية وقائمة التجهيز تعمل محلياً 100% داخل متصفحك.',
+        title: '1. لا حسابات ولا بيانات دفع',
+        body: 'لا توجد حسابات مستخدمين في قنتوريا، ولا نجمع أرقام بطاقات أو صور جوازات سفر أو كلمات مرور عبر الموقع. تعمل الحاسبات والمخطط وقائمة التجهيز داخل متصفحك.',
       },
       {
-        title: '2. الشفافية في إحالات الشركاء',
-        body: 'عندما ترسل ملخص رحلتك إلى info@qantoria.com، نشارك فقط المعلومات التي كتبتها مع مكتب سياحي سوري مرخّص لتقديم عرض السعر، وقد تحصل قنتوريا على عمولة إحالة دون أي تكلفة إضافية عليك.',
+        title: '2. طلبات الرحلات التي ترسلها إلينا',
+        body: 'عند إرسال نموذج التواصل تصل إلى فريقنا بياناتك (الاسم والبريد و/أو رقم الهاتف وتفاصيل الرحلة التي كتبتها) عبر خادمنا المستضاف على Cloudflare، وتُحفظ في قاعدة بيانات طلبات خاصة بنا وتُرسل إلى فريقنا بالبريد الإلكتروني، لنتمكن من الرد عليك وإعداد عرضك. ولا نشارك مع الجهات المحلية التي تنفّذ رحلتك، كالفنادق والمرشدين والسائقين، إلا ما يلزم لذلك. وقد يعمل فحص حماية من الروبوتات (Cloudflare Turnstile) على النموذج.',
       },
       {
-        title: '3. إخلاء مسؤولية البيانات الميدانية',
-        body: 'نحرص على توثيق أسعار الصرف ورسوم التأشيرات وساعات المعابر لعام 2026 بدقة، ومع ذلك قد تتغير التعليمات الرسمية دون إشعار مسبق؛ يُرجى التأكد دائماً قبل السفر.',
+        title: '3. التحليلات وخيارات الكوكيز',
+        body: 'بموافقتك نستخدم Google Tag Manager لقياس كيفية استخدام الموقع. وهو متوقف إلى أن توافق من خلال الشريط، ولا نفعّل تخزين الإعلانات إطلاقاً. يمكنك تغيير اختيارك في أي وقت عبر «إعدادات الكوكيز» في أسفل الصفحة.',
+      },
+      {
+        title: '4. ما يُخزَّن في متصفحك',
+        body: 'يحتفظ متصفحك بمسودة من نموذج التواصل حتى لا يضيع ما كتبته (تُحذف بعد إرسال الطلب بنجاح)، وباختيارك بشأن الكوكيز. يمكنك مسح الاثنين من إعدادات المتصفح.',
+      },
+      {
+        title: '5. حقوقك',
+        body: 'لمعرفة ما نحتفظ به عنك أو تصحيحه أو حذفه، راسلنا على info@qantoria.com.',
+      },
+      {
+        title: '6. إخلاء مسؤولية البيانات الميدانية',
+        body: 'قد تتغير أسعار الصرف ورسوم التأشيرات ومواعيد المعابر دون إشعار، حتى بعد التحقق منها من مصادر رسمية وميدانية. يُرجى التأكد من الأحكام النهائية قبل السفر.',
       },
     ],
   },
   fr: {
-    h1: 'Confidentialité, Indépendance Éditoriale & Conditions',
-    lead: 'Architecture statique respectueuse de la vie privée : aucun compte, aucune carte bancaire collectée.',
+    h1: 'Confidentialité & indépendance éditoriale',
+    lead: 'Ce que nous collectons, pourquoi, et les choix dont vous disposez. Qantoria n’a pas de comptes utilisateurs et ne demande jamais de données de paiement ni de scans de passeport.',
     navLabel: 'Confidentialité',
     blocks: [
-      { title: '1. Aucune collecte bancaire', body: 'Tous nos outils fonctionnent localement dans votre navigateur sans stocker de données personnelles.' },
-      { title: '2. Indépendance & Partenaires', body: 'Lorsque vous envoyez une demande à info@qantoria.com, nous la transmettons uniquement à un opérateur syrien agréé.' },
-      { title: '3. Vérification terrain', body: 'Les règles frontalières et taux de change peuvent évoluer ; vérifiez toujours avant votre départ.' },
+      {
+        title: '1. Aucun compte, aucune donnée de paiement',
+        body: 'Qantoria n’a pas de comptes utilisateurs et ne collecte sur ce site ni numéros de carte, ni scans de passeport, ni mots de passe. Les calculateurs, le planificateur et la checklist fonctionnent dans votre navigateur.',
+      },
+      {
+        title: '2. Les demandes de voyage que vous nous envoyez',
+        body: 'Lorsque vous envoyez le formulaire de contact, votre nom, votre e-mail et/ou numéro de téléphone et les détails de voyage saisis transitent par notre serveur (hébergé sur Cloudflare), sont enregistrés dans notre base de demandes privée et transmis à notre équipe par e-mail, afin que nous puissions vous répondre et préparer votre devis. Nous ne transmettons aux prestataires locaux qui réalisent votre voyage (hôtels, guides, chauffeurs) que ce qui est nécessaire. Une vérification anti-robots (Cloudflare Turnstile) peut s’exécuter sur le formulaire.',
+      },
+      {
+        title: '3. Mesure d’audience et cookies',
+        body: 'Avec votre accord, nous utilisons Google Tag Manager pour mesurer l’usage du site. Il reste désactivé tant que vous n’acceptez pas dans le bandeau, et le stockage publicitaire n’est jamais activé. Vous pouvez modifier votre choix à tout moment via « Paramètres des cookies » en bas de page.',
+      },
+      {
+        title: '4. Ce qui est stocké dans votre navigateur',
+        body: 'Votre navigateur conserve un brouillon du formulaire de contact pour ne pas perdre votre saisie (supprimé après un envoi réussi) ainsi que votre choix sur les cookies. Vous pouvez effacer les deux dans les paramètres du navigateur.',
+      },
+      {
+        title: '5. Vos droits',
+        body: 'Pour savoir quelles données nous détenons, les corriger ou les supprimer, écrivez à info@qantoria.com.',
+      },
+      {
+        title: '6. Vérification terrain',
+        body: 'Les taux de change, tarifs de visa et horaires de frontière peuvent évoluer sans préavis, même vérifiés auprès de sources officielles et de terrain. Vérifiez toujours avant votre départ.',
+      },
     ],
   },
   de: {
-    h1: 'Datenschutz, Unabhängigkeit & Hinweise',
-    lead: 'Datenschutzfreundliche statische Architektur: keine Nutzerkonten, keine Kartendaten.',
+    h1: 'Datenschutz & redaktionelle Unabhängigkeit',
+    lead: 'Was wir erheben, warum, und welche Wahlmöglichkeiten Sie haben. Qantoria hat keine Nutzerkonten und verlangt weder Zahlungsdaten noch Passkopien.',
     navLabel: 'Datenschutz',
     blocks: [
-      { title: '1. Keine Zahlungsdaten', body: 'Alle Rechner und Checklisten laufen zu 100 % lokal in Ihrem Browser ohne Tracking-Profile.' },
-      { title: '2. Partner-Transparenz', body: 'Wenn Sie eine Anfrage an info@qantoria.com senden, leiten wir diese gezielt an einen lizenzierten syrischen Partner weiter.' },
-      { title: '3. Aktualitätshinweis', body: 'Grenzzeiten und Wechselkurse können sich kurzfristig ändern; bitte vor Abreise stets gegenprüfen.' },
+      {
+        title: '1. Keine Konten, keine Zahlungsdaten',
+        body: 'Qantoria hat keine Nutzerkonten und erhebt auf dieser Website weder Kartennummern noch Passscans oder Passwörter. Rechner, Reiseplaner und Checkliste laufen in Ihrem Browser.',
+      },
+      {
+        title: '2. Reiseanfragen, die Sie uns senden',
+        body: 'Wenn Sie das Kontaktformular absenden, gelangen Ihr Name, Ihre E-Mail-Adresse und/oder Telefonnummer sowie die eingegebenen Reisedetails über unseren Server (gehostet bei Cloudflare), werden in unserer privaten Anfragedatenbank gespeichert und per E-Mail an unser Team übermittelt, damit wir antworten und Ihr Angebot erstellen können. An die lokalen Leistungsträger, die Ihre Reise durchführen (Hotels, Guides, Fahrer), geben wir nur weiter, was dafür nötig ist. Auf dem Formular kann eine Bot-Schutzprüfung (Cloudflare Turnstile) laufen.',
+      },
+      {
+        title: '3. Analyse und Cookie-Auswahl',
+        body: 'Mit Ihrer Einwilligung nutzen wir den Google Tag Manager, um die Nutzung der Website zu messen. Er bleibt deaktiviert, bis Sie im Banner zustimmen; Werbespeicherung wird nie aktiviert. Ihre Auswahl können Sie jederzeit über „Cookie-Einstellungen“ im Seitenfuß ändern.',
+      },
+      {
+        title: '4. Was in Ihrem Browser gespeichert wird',
+        body: 'Ihr Browser speichert einen Entwurf des Kontaktformulars, damit Ihre Eingaben nicht verloren gehen (nach erfolgreichem Versand gelöscht), sowie Ihre Cookie-Auswahl. Beides können Sie in den Browsereinstellungen löschen.',
+      },
+      {
+        title: '5. Ihre Rechte',
+        body: 'Um zu erfahren, welche Daten wir über Sie haben, oder um sie zu berichtigen oder löschen zu lassen, schreiben Sie an info@qantoria.com.',
+      },
+      {
+        title: '6. Hinweis zu Vor-Ort-Informationen',
+        body: 'Wechselkurse, Visagebühren und Grenzzeiten können sich ohne Vorankündigung ändern, auch wenn sie sorgfältig geprüft wurden. Bitte vor der Abreise stets bestätigen.',
+      },
     ],
   },
 }[lang];

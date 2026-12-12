@@ -9,7 +9,8 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         page !== 'https://qantoria.com/' &&
-        !page.includes('/damascus-aleppo-classics/'),
+        !page.includes('/damascus-aleppo-classics/') &&
+        !page.includes('/admin/'),
     }),
   ],
   vite: {

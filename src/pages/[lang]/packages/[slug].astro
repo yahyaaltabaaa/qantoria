@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { contactCopy } from '../../../i18n/extra';
+import { hasWhatsApp, whatsappUrl } from '../../../lib/contact';
 import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
 import SyriaRouteMap from '../../../components/maps/SyriaRouteMap.astro';
 import { locales, type LocaleCode } from '../../../i18n/locales';
@@ -93,6 +95,9 @@ const PKG_MAP_STOPS: Record<string, { id: string; name: string; lng: number; lat
 };
 const routeStops = PKG_MAP_STOPS[pkg.slug] ?? PKG_MAP_STOPS['damascus-heritage-4d'];
 
+const contact = contactCopy[lang];
+const stickyWhatsAppHref = hasWhatsApp ? whatsappUrl(contact.packageIntro(pkg.title[lang])) : null;
+
 const tripSchema = {
   '@context': 'https://schema.org',
   '@type': 'TouristTrip',
@@ -113,6 +118,7 @@ const tripSchema = {
   title={`${pkg.title[lang]} | ${copy.brandName}`}
   description={pkg.subtitle[lang]}
   schema={tripSchema}
+  hideWhatsAppFloatOnMobile={true}
 >
   <!-- HERO BANNER -->
   <section class="relative overflow-hidden bg-[var(--color-night)] py-20 text-white">
@@ -130,7 +136,7 @@ const tripSchema = {
       </a>
       <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
         <span class="rounded-full bg-white/15 px-3 py-1 backdrop-blur-md">{pkg.badge[lang]}</span>
-        <span class="rounded-full bg-[var(--color-amber)] px-3 py-1 text-white">{pkg.days} {copy.packagesSection.daysLabel}</span>
+        <span class="rounded-full bg-[var(--color-amber)] px-3 py-1 text-[var(--color-petrol)]">{pkg.days} {copy.packagesSection.daysLabel}</span>
         <span class="text-white/80">{pkg.route[lang]}</span>
       </div>
       <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{pkg.title[lang]}</h1>
@@ -139,7 +145,7 @@ const tripSchema = {
   </section>
 
   <!-- BODY -->
-  <section class="q-section">
+  <section class="q-section pb-28 lg:pb-0">
     <div class="q-container max-w-6xl">
       <div class="grid gap-10 lg:grid-cols-12">
         <div class="space-y-10 lg:col-span-8">
@@ -236,4 +242,33 @@ const tripSchema = {
       </div>
     </div>
   </section>
+
+  <!-- STICKY ACTION BAR (mobile / tablet only; the sidebar card covers desktop) -->
+  <div
+    class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[var(--color-petrol)] px-4 pt-3 text-white shadow-[0_-12px_30px_-12px_rgba(0,0,0,0.5)] lg:hidden"
+    style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));"
+  >
+    <div class="mx-auto flex max-w-xl items-center gap-3">
+      <div class="min-w-0">
+        <p class="text-[10px] font-bold tracking-wider text-[var(--color-amber-luminous)] uppercase">{copy.packagesSection.fromLabel}</p>
+        <p class="q-mono text-lg leading-tight font-extrabold">
+          ${pkg.fromPriceUsd} <span class="text-[11px] font-normal text-white/75">{copy.common.perPerson}</span>
+        </p>
+      </div>
+      <a href={inquiryHref} class="q-btn-amber ms-auto shrink-0 text-sm">{copy.common.requestQuote}</a>
+      {stickyWhatsAppHref && (
+        <a
+          href={stickyWhatsAppHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={contact.whatsappAria}
+          class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-[var(--color-petrol)]"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+          </svg>
+        </a>
+      )}
+    </div>
+  </div>
 </BaseLayout>
